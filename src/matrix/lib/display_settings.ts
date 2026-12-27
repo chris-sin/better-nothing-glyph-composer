@@ -1,4 +1,4 @@
-import { type Frame, PIXELS } from './matrix';
+import type { Frame, Matrix } from './matrix';
 
 /** Adjustments applied to every frame, identically in the preview and in the exported file. */
 export interface DisplaySettings {
@@ -40,5 +40,5 @@ export function createToneMap(settings: DisplaySettings): number[] {
 }
 
 /** Final level of every pixel. Positions without an LED are 0. */
-export const applyToneMap = (frame: Frame, toneMap: number[]): number[] =>
-  PIXELS.map(({ visible }, index) => (visible ? toneMap[frame[index]] : 0));
+export const applyToneMap = (frame: Frame, toneMap: number[], { pixels }: Matrix): number[] =>
+  pixels.map(({ visible }, index) => (visible ? toneMap[frame[index]] : 0));

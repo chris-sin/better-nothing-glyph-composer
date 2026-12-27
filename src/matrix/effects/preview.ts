@@ -1,5 +1,5 @@
 import type { AudioAnalysis } from '../lib/audio_analysis';
-import type { Frame } from '../lib/matrix';
+import type { Frame, Matrix } from '../lib/matrix';
 import { type Effect, type EffectContent, startEffect, WARM_UP_FRAMES } from './effect';
 import type { EffectParams } from './params';
 
@@ -8,9 +8,11 @@ export function createPreview(
   effect: Effect,
   params: EffectParams,
   content: EffectContent,
-  analysis: AudioAnalysis
+  analysis: AudioAnalysis,
+  matrix: Matrix
 ) {
-  let drawNext = startEffect(effect, params, content);
+  const start = () => startEffect(effect, params, content, matrix);
+  let drawNext = start();
   let nextIndex = 0;
   let frame: Frame;
 
@@ -18,7 +20,7 @@ export function createPreview(
     const isShown = index === nextIndex - 1;
     if (isShown) return frame;
     if (index < nextIndex || index > nextIndex + WARM_UP_FRAMES) {
-      drawNext = startEffect(effect, params, content);
+      drawNext = start();
       nextIndex = Math.max(0, index - WARM_UP_FRAMES);
     }
     while (nextIndex <= index) frame = drawNext(analysis[nextIndex++]);

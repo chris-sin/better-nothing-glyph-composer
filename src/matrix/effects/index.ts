@@ -1,5 +1,5 @@
 import type { AudioAnalysis } from '../lib/audio_analysis';
-import type { Frame } from '../lib/matrix';
+import type { Frame, Matrix } from '../lib/matrix';
 import { type JobContext, wait } from '../lib/media';
 import { ALBUM_ART } from './album_art';
 import { CITY } from './city';
@@ -34,13 +34,14 @@ export async function drawAllFrames(
   params: EffectParams,
   content: EffectContent,
   analysis: AudioAnalysis,
+  matrix: Matrix,
   { signal, report }: JobContext
 ): Promise<Frame[]> {
-  const drawNext = startEffect(effect, params, content, analysis.length);
+  const drawNext = startEffect(effect, params, content, matrix, analysis.length);
   const frames: Frame[] = [];
   for (const [index, moment] of analysis.entries()) {
     if (index % FRAMES_PER_BATCH === 0) {
-      report((index / analysis.length) * 100, 'Drawing frames...');
+      report((index / analysis.length) * 100, 'Drawing the light');
       await wait(0, signal);
     }
     frames.push(drawNext(moment));

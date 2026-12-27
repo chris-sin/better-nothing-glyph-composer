@@ -2,7 +2,7 @@ import type { Cover } from '../draw/cover';
 import { type Effect, type EffectContent, startEffect, WARM_UP_FRAMES } from '../effects/effect';
 import type { EffectParams } from '../effects/params';
 import type { AudioAnalysis } from './audio_analysis';
-import { FPS, type Frame } from './matrix';
+import { FPS, type Frame, type Matrix } from './matrix';
 import { wait } from './media';
 
 export const CLIP_SECONDS = 5;
@@ -26,7 +26,7 @@ export function findHighlight(analysis: AudioAnalysis, length = CLIP_SECONDS * F
  * Draws a short loop of an effect ahead of time, so that showing it costs almost nothing.
  * Recordings wait for each other, which keeps the page responsive.
  */
-export function createClipRecorder(analysis: AudioAnalysis) {
+export function createClipRecorder(analysis: AudioAnalysis, matrix: Matrix) {
   const start = findHighlight(analysis);
   const warmUp = Math.min(start, WARM_UP_FRAMES);
   const moments = analysis.slice(start - warmUp, start + CLIP_SECONDS * FPS);
@@ -40,7 +40,7 @@ export function createClipRecorder(analysis: AudioAnalysis) {
     content: EffectContent,
     signal: AbortSignal
   ) => {
-    const drawNext = startEffect(effect, params, content);
+    const drawNext = startEffect(effect, params, content, matrix);
     const frames: Frame[] = [];
     for (const [index, moment] of moments.entries()) {
       if (index % FRAMES_PER_BATCH === 0) await wait(0, signal);

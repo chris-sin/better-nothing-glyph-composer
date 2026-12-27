@@ -16,6 +16,7 @@ interface RainDefinition extends Pick<Effect, 'id' | 'name' | 'description' | 's
 export const defineRain = ({ asLetters, followsBands, ...effect }: RainDefinition) =>
   defineEffect({
     ...effect,
+    fitsAnySize: true,
     shared: { follow: BEAT, fade: 300 },
     params: {
       size: choice('Drops', ['Letters', 'Dots'], asLetters ? 0 : 1),
@@ -26,9 +27,10 @@ export const defineRain = ({ asLetters, followsBands, ...effect }: RainDefinitio
       spectrum: toggle('Columns follow their band', followsBands, 'music'),
       burst: percent('Push on hits', 0.5, 'music')
     },
-    start: (p, { text }) => {
+    start: (p, { text }, size) => {
       if (effect.shows === 'text' && !text.trim()) return () => {};
       const { columns, drawColumn } = createLetterRain({
+        size,
         text: effect.shows === 'text' ? text : '',
         asLetters: p.size === 0,
         isSpelled: p.order === 1,

@@ -1,8 +1,8 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { useJob } from '@/matrix/hooks/useJob';
+import { useJob } from '@/matrix/hooks/use_job';
 import type { JobContext } from '@/matrix/lib/media';
-import NP3Page from '@/pages/NP3Page';
+import MatrixPage from '@/matrix/matrix_page';
 import { useAppStore } from '@/store';
 import { createMockGlyphStore } from './test-utils';
 
@@ -11,12 +11,15 @@ vi.mock('@/lib/ffmpeg_service', () => ({
   sanitizeFilename: (name: string) => name
 }));
 
-it('opening the Phone (3) editor leaves the timeline alone', () => {
-  const items = createMockGlyphStore(5, 2);
-  useAppStore.setState({ items });
-  render(<NP3Page />);
-  expect(useAppStore.getState().items).toEqual(items);
-});
+it.each(['NP3'] as const)(
+  'opening the %s editor leaves the timeline alone',
+  (phone) => {
+    const items = createMockGlyphStore(5, 2);
+    useAppStore.setState({ items });
+    render(<MatrixPage phone={phone} />);
+    expect(useAppStore.getState().items).toEqual(items);
+  }
+);
 
 it('a cancelled job reports neither progress nor its error', async () => {
   const { result } = renderHook(() => useJob());
