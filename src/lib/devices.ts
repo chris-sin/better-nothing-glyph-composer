@@ -182,13 +182,13 @@ export const kDevices = {
     // have their number of columns there.
     composer: codename('SuperContra'),
     custom2: '4cols',
-    note: 'New, and not tried on a real Phone (4b) yet. Tell us if the import works.',
+    note: 'In beta. Tell us how it works on your phone.',
     zoneIds: ['1', '2', '3', '4']
   }),
   NP3: defineMatrix('Phone (3)', 'Metroid', 25),
   NP4a_Pro: {
     ...defineMatrix('Phone (4a) Pro', 'FroggerPro', 13),
-    note: 'New, and not tried on a real Phone (4a) Pro yet. Tell us if the import works.'
+    note: 'In beta. Tell us how it works on your phone.'
   }
 } satisfies Record<string, Device>;
 
