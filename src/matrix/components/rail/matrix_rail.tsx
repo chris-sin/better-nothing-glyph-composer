@@ -62,7 +62,7 @@ function DrawingSettings({ editor: { show, history } }: { editor: MatrixEditor }
 /** The side panel of the matrix editor. */
 export function MatrixRail({ editor, onPick, tourTab, onStartTour }: Props) {
   const [tab, setTab] = useState<MatrixTab>('Create');
-  const { media, effect, source } = editor;
+  const { media, hasSong, effect, source } = editor;
 
   return (
     <SidePanel<MatrixTab>
@@ -76,7 +76,7 @@ export function MatrixRail({ editor, onPick, tourTab, onStartTour }: Props) {
           content: (
             <>
               <SongSection
-                name={media && !media.isDemo ? media.name : undefined}
+                name={hasSong ? media?.name : undefined}
                 invitation="Drop a song or video, or click to browse"
                 hint="mp3, wav, flac, mp4, webm or a glyph .ogg"
                 onPick={onPick}

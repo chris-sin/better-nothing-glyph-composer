@@ -13,7 +13,7 @@ type Props = { editor: MatrixEditor; panel: Panel; onChangePanel: (panel: Panel)
 
 /** Playback, undo and the choice of what is below: effects, or single frames to draw on. */
 export function MatrixTransport({ editor, panel, onChangePanel }: Props) {
-  const { playback, history, media } = editor;
+  const { playback, history, canPlay } = editor;
   const { isPlaying, speed, isLooping, frameCount } = playback;
 
   return (
@@ -24,7 +24,7 @@ export function MatrixTransport({ editor, panel, onChangePanel }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <PlaybackControls
           {...{ isPlaying, speed }}
-          isDisabled={!media}
+          isDisabled={!canPlay}
           duration={frameCount / FPS}
           getSeconds={() => playback.getFrame() / FPS}
           onToggle={playback.toggle}
@@ -66,7 +66,7 @@ export function MatrixTransport({ editor, panel, onChangePanel }: Props) {
                   label: 'Loop',
                   Icon: Repeat,
                   shortcut: 'L',
-                  isEnabled: media !== null,
+                  isEnabled: canPlay,
                   isOn: isLooping,
                   onClick: () => playback.setIsLooping(!isLooping)
                 }

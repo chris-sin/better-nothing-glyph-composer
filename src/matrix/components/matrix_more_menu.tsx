@@ -11,7 +11,7 @@ import { FPS } from '../lib/matrix';
 import { readProject, saveProject } from '../lib/project_file';
 
 export function MatrixMoreMenu({ editor }: { editor: MatrixEditor }) {
-  const { phone, matrix, show, history, media, playback } = editor;
+  const { phone, matrix, show, history, hasSong, playback } = editor;
   const [isSigning, setIsSigning] = useState(false);
   const download = (data: string, extension: string) =>
     fileDownload(data, `${phone}_glyph_data_${getDateTime()}.${extension}`);
@@ -29,7 +29,7 @@ export function MatrixMoreMenu({ editor }: { editor: MatrixEditor }) {
   return (
     <>
       <MoreMenu
-        isDisabled={!media || media.isDemo === true}
+        isDisabled={!hasSong}
         entries={[
           [<WatermarkEntry key="watermark" />, () => setIsSigning(true)],
           ['Import Project (.json)', openProject],

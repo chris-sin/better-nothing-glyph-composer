@@ -50,13 +50,13 @@ const FrameNumber = ({ editor: { playback } }: { editor: MatrixEditor }) => (
 type Props = { editor: MatrixEditor; tools: DrawTools | null };
 
 export function MatrixStage({ editor, tools }: Props) {
-  const { phone, matrix, media, progress } = editor;
+  const { phone, matrix, media, hasSong, canPlay, progress } = editor;
   const isFloating = useAppStore((state) => state.settings.isPhoneFloating);
   const { name, note } = getDevice(phone);
 
   return (
     <StageFrame
-      title={media && !media.isDemo ? media.name : 'Drop a song or video to start'}
+      title={(hasSong && media?.name) || 'Drop a song or video to start'}
       note={note}
       facts={[
         name,
@@ -65,8 +65,10 @@ export function MatrixStage({ editor, tools }: Props) {
           <span key="progress" role="status">
             {progress.label} {Math.round(progress.percent)}%
           </span>
-        ) : (
+        ) : canPlay ? (
           <FrameNumber key="frame" editor={editor} />
+        ) : (
+          'preview of the effect'
         )
       ]}
       controls={null}

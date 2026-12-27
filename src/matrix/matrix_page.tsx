@@ -6,6 +6,7 @@ import { TopBar } from '@/components/app/top_bar';
 import { ExportDialog } from '@/components/dialogs/export_dialog';
 import { TrimDialog } from '@/components/dialogs/trim_dialog';
 import { ResizeHandle } from '@/components/stage/resize_handle';
+import { Button } from '@/components/ui/button';
 import { TourOverlay } from '@/components/tour/tour_overlay';
 import { type DeviceId, isMatrixPhone, type MatrixDeviceId } from '@/lib/devices';
 import { pickFile } from '@/lib/files';
@@ -25,18 +26,17 @@ import { useShortcuts } from './hooks/use_shortcuts';
 
 /** Editor for the phones with a Glyph Matrix: effects that follow the song, and drawn frames. */
 export default function MatrixPage({ phone }: { phone: MatrixDeviceId }) {
-  const editor = useMatrixEditor(phone);
-  const tools = useDrawTools(editor);
   const tour = useMatrixTour();
+  const editor = useMatrixEditor(phone, tour.index !== null);
+  const tools = useDrawTools(editor);
   const [chosenPanel, setPanel] = useState<Panel>('effects');
   const panel = tour.step?.panel ?? chosenPanel;
   const isDrawing = panel === 'frames';
   const isFloating = useAppStore((state) => state.settings.isPhoneFloating);
   const [, setLocation] = useLocation();
-  useShortcuts(editor, tools, isDrawing);
+  useShortcuts(editor, tools, isDrawing && editor.canPlay);
 
-  const { media, files } = editor;
-  const hasSong = media !== null && !media.isDemo;
+  const { files, hasSong, canPlay } = editor;
   const { picked, cancelPick } = files;
 
   const changeTo = async (next: DeviceId) => {
@@ -75,7 +75,7 @@ export default function MatrixPage({ phone }: { phone: MatrixDeviceId }) {
         />
       }
     >
-      <MatrixStage editor={editor} tools={isDrawing ? tools : null} />
+      <MatrixStage editor={editor} tools={isDrawing && canPlay ? tools : null} />
       <ResizeHandle label="Panel height" isHidden={isFloating} />
       <MatrixTransport editor={editor} panel={panel} onChangePanel={setPanel} />
       <div
@@ -85,10 +85,13 @@ export default function MatrixPage({ phone }: { phone: MatrixDeviceId }) {
           isFloating ? 'flex-1' : 'shrink-0 lg:h-(--panel-height)'
         )}
       >
-        {isDrawing ? (
-          <FramesPanel editor={editor} tools={tools} />
-        ) : (
-          <EffectBrowser editor={editor} />
+        {!isDrawing && <EffectBrowser editor={editor} />}
+        {isDrawing && canPlay && <FramesPanel editor={editor} tools={tools} />}
+        {isDrawing && !canPlay && (
+          <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-3 p-4 text-center">
+            <p className="text-sm">The frames of your song go here, to draw on each of them.</p>
+            <Button onClick={pick}>Choose a song</Button>
+          </div>
         )}
       </div>
 
