@@ -293,7 +293,7 @@ export default function AdvancedVideoEditor({
             size="sm"
             onClick={onPlayPause}
             disabled={!onPlayPause}
-            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200"
+            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200"
             title={isVideoPlaying ? 'Pause playback' : 'Play video'}
           >
             {isVideoPlaying ? (
@@ -326,7 +326,7 @@ export default function AdvancedVideoEditor({
             size="sm"
             onClick={onStop}
             disabled={!onStop}
-            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200"
+            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200"
             title="Stop playback and reset to beginning"
           >
             <svg className="h-4 w-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -367,7 +367,7 @@ export default function AdvancedVideoEditor({
               <div className="relative">
                 {/* 25x25 unit square container */}
                 <div
-                  className="relative outline outline-white/30 rounded-2xl outline-offset-[4px]"
+                  className="relative outline-solid outline-white/30 rounded-2xl outline-offset-4"
                   style={{
                     width: `${SQUARE_SIZE}px`,
                     height: `${SQUARE_SIZE}px`
@@ -408,7 +408,7 @@ export default function AdvancedVideoEditor({
                             className={`transition-all duration-150 ${
                               isVisible
                                 ? isLit
-                                  ? 'bg-white shadow-sm shadow-white/50'
+                                  ? 'bg-white shadow-xs shadow-white/50'
                                   : 'bg-white/20'
                                 : 'bg-transparent'
                             }`}

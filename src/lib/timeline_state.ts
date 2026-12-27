@@ -947,8 +947,7 @@ export const useGlobalAppStore = create<GlyphEditorState & Action>()(
 
 export const useTemporalStore = <T>(
   // Use partalized StoreState type as the generic here
-  selector: (state: TemporalState<PartializedStoreState>) => T,
-  equality?: (a: T, b: T) => boolean
-) => useStore(useGlobalAppStore.temporal, selector, equality);
+  selector: (state: TemporalState<PartializedStoreState>) => T
+) => useStore(useGlobalAppStore.temporal, selector);
 
 export default useGlobalAppStore;

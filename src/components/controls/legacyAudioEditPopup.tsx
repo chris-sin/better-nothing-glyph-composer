@@ -366,7 +366,7 @@ export default function LegacyAudioEditPopup({
           {/* Audio Element (hidden) */}
           <audio
             ref={audioRef}
-            src={audioUrl}
+            src={audioUrl || undefined}
             onLoadedMetadata={handleLoadedMetadata}
             onTimeUpdate={handleTimeUpdate}
             onEnded={handleEnded}
@@ -412,8 +412,8 @@ export default function LegacyAudioEditPopup({
 
           {/* Trim Controls */}
           <div className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-white">
+            <div className="flex flex-col gap-2">
+              <label className="text-sm leading-6 font-medium text-white">
                 Start Time: {formatTime(startTime)}
               </label>
               <Slider
@@ -427,8 +427,8 @@ export default function LegacyAudioEditPopup({
               />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-white">
+            <div className="flex flex-col gap-2">
+              <label className="text-sm leading-6 font-medium text-white">
                 End Time: {formatTime(endTime)}
               </label>
               <Slider
@@ -479,7 +479,7 @@ export default function LegacyAudioEditPopup({
           </div>
         </div>
 
-        <DialogFooter className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#333]">
+        <DialogFooter className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-4 border-t border-[#333]">
           <div className="flex gap-2 w-full sm:w-auto order-2 sm:order-1">
             <Button
               variant="outline"

@@ -25,7 +25,7 @@ export default function FullscreenDialog({
 
   return (
     <div
-      className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
       style={{ zIndex }}
     >
       <div className="bg-black border border-white/20 rounded-lg p-6 max-w-[95vw] w-full max-h-[95vh] overflow-y-auto">

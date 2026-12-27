@@ -243,7 +243,7 @@ describe('NP3 Output Generation Tests', () => {
         expect(csvData.length).toBeGreaterThan(0);
         expect(encoded).toBeDefined();
       },
-      { timeout: 10000 }
+      10000
     );
 
     it(
@@ -297,7 +297,7 @@ describe('NP3 Output Generation Tests', () => {
         expect(result.totalFrames).toBe(300);
         expect(result.frameAnalyses.length).toBe(300);
       },
-      { timeout: 10000 }
+      10000
     );
   });
 
@@ -382,7 +382,7 @@ describe('NP3 Output Generation Tests', () => {
         expect(csvData.length).toBeGreaterThan(0);
         expect(encoded).toBeDefined();
       },
-      { timeout: 5000 }
+      5000
     );
   });
 

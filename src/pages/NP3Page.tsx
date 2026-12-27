@@ -2776,7 +2776,7 @@ export default function NP3Page() {
       />
 
       {/* Header */}
-      <header className="border-b border-white/10 bg-gradient-to-r from-black/80 via-gray-900/80 to-black/80 backdrop-blur-xl sticky top-0 z-40">
+      <header className="border-b border-white/10 bg-linear-to-r from-black/80 via-gray-900/80 to-black/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -2789,7 +2789,7 @@ export default function NP3Page() {
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back
               </Button>
-              <div className="h-6 w-px bg-gradient-to-b from-white/20 to-transparent" />
+              <div className="h-6 w-px bg-linear-to-b from-white/20 to-transparent" />
               <div className="flex items-center space-x-2">
                 <Smartphone className="h-5 w-5 text-white" />
                 <h1 className="text-lg font-semibold font-[ndot] tracking-wider uppercase">
@@ -2798,7 +2798,7 @@ export default function NP3Page() {
               </div>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="px-4 py-2 bg-gradient-to-r from-white/10 to-white/5 border border-white/20 rounded-full hover:bg-white/20 hover:border-white/40 transition-all duration-300 button-hover">
+              <div className="px-4 py-2 bg-linear-to-r from-white/10 to-white/5 border border-white/20 rounded-full hover:bg-white/20 hover:border-white/40 transition-all duration-300 button-hover">
                 <span className="text-sm font-medium text-white font-[ndot] tracking-wider uppercase">
                   Phone (3)
                 </span>
@@ -2813,10 +2813,10 @@ export default function NP3Page() {
         <div className="max-w-7xl mx-auto">
           {/* Title Section */}
           <div className="text-center mb-8">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4 font-[ndot] tracking-wider uppercase bg-gradient-to-r from-white via-gray-200 to-white bg-clip-text text-transparent">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-4 font-[ndot] tracking-wider uppercase bg-linear-to-r from-white via-gray-200 to-white bg-clip-text text-transparent">
               Video/Audio to Glyph Matrix
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-white/20 to-white/40 mx-auto rounded-full mb-4"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-white/20 to-white/40 mx-auto rounded-full mb-4"></div>
 
             {/* Output Filename Input - Only show after file is processed */}
             {videoResult && (
@@ -2898,7 +2898,7 @@ export default function NP3Page() {
                       <div className="mt-6">
                         <div className="w-full bg-white/10 rounded-full h-3">
                           <div
-                            className="bg-gradient-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
+                            className="bg-linear-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
                             style={{ width: `${processingProgress}%` }}
                           />
                         </div>
@@ -2994,7 +2994,7 @@ export default function NP3Page() {
                       >
                         <Minus className="h-3 w-3" />
                       </Button>
-                      <span className="text-xs text-white min-w-[1.5rem] text-center font-mono">
+                      <span className="text-xs text-white min-w-6 text-center font-mono">
                         {strokeWidth}
                       </span>
                       <Button
@@ -3020,7 +3020,7 @@ export default function NP3Page() {
                       >
                         <Palette className="h-3 w-3" />
                       </Button>
-                      <span className="text-xs text-white min-w-[3rem] text-center font-mono">
+                      <span className="text-xs text-white min-w-12 text-center font-mono">
                         {Math.round((brightnessValue / 255) * 100)}%
                       </span>
                     </div>
@@ -3151,13 +3151,13 @@ export default function NP3Page() {
                     variant="outline"
                     size="sm"
                     onClick={() => setDotMatrixZoom(Math.max(0.5, dotMatrixZoom - 0.25))}
-                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl"
+                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl"
                     title="Zoom out"
                     aria-label="Zoom out"
                   >
                     -
                   </Button>
-                  <span className="text-xs text-white/70 min-w-[3rem] font-mono">
+                  <span className="text-xs text-white/70 min-w-12 font-mono">
                     {' '}
                     {(dotMatrixZoom * 100).toFixed(0)}%
                   </span>
@@ -3165,7 +3165,7 @@ export default function NP3Page() {
                     variant="outline"
                     size="sm"
                     onClick={() => setDotMatrixZoom(Math.min(3, dotMatrixZoom + 0.25))}
-                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl"
+                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl"
                     title="Zoom in"
                     aria-label="Zoom in"
                   >
@@ -5215,7 +5215,7 @@ export default function NP3Page() {
                                 size="sm"
                                 onClick={handleResetEffectParams}
                                 disabled={isProcessing || !selectedPreset}
-                                className="w-full border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
+                                className="w-full border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
                                 title="Reset all parameters to default values"
                                 aria-label="Reset to defaults"
                               >
@@ -5238,7 +5238,7 @@ export default function NP3Page() {
             <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 floating-controls rounded-2xl p-4 shadow-2xl space-y-3 min-w-[90vw] max-w-4xl">
               {/* Loading Indicator - Only show when processing */}
               {isProcessing && (
-                <div className="flex items-center justify-center space-x-2 mb-2">
+                <div className="flex items-center justify-center space-x-2">
                   <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
                   <span className="text-xs text-white/70 font-mono">
                     Processing: {processingProgress.toFixed(0)}%
@@ -5258,7 +5258,7 @@ export default function NP3Page() {
                   size="sm"
                   onClick={goToPreviousFrame}
                   disabled={!videoResult || currentDisplayFrame <= 0 || isProcessing}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
                   title="Previous frame"
                   aria-label="Previous frame"
                 >
@@ -5280,7 +5280,7 @@ export default function NP3Page() {
                       background: `linear-gradient(to right, white 0%, white ${videoProgress}%, rgba(255,255,255,0.1) ${videoProgress}%, rgba(255,255,255,0.1) 100%)`
                     }}
                   />
-                  <span className="text-xs text-white/70 min-w-[3rem] flex-shrink-0 font-mono">
+                  <span className="text-xs text-white/70 min-w-12 shrink-0 font-mono">
                     {Math.floor((videoProgress / 100) * ((videoResult?.duration || 0) / 1000))}s
                   </span>
                 </div>
@@ -5295,7 +5295,7 @@ export default function NP3Page() {
                     currentDisplayFrame >= (videoResult?.totalFrames || 0) - 1 ||
                     isProcessing
                   }
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
                   title="Next frame"
                   aria-label="Next frame"
                 >
@@ -5316,7 +5316,7 @@ export default function NP3Page() {
                     }
                   }}
                   disabled={isProcessing}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
                   title={isVideoPlaying ? 'Pause playback' : 'Play video'}
                   aria-label={isVideoPlaying ? 'Pause playback' : 'Play video'}
                 >
@@ -5329,7 +5329,7 @@ export default function NP3Page() {
                   size="sm"
                   onClick={stopVideo}
                   disabled={isProcessing}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Stop playback and reset to beginning"
                   aria-label="Stop playback"
                 >
@@ -5341,7 +5341,7 @@ export default function NP3Page() {
                   variant="outline"
                   size="sm"
                   onClick={handleCloseVideo}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl"
                   title="Close current video and reset"
                   aria-label="Close video"
                 >
@@ -5361,7 +5361,7 @@ export default function NP3Page() {
                       }
                     }}
                     disabled={isProcessing || !audioData}
-                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl px-4 py-2"
+                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl px-4 py-2"
                     title="Preview all effects simultaneously"
                     aria-label="All Effects Preview"
                   >
@@ -5383,7 +5383,7 @@ export default function NP3Page() {
                       }
                     }}
                     disabled={isProcessing}
-                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl px-4 py-2"
+                    className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl px-4 py-2"
                     title="Open Advanced Editor (Ctrl/Cmd + E) - Adjust gamma, brightness, contrast, and saturation"
                     aria-label="Open Advanced Editor"
                   >
@@ -5398,7 +5398,7 @@ export default function NP3Page() {
                   size="sm"
                   onClick={handleSaveVideo}
                   disabled={isProcessing}
-                  className={`bg-white text-black hover:bg-gray-200 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black focus:outline-none active:scale-95 transition-all duration-200 button-hover rounded-xl px-4 py-2 shadow-lg border-2 border-white font-mono ${
+                  className={`bg-white text-black hover:bg-gray-200 focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black focus:outline-hidden active:scale-95 transition-all duration-200 button-hover rounded-xl px-4 py-2 shadow-lg border-2 border-white font-mono ${
                     isProcessing ? 'opacity-50 cursor-not-allowed' : ''
                   }`}
                   title="Save as .ogg with pixel data"
@@ -5414,7 +5414,7 @@ export default function NP3Page() {
                   size="sm"
                   onClick={handleUndo}
                   disabled={currentFrameUndoStack.length === 0}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
                   title={
                     currentFrameUndoStack.length > 0
                       ? `Undo last modification for frame ${currentDisplayFrame + 1} (${
@@ -5433,7 +5433,7 @@ export default function NP3Page() {
                   size="sm"
                   onClick={handleRedo}
                   disabled={currentFrameRedoStack.length === 0}
-                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
+                  className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed button-hover rounded-xl"
                   title={
                     currentFrameRedoStack.length > 0
                       ? `Redo last undone modification for frame ${currentDisplayFrame + 1} (${
@@ -5472,7 +5472,7 @@ export default function NP3Page() {
                     }}
                     className="w-16 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer slider"
                   />
-                  <span className="text-xs text-white/70 min-w-[2rem] font-mono">
+                  <span className="text-xs text-white/70 min-w-8 font-mono">
                     {playbackSpeed}x
                   </span>
                 </div>
@@ -5510,7 +5510,7 @@ export default function NP3Page() {
                   <div className="mt-6 space-y-3">
                     <div className="w-full bg-white/10 rounded-full h-3">
                       <div
-                        className="bg-gradient-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
+                        className="bg-linear-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
                         style={{ width: `${processingProgress}%` }}
                       />
                     </div>
@@ -5555,10 +5555,10 @@ export default function NP3Page() {
 
                 {/* Global Save Progress Indicator */}
                 {isProcessing && (
-                  <div className="mt-6 space-y-3">
+                  <div className="space-y-3">
                     <div className="w-full bg-white/10 rounded-full h-3">
                       <div
-                        className="bg-gradient-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
+                        className="bg-linear-to-r from-white to-gray-300 h-3 rounded-full transition-all duration-300"
                         style={{ width: `${processingProgress}%` }}
                       />
                     </div>
@@ -6065,7 +6065,7 @@ export default function NP3Page() {
 
       {/* Pre-processing Progress Overlay */}
       {isPreProcessing && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-xs z-50 flex items-center justify-center p-4">
           <div className="bg-black border border-white/20 rounded-lg p-6 max-w-md w-full">
             <div className="text-center space-y-4">
               <h3 className="text-lg font-semibold text-white">Processing Video Settings</h3>

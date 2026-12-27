@@ -169,7 +169,7 @@ export default function GlyphPreview({
         <div className="relative">
           {/* 25x25 unit square container */}
           <div
-            className="relative outline outline-2 outline-white/30 rounded-2xl outline-offset-[8px]"
+            className="relative outline-solid outline-2 outline-white/30 rounded-2xl outline-offset-8"
             style={{
               width: `${SQUARE_SIZE}px`,
               height: `${SQUARE_SIZE}px`
@@ -210,7 +210,7 @@ export default function GlyphPreview({
                       className={`transition-all duration-150 ${
                         isVisible
                           ? isLit
-                            ? 'bg-white shadow-sm shadow-white/50'
+                            ? 'bg-white shadow-xs shadow-white/50'
                             : 'bg-white/20'
                           : 'bg-transparent'
                       }`}

@@ -66,8 +66,11 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
     // BPM Glyph Generator
     case 1:
       return (
-        <DialogContent className="sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] dontClose">
-          <DialogHeader className="space-y-3">
+        <DialogContent
+          className="sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px]"
+          showCloseButton={false}
+        >
+          <DialogHeader className="gap-3">
             <DialogTitle className="text-xl font-semibold">Generate Glyph Blocks</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed">
               Generate Glyphs with following parameters. Default values will produce 1 sec interval
@@ -75,9 +78,9 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
               followed by 500ms gap with no block; this will repeat till specified end time.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 items-center overflow-y-auto pr-2 max-h-[60vh] space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-8 py-6 items-center overflow-y-auto pr-2 max-h-[60vh]">
             {/* Configure generation start time - 1 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blockGenerationStartTime" className="text-base font-medium">
                 Start From (ms)
               </Label>
@@ -94,7 +97,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure generation end time - 2 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blockGenerationEndTime" className="text-base font-medium">
                 Generate Till (ms)
               </Label>
@@ -111,7 +114,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block duration - 3 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blocksDurationMilis" className="text-base font-medium">
                 Glyph Duration (ms)
               </Label>
@@ -128,7 +131,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block Brightness - 4 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blocksBrightness" className="text-base font-medium">
                 Glyph Brightness (%)
               </Label>
@@ -145,7 +148,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure BPM - 5 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="audioBPM" className="text-base font-medium">
                 Glyph Gap (ms)
               </Label>
@@ -161,7 +164,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Generation Block Glyph Zone ID - 6 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label className="text-base font-medium">Glyph Zone</Label>
               <Select onValueChange={onGenerationGlyphZoneChanged} defaultValue="0">
                 <SelectTrigger className="w-full">
@@ -185,7 +188,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block effect - 7 */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label className="text-base font-medium">Glyph Effect</Label>
               <Select onValueChange={onGenerationEffectIdChanged} defaultValue="0">
                 <SelectTrigger className="w-full">
@@ -206,7 +209,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
               </Select>
             </div>
           </div>
-          <DialogFooter className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
+          <DialogFooter className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-4 border-t">
             <Button
               variant="outline"
               onClick={() => setIsSettingsDialogOpen(false)}
@@ -225,8 +228,11 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
     // Embed watermark
     case 2:
       return (
-        <DialogContent className="sm:max-w-[700px] md:max-w-[800px] lg:max-w-[900px] dontClose">
-          <DialogHeader className="space-y-3">
+        <DialogContent
+          className="sm:max-w-[700px] md:max-w-[800px] lg:max-w-[900px]"
+          showCloseButton={false}
+        >
+          <DialogHeader className="gap-3">
             <DialogTitle className="text-xl font-semibold">
               Embed <span className="font-[ndot]">YOUR</span> Custom Watermark
             </DialogTitle>
@@ -289,8 +295,11 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
         ledIdx = [[0], [1], [2, 3, 4, 5], [6], [7, 8, 9, 10, 11, 12, 13, 14], [15]];
       }
       return (
-        <DialogContent className="sm:max-w-[700px] md:max-w-[800px] lg:max-w-[900px] dontClose">
-          <DialogHeader className="space-y-3">
+        <DialogContent
+          className="sm:max-w-[700px] md:max-w-[800px] lg:max-w-[900px]"
+          showCloseButton={false}
+        >
+          <DialogHeader className="gap-3">
             <DialogTitle className="text-xl font-semibold">
               Auto Generating Glyphs <span className="animate-pulse text-gray-300">(Beta)</span>
             </DialogTitle>
@@ -309,7 +318,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
               </div>
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="flex flex-col sm:flex-row gap-3 pt-6 border-t">
+          <DialogFooter className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-6 border-t">
             <Button
               variant="outline"
               onClick={() => setIsSettingsDialogOpen(false)}
@@ -456,8 +465,11 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
     // case 0
     default:
       return (
-        <DialogContent className="sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px] dontClose">
-          <DialogHeader className="space-y-3">
+        <DialogContent
+          className="sm:max-w-[500px] md:max-w-[600px] lg:max-w-[700px]"
+          showCloseButton={false}
+        >
+          <DialogHeader className="gap-3">
             <DialogTitle className="text-xl font-semibold">
               Edit Selected Glyph Block(s)
             </DialogTitle>
@@ -465,9 +477,9 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
               Make advance granular changes to Glyphs here. Click save when you're done.
             </DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 items-center space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-8 py-6 items-center">
             {/* Configure block start time */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blocksStartTimeMilis" className="text-base font-medium">
                 Glyph Start Time (ms)
               </Label>
@@ -483,7 +495,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block duration */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blocksDurationMilis" className="text-base font-medium">
                 Glyph Duration (ms)
               </Label>
@@ -499,7 +511,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block brightness */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label htmlFor="blocksBrightness" className="text-base font-medium">
                 Glyph Brightness (%)
               </Label>
@@ -515,7 +527,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
             </div>
 
             {/* Configure block effect */}
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               <Label className="text-base font-medium">Glyph Effect</Label>
               <Select onValueChange={onBlockEffectChange}>
                 <SelectTrigger className="w-full">
@@ -536,7 +548,7 @@ export default function SettingDialogContent({ dialogContentIdx }: { dialogConte
               </Select>
             </div>
           </div>
-          <DialogFooter className="flex flex-col sm:flex-row gap-3 pt-4 border-t">
+          <DialogFooter className="flex flex-col sm:flex-row gap-3 sm:gap-5 pt-4 border-t">
             <Button
               variant="outline"
               onClick={() => setIsSettingsDialogOpen(false)}

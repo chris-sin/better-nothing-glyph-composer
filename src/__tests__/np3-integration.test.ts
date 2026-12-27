@@ -133,7 +133,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.frameAnalyses.length).toBe(result.totalFrames);
         expect(result.displayFrames.length).toBe(result.totalFrames);
       },
-      { timeout: 10000 }
+      10000
     );
 
     it(
@@ -146,7 +146,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.totalFrames).toBeGreaterThan(0);
         expect(result.frameAnalyses.length).toBe(result.totalFrames);
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -159,7 +159,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.totalFrames).toBeGreaterThan(0);
         expect(result.frameAnalyses.length).toBe(result.totalFrames);
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -185,7 +185,7 @@ describe('NP3 Integration Tests', () => {
           });
         });
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -199,7 +199,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.frameAnalyses.length).toBe(expectedFrames);
         expect(result.displayFrames.length).toBe(expectedFrames);
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -215,7 +215,7 @@ describe('NP3 Integration Tests', () => {
           }
         });
       },
-      { timeout: 5000 }
+      5000
     );
   });
 
@@ -307,7 +307,7 @@ describe('NP3 Integration Tests', () => {
           });
         });
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -332,7 +332,7 @@ describe('NP3 Integration Tests', () => {
           });
         });
       },
-      { timeout: 5000 }
+      5000
     );
   });
 
@@ -366,7 +366,7 @@ describe('NP3 Integration Tests', () => {
         expect(csvData).toContain(',');
         expect(csvData).toContain('\r\n');
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -397,7 +397,7 @@ describe('NP3 Integration Tests', () => {
         // Base64 validation
         expect(encoded).toMatch(/^[A-Za-z0-9+/=]+$/);
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -415,7 +415,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.duration).toBeGreaterThan(0);
         expect(result.fps).toBe(60);
       },
-      { timeout: 5000 }
+      5000
     );
   });
 
@@ -462,7 +462,7 @@ describe('NP3 Integration Tests', () => {
         expect(csvData).toBeDefined();
         expect(encoded).toBeDefined();
       },
-      { timeout: 5000 }
+      5000
     );
 
     it('should handle different audio formats in workflow', async () => {
@@ -498,7 +498,7 @@ describe('NP3 Integration Tests', () => {
         expect(result.totalFrames).toBeGreaterThanOrEqual(expectedFrames - 1);
         expect(result.totalFrames).toBeLessThanOrEqual(expectedFrames + 1);
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -516,7 +516,7 @@ describe('NP3 Integration Tests', () => {
           });
         });
       },
-      { timeout: 5000 }
+      5000
     );
 
     it(
@@ -533,7 +533,7 @@ describe('NP3 Integration Tests', () => {
           expect(frame.brightnessValues.length).toBe(625);
         });
       },
-      { timeout: 5000 }
+      5000
     );
   });
 });

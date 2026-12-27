@@ -160,7 +160,7 @@ export default function GlyphPreviewCanvas({
             // Visible pixel - draw based on lit state (matching div version exactly)
             if (isLit) {
               // Lit pixel - white (matching div: bg-white)
-              // Use canvas shadow to approximate CSS shadow-sm shadow-white/50
+              // Use canvas shadow to approximate CSS shadow-xs shadow-white/50
               ctx.save();
               ctx.shadowColor = 'rgba(255, 255, 255, 0.5)';
               ctx.shadowBlur = 2;

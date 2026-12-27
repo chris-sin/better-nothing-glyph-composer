@@ -229,7 +229,7 @@ describe('Multi-Device Audio Format Compatibility Tests', () => {
           
           console.log(`✓ NP3 + ${format.toUpperCase()}: ${result.totalFrames} frames, OGG: ${oggPath}`);
         },
-        { timeout: 15000 }
+        15000
       );
     });
   });
@@ -280,7 +280,7 @@ describe('Multi-Device Audio Format Compatibility Tests', () => {
           
           console.log(`✓ NP2 + ${format.toUpperCase()}: ${result.totalFrames} frames, OGG: ${oggPath}`);
         },
-        { timeout: 15000 }
+        15000
       );
     });
   });
@@ -330,7 +330,7 @@ describe('Multi-Device Audio Format Compatibility Tests', () => {
           
           console.log(`✓ NP1 + ${format.toUpperCase()}: ${result.totalFrames} frames, OGG: ${oggPath}`);
         },
-        { timeout: 15000 }
+        15000
       );
     });
   });

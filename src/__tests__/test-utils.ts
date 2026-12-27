@@ -16,7 +16,7 @@ export { createAudioFixtures, createTestVideoFile } from './fixtures/fixture-loa
 export function createMockFile(
   name: string,
   type: string,
-  content: string | Uint8Array = 'mock content'
+  content: string | Uint8Array<ArrayBuffer> = 'mock content'
 ): File {
   const blob = new Blob([content], { type });
   return new File([blob], name, { type });

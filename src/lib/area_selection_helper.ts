@@ -10,7 +10,7 @@ interface DrawnArea {
   end: undefined | Coordinates;
 }
 interface UseAreaSelectionProps {
-  container: React.RefObject<HTMLElement> | undefined;
+  container: React.RefObject<HTMLElement | null> | undefined;
 }
 const boxNode = document.createElement('div');
 boxNode.style.position = 'fixed';
@@ -150,7 +150,7 @@ export function useAreaSelection({
   return selection;
 }
 
-export function useSelected(elementRef: React.RefObject<HTMLElement>, selection: DOMRect | null) {
+export function useSelected(elementRef: React.RefObject<HTMLElement | null>, selection: DOMRect | null) {
   const [isSelected, setIsSelected] = React.useState<boolean>(false);
 
   // Get timelinePixelFactor to ensure recalculation when zoom changes

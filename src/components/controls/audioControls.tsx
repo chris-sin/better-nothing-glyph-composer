@@ -24,7 +24,7 @@ import { kWidthBound } from '@/lib/consts';
 type Props = {
   audioUrl: string;
   isSaving: boolean;
-  editorRef: React.RefObject<HTMLDivElement>;
+  editorRef: React.RefObject<HTMLDivElement | null>;
   onSaveButtonClicked: () => Promise<void>;
   onCloseButtonClicked: () => void;
 };
@@ -309,7 +309,9 @@ export default function AudioControlComponent({
 
   return (
     <>
-      <AudioControls />
+      {/* Called, not rendered as <AudioControls />: it is redefined on every render, so React would
+          rebuild its buttons each time and drop clicks that are in progress. */}
+      {AudioControls()}
       {isNotLoaded && (
         <div
           className="flex z-20 space-x-20
@@ -394,7 +396,7 @@ export default function AudioControlComponent({
       <div
         ref={playControlsBarRef}
         // putting same width contraints for main upper UI but as max width!
-        className={`flex justify-evenly items-center border rounded-lg border-white p-4 bg-[#111111] z-[15] max-w-[2280px] relative ${
+        className={`flex justify-evenly items-center border rounded-lg border-white p-4 bg-[#111111] z-15 max-w-[2280px] relative ${
           playin ? 'animate-pulse' : ''
         }  hover:shadow-[0px_0px_10px_1px_#777777]`}
         style={{

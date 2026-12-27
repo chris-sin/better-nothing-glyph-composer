@@ -343,7 +343,7 @@ export default function App() {
           <div className="flex justify-center px-1 sm:px-3">
             <Button
               variant="outline"
-              className={`py-4 sm:py-6 font-normal font-[ndot] uppercase tracking-wider text-lg sm:text-xl sm:inline-flex bg-white text-black hover:bg-black hover:outline hover:text-white duration-700 mx-auto mt-2 w-full`}
+              className={`py-4 sm:py-6 font-normal font-[ndot] uppercase tracking-wider text-lg sm:text-xl sm:inline-flex bg-white text-black hover:bg-black hover:outline-solid hover:text-white duration-700 mx-auto mt-2 w-full`}
               onClick={(e) => {
                 e.preventDefault();
                 loadAudioFile();

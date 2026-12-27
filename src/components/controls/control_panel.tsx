@@ -67,7 +67,9 @@ export default function MainTopPanel({
         }`}
       >
         {/*1st col - Title n all */}
-        <TitleAndControlsPanel />
+        {/* Called, not rendered as components: they are redefined on every render, so React would
+            rebuild their buttons each time and drop clicks that are in progress. */}
+        {TitleAndControlsPanel({})}
 
         {/* 2nd col - Config panel */}
         <SettingsPanel />
@@ -78,7 +80,7 @@ export default function MainTopPanel({
   function TitleAndControlsPanel({ className }: { className?: string }) {
     return (
       <div
-        className={`flex flex-col justify-between bg-[#111111] p-1 sm:p-3 rounded-md outline outline-[#212121]
+        className={`flex flex-col justify-between bg-[#111111] p-1 sm:p-3 rounded-md outline-solid outline-[#212121]
      hover:shadow-[0px_0px_5px_1px_#ffffff] duration-500 overflow-visible min-h-[200px] sm:min-h-[250px] lg:min-h-[300px] max-h-[45dvh] overflow-y-auto ${className}`}
       >
         <div className="space-y-2 sm:space-y-3">
@@ -90,7 +92,7 @@ export default function MainTopPanel({
           </h2>
 
           {/*  Info content */}
-          <div className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed">
+          <div className="text-xs sm:text-sm lg:text-base text-muted-foreground leading-relaxed sm:leading-5 lg:leading-6">
             Make ringtones with custom glyphs for your Nothing Phone, Supports auto generation of
             glyph synced to audio too!
             <br />
@@ -129,7 +131,7 @@ export default function MainTopPanel({
         {isAudioLoaded && (
           <div className="space-y-2 sm:space-y-3 lg:space-y-4">
             {/* Command Center */}
-            <CommandCenter />
+            {CommandCenter()}
             {/* Glyph Zone Add Center */}
             <div
               className="grid grid-flow-col border border-white rounded-lg p-1 sm:p-2"

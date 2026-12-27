@@ -33,7 +33,7 @@ export default function SaveDialog({ isOpen }: { isOpen: boolean }) {
     <Dialog open={val}>
       {/* TODO: Header comes down as a banner from top, fix and reimplement */}
       {/* <DialogHeader>Save File</DialogHeader>  */}
-      <DialogContent className="overflow-auto dontClose max-w-[90vw] sm:max-w-md">
+      <DialogContent className="overflow-auto max-w-[90vw] sm:max-w-md" showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="text-lg sm:text-xl">Saving ({saveProgress}% done)</DialogTitle>
           <DialogDescription className="text-sm sm:text-base">

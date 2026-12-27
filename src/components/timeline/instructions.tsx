@@ -6,7 +6,7 @@ export default function InstructionComponent() {
         Instructions
       </h2>
       <br />
-      <pre className="text-muted-foreground text-wrap overflow-auto max-h-[40dvh] sm:max-h-[60dvh] text-sm sm:text-base leading-relaxed">
+      <pre className="text-muted-foreground text-wrap overflow-auto max-h-[40dvh] sm:max-h-[60dvh] text-sm sm:text-base leading-relaxed sm:leading-6">
         1. Double press to add a glyph block, or choose Glyph Zone numbers from top left panel to
         add to that zone, a zone can target multiple glyphs (depending on device). Chose the add all
         button to add all glyphs block to the current time in audio.

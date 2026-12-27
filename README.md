@@ -58,6 +58,18 @@ https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
    - Use the top-right 3-dot menu to import your saved file.
    - Scroll to the top of 'Library' if you can’t find your file, preview it, and set it as your default ringtone.
 
+## 🛠️ Development
+
+This project uses [Bun](https://bun.sh) as its only package manager. Please don't commit lockfiles from other package managers.
+
+```bash
+bun install        # Install dependencies
+bun run dev        # Start the dev server
+bun run build      # Type check and build to dist/
+bun run lint       # Lint
+bun run preview    # Preview the production build
+```
+
 ## 🧪 Testing
 
 This project includes comprehensive test coverage to ensure reliability and correctness.
@@ -65,18 +77,38 @@ This project includes comprehensive test coverage to ensure reliability and corr
 ### Running Tests
 
 ```bash
-# Run all tests
-npm test
+# Run all tests once
+bun run test --run
 
 # Run tests in watch mode
-npm test -- --watch
+bun run test
 
 # Run tests with UI
-npm test:ui
+bun run test:ui
 
 # Run tests with coverage
-npm test:coverage
+bun run test:coverage
 ```
+
+> Use `bun run test`, not `bun test`. The latter starts Bun's own test runner, which ignores the Vitest setup.
+
+### Browser Tests
+
+These build the app and check it in Chromium, including saving and re-importing a ringtone.
+
+```bash
+# Once, to download the browser and take your own reference screenshots
+bunx playwright install chromium
+bun run test:e2e:update
+
+# Run the browser tests
+bun run test:e2e
+
+# Accept changed screenshots, after looking at them
+bun run test:e2e:update
+```
+
+Reference screenshots are not in Git, so take them from a version you know is good before you start changing things. Without them, the first run saves new ones and reports those tests as failed.
 
 ### Test Structure
 
@@ -102,8 +134,8 @@ Test fixtures are automatically generated and include:
 To regenerate test fixtures:
 
 ```bash
-npm run generate-fixtures
-npm run generate-video  # Requires FFmpeg
+bun run generate-fixtures
+bun run generate-video  # Requires FFmpeg
 ```
 
 ### Test Coverage

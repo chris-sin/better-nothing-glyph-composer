@@ -15,18 +15,16 @@ import { createMockGlyphStore, createMockGlyphBlock } from './test-utils';
 
 // Mock pako for compression
 vi.mock('pako', () => ({
-  default: {
-    deflate: vi.fn((data: string) => {
-      // Simple mock compression - just convert to Uint8Array
-      const encoder = new TextEncoder();
-      return encoder.encode(data);
-    }),
-    inflate: vi.fn((data: Uint8Array, _options: { to: string }) => {
-      // Simple mock decompression
-      const decoder = new TextDecoder();
-      return decoder.decode(data);
-    })
-  }
+  deflate: vi.fn((data: string) => {
+    // Simple mock compression - just convert to Uint8Array
+    const encoder = new TextEncoder();
+    return encoder.encode(data);
+  }),
+  inflate: vi.fn((data: Uint8Array) => {
+    // Simple mock decompression
+    const decoder = new TextDecoder();
+    return decoder.decode(data);
+  })
 }));
 
 describe('Helper Functions Tests', () => {

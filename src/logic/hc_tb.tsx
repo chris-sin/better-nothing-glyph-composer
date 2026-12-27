@@ -124,7 +124,7 @@ export default function TimelineBlockComponent({ glyphItem }: Props) {
           }}
           className={`h-full border-primary relative flex items-center cursor-auto border-red-500 rounded-md bg-[rgb(57,57,57)] text-black
              hover:shadow-[0px_0px_15px_1px_#ffffff] duration-200
-            ${glyphItem.isSelected ? 'outline outline-red-500 outline-[3px]' : ''} ${
+            ${glyphItem.isSelected ? 'outline-solid outline-red-500 outline-[3px]' : ''} ${
             isTrimActive ? '' : 'overflow-clip'
           }`}
           style={{
@@ -167,7 +167,7 @@ export default function TimelineBlockComponent({ glyphItem }: Props) {
               }}
               className={`text-white bg-red-500 absolute right-[-5px] cursor-col-resize select-none rounded-sm ${
                 isTrimActive
-                  ? 'h-screen w-[3px] p-0 absolute  bg-red-600 z-10 right-[0px]'
+                  ? 'h-screen w-[3px] p-0 absolute  bg-red-600 z-10 right-0'
                   : ' p-1 pb-[8px]'
               }`}
               style={{ x: x2, touchAction: 'none' }}

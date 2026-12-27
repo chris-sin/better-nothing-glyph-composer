@@ -1,6 +1,6 @@
 /**
  * Script to generate test fixture files
- * Run with: npx tsx scripts/generate-test-fixtures.ts
+ * Run with: bun scripts/generate-test-fixtures.ts
  */
 import { writeFileSync, existsSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';

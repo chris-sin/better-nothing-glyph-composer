@@ -135,7 +135,7 @@ export default function GlyphPreviewComponent({ isAudioLoaded }: { isAudioLoaded
           y,
           touchAction: 'none'
         }}
-        className="bg-[#090909] fixed right-2 sm:right-3 bottom-2 sm:bottom-3 z-20 rounded-[20px] h-[200px] sm:h-[300px] w-[100px] sm:w-[150px] text-center flex items-center justify-center outline outline-[#272727] hover:shadow-[0px_0px_20px_1px_#aaaaaa] duration-500 cursor-move"
+        className="bg-[#090909] fixed right-2 sm:right-3 bottom-2 sm:bottom-3 z-20 rounded-[20px] h-[200px] sm:h-[300px] w-[100px] sm:w-[150px] text-center flex items-center justify-center outline-solid outline-[#272727] hover:shadow-[0px_0px_20px_1px_#aaaaaa] duration-500 cursor-move"
       >
         {/* actual glyphs lights */}
         {previewComponent}

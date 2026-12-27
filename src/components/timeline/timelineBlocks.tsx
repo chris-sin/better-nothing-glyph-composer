@@ -93,7 +93,7 @@ export default function TimelineBlockComponent({ glyphItem }: Props) {
     };
   }, []);
 
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const selection = useContext(SelectionContext);
   const isSelected = useSelected(ref, selection);
   useEffect(() => {
@@ -141,7 +141,7 @@ export default function TimelineBlockComponent({ glyphItem }: Props) {
             }
           }}
           className={`h-full border-primary relative flex items-center cursor-auto rounded-md bg-white text-black ${
-            glyphItem.isSelected ? 'outline outline-red-600 outline-[3px]' : ''
+            glyphItem.isSelected ? 'outline-solid outline-red-600 outline-[3px]' : ''
           } hover:shadow-[0px_0px_10px_1px_#ffffff] duration-200`}
           style={{
             width: `${(glyphItem.durationMilis / 1000) * timelinePixelFactor}px`,
@@ -171,7 +171,7 @@ export default function TimelineBlockComponent({ glyphItem }: Props) {
               }}
               className={`text-white bg-[red] absolute right-[-5px] cursor-col-resize select-none rounded-sm ${
                 isTrimActive
-                  ? 'h-screen w-[2px] p-0 absolute  bg-[red] z-10 right-[0px]'
+                  ? 'h-screen w-[2px] p-0 absolute  bg-[red] z-10 right-0'
                   : ' p-1 pb-[8px]'
               }`}
               style={{ x: x2, touchAction: 'none' }}

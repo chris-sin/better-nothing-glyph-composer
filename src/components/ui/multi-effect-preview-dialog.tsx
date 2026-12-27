@@ -96,7 +96,7 @@ export default function AllEffectPreviewDialog({
             variant="outline"
             size="sm"
             onClick={onPlayPause}
-            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200"
+            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200"
             title={isVideoPlaying ? 'Pause playback' : 'Play audio'}
           >
             {isVideoPlaying ? (
@@ -116,7 +116,7 @@ export default function AllEffectPreviewDialog({
             variant="outline"
             size="sm"
             onClick={onStop}
-            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-none active:scale-95 transition-all duration-200"
+            className="border-white/20 text-white hover:bg-white/10 hover:border-white/40 focus:ring-2 focus:ring-white/40 focus:outline-hidden active:scale-95 transition-all duration-200"
             title="Stop playback and reset to beginning"
           >
             <Square className="h-4 w-4 mr-1" />

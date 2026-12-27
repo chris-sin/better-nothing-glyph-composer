@@ -42,53 +42,55 @@ if (typeof File.prototype.arrayBuffer === 'undefined') {
 
 // Mock AudioContext for test environment
 if (typeof window.AudioContext === 'undefined') {
-  (global as any).AudioContext = vi.fn().mockImplementation(() => ({
-    decodeAudioData: vi.fn(async (_arrayBuffer: ArrayBuffer) => {
-      const sampleRate = 44100;
-      const duration = 5.0; // 5 seconds for metronome
-      const numberOfChannels = 2;
-      const length = sampleRate * duration;
+  (global as any).AudioContext = vi.fn().mockImplementation(function () {
+    return {
+      decodeAudioData: vi.fn(async (_arrayBuffer: ArrayBuffer) => {
+        const sampleRate = 44100;
+        const duration = 5.0; // 5 seconds for metronome
+        const numberOfChannels = 2;
+        const length = sampleRate * duration;
 
-      return {
-        sampleRate,
-        duration,
-        numberOfChannels,
-        length,
-        getChannelData: vi.fn((_channelIndex: number) => {
-          return new Float32Array(length).fill(0);
-        }),
-        copyFromChannel: vi.fn(),
-        copyToChannel: vi.fn()
-      };
-    }),
-    // Mock createAnalyser for FFT analysis (used in preset processing)
-    createAnalyser: vi.fn(() => {
-      const analyser = {
-        fftSize: 2048,
-        smoothingTimeConstant: 0.8,
-        get frequencyBinCount() {
-          return this.fftSize / 2;
-        },
-        getByteTimeDomainData: vi.fn(),
-        getByteFrequencyData: vi.fn(),
-        getFloatTimeDomainData: vi.fn(),
-        getFloatFrequencyData: vi.fn()
-      };
-      return analyser;
-    }),
-    // Mock createBufferSource for audio source nodes
-    createBufferSource: vi.fn(() => ({
-      buffer: null,
-      connect: vi.fn(),
-      disconnect: vi.fn(),
-      start: vi.fn(),
-      stop: vi.fn()
-    })),
-    sampleRate: 44100,
-    currentTime: 0,
-    destination: {},
-    state: 'running'
-  }));
+        return {
+          sampleRate,
+          duration,
+          numberOfChannels,
+          length,
+          getChannelData: vi.fn((_channelIndex: number) => {
+            return new Float32Array(length).fill(0);
+          }),
+          copyFromChannel: vi.fn(),
+          copyToChannel: vi.fn()
+        };
+      }),
+      // Mock createAnalyser for FFT analysis (used in preset processing)
+      createAnalyser: vi.fn(() => {
+        const analyser = {
+          fftSize: 2048,
+          smoothingTimeConstant: 0.8,
+          get frequencyBinCount() {
+            return this.fftSize / 2;
+          },
+          getByteTimeDomainData: vi.fn(),
+          getByteFrequencyData: vi.fn(),
+          getFloatTimeDomainData: vi.fn(),
+          getFloatFrequencyData: vi.fn()
+        };
+        return analyser;
+      }),
+      // Mock createBufferSource for audio source nodes
+      createBufferSource: vi.fn(() => ({
+        buffer: null,
+        connect: vi.fn(),
+        disconnect: vi.fn(),
+        start: vi.fn(),
+        stop: vi.fn()
+      })),
+      sampleRate: 44100,
+      currentTime: 0,
+      destination: {},
+      state: 'running'
+    };
+  });
 }
 
 // Patch document.createElement to handle audio and canvas elements properly

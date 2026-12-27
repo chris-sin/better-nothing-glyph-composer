@@ -66,12 +66,12 @@ export default function DotMatrixSettingsDialog({
     <>
       {/* Backdrop */}
       {open && (
-        <div className="fixed inset-0 bg-black/30 z-[55]" onClick={() => onOpenChange(false)} />
+        <div className="fixed inset-0 bg-black/30 z-55" onClick={() => onOpenChange(false)} />
       )}
 
       {/* Side Panel */}
       <div
-        className={`fixed top-0 left-0 h-full w-80 bg-black/95 border-r border-white/20 z-[60] transform transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 h-full w-80 bg-black/95 border-r border-white/20 z-60 transform transition-transform duration-300 ease-in-out ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

@@ -2,7 +2,7 @@ import { kMaxBrightness, kTimeStepMilis } from '@/lib/consts';
 import dataStore from '@/lib/data_store';
 import { GlyphBlock, GlyphStore } from '@/lib/glyph_model';
 import { convertArrayToObjects, showPopUp } from '@/lib/helpers';
-import pako from 'pako';
+import { deflate, inflate } from 'pako';
 
 export function encodeStuffTheWayNothingLikesIt(input: string | undefined): string | undefined {
   if (!input) {
@@ -23,7 +23,7 @@ export function encodeStuffTheWayNothingLikesIt(input: string | undefined): stri
 
     // const utf8Encoded = new TextEncoder().encode(csv); //No need as Pako does this outta the box
 
-    const compressedData = pako.deflate(input, { level: 9 });
+    const compressedData = deflate(input, { level: 9 });
 
     if (!compressedData || compressedData.length === 0) {
       console.error('encodeStuffTheWayNothingLikesIt: Compression failed - no data returned');
@@ -97,14 +97,14 @@ export function restoreAppGlyphData(base64DataArr: string[]): GlyphStore | undef
     // to binary
     const binaryData = decodeBase64(cleanBase64String(base64DataArr[0]));
 
-    let decompressedData = pako.inflate(binaryData, { to: 'string' });
+    let decompressedData = inflate(binaryData, { toText: true });
 
     // try 2nd regex result to hit
     if (!decompressedData) {
       console.log('Info: 1st import strategy failed, trying the 2nd one...');
       const binaryData = decodeBase64(cleanBase64String(base64DataArr[1]));
 
-      decompressedData = pako.inflate(binaryData, { to: 'string' });
+      decompressedData = inflate(binaryData, { toText: true });
     }
 
     return actuallyRestoreGlyphData(decompressedData);
