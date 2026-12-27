@@ -84,7 +84,7 @@ async function showMatrixTour() {
   await page.goto(`${base}/np3`);
   await page.getByRole('tab', { name: 'Settings' }).click();
   await page.getByRole('button', { name: 'Show me around again' }).click();
-  for (let step = 1; step <= 7; step++) {
+  for (let step = 1; step <= 8; step++) {
     await page.waitForTimeout(500);
     await save(page, `np3-tour-${step}`);
     await page.keyboard.press('ArrowRight');

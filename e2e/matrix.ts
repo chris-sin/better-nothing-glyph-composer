@@ -17,7 +17,7 @@ export async function openMatrix(page: Page, path = '/np3') {
   await page.goto(path);
   await expect(page.getByRole('region', { name: 'Light effects' })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.getByTestId('frame-number')).toBeVisible();
+  await expect(page.getByText('preview of the effect')).toBeVisible();
 }
 
 export async function pickSong(
