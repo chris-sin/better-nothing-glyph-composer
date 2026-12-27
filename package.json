@@ -16,8 +16,7 @@
     "test:coverage": "vitest --coverage",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
-    "generate-fixtures": "bun scripts/generate-test-fixtures.ts",
-    "generate-video": "./scripts/generate-video-with-ffmpeg.sh"
+    "generate-themes": "bun e2e/scripts/generate-themes.ts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.13.0",
