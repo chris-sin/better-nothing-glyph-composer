@@ -7,7 +7,7 @@ import { useDebounced } from '../hooks/useDebounced';
 import type { AudioAnalysis } from '../lib/audio_analysis';
 import { createToneMap, type DisplaySettings } from '../lib/display_settings';
 import { CLIP_SECONDS, createClipRecorder } from '../lib/effect_clips';
-import { matchesQuery } from '../lib/search';
+import { matchesQuery } from '@/lib/search';
 import Chip from '@/components/ui/chip';
 import EffectTile from './EffectTile';
 import SearchField from './SearchField';
