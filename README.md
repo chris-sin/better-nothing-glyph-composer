@@ -1,14 +1,37 @@
-# 🌟 Better Nothing Glyph Composer (ツ)
+<div align="center">
 
-Bring your Nothing Phone's tones to life with light and sound! This side project is my attempt to add a fun and creative twist to my Nothing Phone (1) experience. As an already overworked developer, I put this together in my spare time, so any help is greatly appreciated. With this app, you can craft custom ringtones from your favorite audio files and synchronize them with the light patterns on the back of your Nothing phone, known as "Glyphs".
+<img src="demo/title.svg" alt="BNGC" width="640" />
+
+# Better Nothing Glyph Composer (ツ)
+
+**Turn your songs into light for every Nothing Phone.**
+
+[**Open the app**](https://better-nothing-glyph-composer.pages.dev/) · [Features](#-features) · [How to use](#-how-to-use) · [Discord](https://discord.com/channels/930878214237200394/1275717674634051661)
+
+<img src="demo/effects.gif" alt="Ten of the light effects for the Glyph Matrix, moving to a song" width="720" />
+
+</div>
+
+Make your own ringtones with light patterns for the back of your Nothing Phone, known as "Glyphs". Drop in a song, let the app make a light show or build it block by block, and import it in Nothing's Composer app. Everything runs in your browser, and your songs stay there.
+
+I started this side project to add a fun and creative twist to my Phone (1). I work on it in my spare time, so any help is greatly appreciated.
 
 ## 👾 Demo
 
-Screenshot:
+**A timeline for every light**, or a whole show made from the music:
 
-![Screenshot BNGC](demo/SS.png)
+![The timeline with a light show for Phone (2)](demo/timeline.png)
 
-Videos:
+**83 light effects** for the Glyph Matrix, which follow your song:
+
+![The effects for Phone (3), with their settings](demo/effects.png)
+
+**Draw it yourself**, frame by frame. The previous drawing shows in red:
+
+![A smiling face, drawn on the matrix of Phone (4a) Pro](demo/drawing.png)
+
+<details>
+<summary>Videos</summary>
 
 https://github.com/user-attachments/assets/c1c50cbe-a1ae-49be-8d99-273252b56eb7
 
@@ -16,47 +39,83 @@ https://github.com/user-attachments/assets/c75d99f3-87ec-4478-bbb7-96d15cb12880
 
 https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 
+</details>
+
+## 📱 Supported phones
+
+| Phone | Lights |
+| --- | --- |
+| Phone (1) | 5, or 15 separate zones |
+| Phone (2) | 33 zones |
+| Phone (2a), Phone (2a) Plus | 26 zones |
+| Phone (3a), Phone (3a) Pro | 36 zones |
+| Phone (4a) | 6, or 7 with the red light (unofficial) |
+| Phone (4b) | 4 (beta) |
+| Phone (3) | 25×25 Glyph Matrix, in its own editor |
+| Phone (4a) Pro | 13×13 Glyph Matrix, in the same editor (beta) |
+
+Phone (3a) Lite has a single notification light and the CMF phones have none, so there is nothing to compose for.
+
 ## 🚀 Features
 
-- **Load Audio Files**: Import your favorite `.mp3` or `.ogg` files to start creating.
-- **Media Controls**: Easily play, pause, stop, and seek through your audio tracks.
-- **Auto Generate Glyphs**: Generate Glyph lighting automatically on basis of audio, for all Nothing Phone (in Alpha)
-- **Glyph Editing**: Customize Glyphs with an intuitive editor that feels like a professional timeline tool.
-- **Interactive Glyph Blocks**:
-  - Add as many glyph blocks as you'd like
-  - Don't like a glyph block? Delete it.
-  - Drag to move a block around
-  - Select to Trim and adjust
-  - Keyboard gestures like spacebar to play/pause
-  - Auto Generate Glyph effects
-  - Generate Glyph Blocks on basis of custom parameters
-  - ...and tons more
-- **Visual Navigation**: Scroll to explore your glyph edits on track effortlessly.
-- **Tip**: Hovering over elements for a while will show a helpful pop up with tips in most cases!
+**For all phones**
 
-## 🎨 How to Use (Instructions)
+- **Your music**: drop an audio file, trim it, or open a finished glyph `.ogg` to change it
+- **Undo and redo** for everything, with the name of each step
+- **Floating phone**: puts the phone in a small window, so that your work gets the whole screen
+- **Projects**: save your work as a file and go on later
+- **Quick tour** on your first visit. Settings can replay it
 
-1. **Load Your Audio**:
+**Phones with light bars**
 
-   - Start by loading your audio file (supports `.mp3` and `.ogg` formats).
+- **Timeline**: drag, resize, split and copy blocks that snap to each other and to the beat
+- **Auto mode**: makes a light show from the music. Five styles with their own settings: choose the sound to follow, the lights and the part of the song, and build up a show in layers
+- **Play along**: hold the keys 1 to 9 while the song plays
+- **Collapsible lights**: edit a long light, such as the ring of Phone (2), as one row, or each of its segments
 
-2. **Edit Glyphs**:
+**Phones with a Glyph Matrix**
 
-   - **Double tap** on the track to add a Glyph block.
-   - **Right click** on a block to delete it.
-   - **Drag** from the left side to move, or from the right to resize.
-   - **Select** and select right trim handle to trim and adjust
-   - **Scroll** right and left (x-axis) to explore your track effortlessly.
+- **83 effects** that follow your song, with live previews, a search, their own settings and animations for the start and end
+- **Drawing**: pen, lines, shapes, fill and mirrors in both directions, over an effect or on black. The previous drawing shows in red, to help you with the next one
+- **Video**: turns a video into light
+
+## 🎨 How to use
+
+1. **Pick Your Phone and a Song**:
+
+   - Choose your phone at the top, then drop a song (or a glyph `.ogg`) anywhere on the page and trim it.
+
+2. **Make the Lights**:
+
+   - Let the app do it in the **Auto** tab, or **tap a light** on the phone to add a block at the playhead.
+   - **Double click** a timeline row to add a block there.
+   - **Drag** a block to move it, also to another row, or drag either end to change its length. Blocks snap to each other and to the beat.
+   - **Hold keys 1 to 9** while the song plays to play the lights along with it.
+   - **Right click** for effects and more, or change the selected blocks in the side panel.
+   - On a phone with a **Glyph Matrix**, pick an effect, or press **Draw frames** and draw on the matrix.
+   - The **Help** tab lists every shortcut.
 
 3. **Save Your Creation**:
 
-   - Click the save icon (floppy disk), rename your file (make sure it ends with `.ogg`), and save it.
+   - Press **Export .ogg**.
 
 4. **Apply Your Ringtone**:
    - Open the official Composer app from Nothing.
    - Go to 'Library' via the 3-dash icon (make sure you have existing recordings for the icon to appear).
    - Use the top-right 3-dot menu to import your saved file.
    - Scroll to the top of 'Library' if you can’t find your file, preview it, and set it as your default ringtone.
+
+## 🛠️ Development
+
+This project uses [Bun](https://bun.sh) as its only package manager. Please don't commit lockfiles from other package managers.
+
+```bash
+bun install        # Install dependencies
+bun run dev        # Start the dev server
+bun run build      # Type check and build to dist/
+bun run lint       # Lint
+bun run preview    # Preview the production build
+```
 
 ## 🧪 Testing
 
@@ -65,58 +124,53 @@ This project includes comprehensive test coverage to ensure reliability and corr
 ### Running Tests
 
 ```bash
-# Run all tests
-npm test
+# Run all tests once
+bun run test --run
 
 # Run tests in watch mode
-npm test -- --watch
+bun run test
 
 # Run tests with UI
-npm test:ui
+bun run test:ui
 
 # Run tests with coverage
-npm test:coverage
+bun run test:coverage
 ```
 
-### Test Structure
+> Use `bun run test`, not `bun test`. The latter starts Bun's own test runner, which ignores the Vitest setup.
 
-- **Unit Tests**: Test individual functions and utilities
+### Browser Tests
 
-  - `helpers.test.ts` - Helper functions and utilities
-  - `import.test.ts` - JSON import and file validation
-  - `export.test.ts` - CSV generation and encoding
-  - `process.test.ts` - Video and audio processing logic
-
-- **Integration Tests**: Test complete workflows
-  - `np3-integration.test.ts` - NP3 device audio/video processing
-  - `np3-output-generation.test.ts` - End-to-end output file generation
-  - `multi-device-audio-format.test.ts` - Multi-device (NP1, NP2, NP3) and multi-format (WAV, MP3, OGG, AAC) compatibility
-
-### Test Fixtures
-
-Test fixtures are automatically generated and include:
-
-- **Audio Files**: Metronome beeps (5 seconds, 5 beeps at 1-second intervals) in WAV, MP3, and OGG formats
-- **Video Files**: 120-frame test video (2 seconds at 60fps) with frame numbers
-
-To regenerate test fixtures:
+These build the app and check it in Chromium, including saving and re-importing a ringtone.
 
 ```bash
-npm run generate-fixtures
-npm run generate-video  # Requires FFmpeg
+# Once, to download the browser and take your own reference screenshots
+bunx playwright install chromium
+bun run test:e2e:update
+
+# Run the browser tests
+bun run test:e2e
+
+# Accept changed screenshots, after looking at them
+bun run test:e2e:update
 ```
 
-### Test Coverage
+Reference screenshots are not in Git, so take them from a version you know is good before you start changing things. Without them, the first run saves new ones and reports those tests as failed.
 
-The test suite validates:
+### What the Tests Cover
 
-- ✅ Audio processing for all formats (WAV, MP3, OGG, AAC)
-- ✅ Video processing with crop settings
-- ✅ Frame analysis and brightness map generation
-- ✅ CSV data generation and encoding
-- ✅ OGG file generation with embedded glyph data
-- ✅ Multi-device compatibility (NP1, NP2, NP3)
-- ✅ End-to-end workflows (import → process → export)
+- `src/__tests__/`: the block store and undo, CSV export and import, device details, auto-generation, Glyph Matrix effects and drawings, audio analysis and video frames. Test sounds are created in code.
+- `e2e/`: the real app in Chromium with real audio decoding and FFmpeg, on both editors.
+
+### Sample Songs
+
+`e2e/assets/` has three short songs made for this project: `house` (124 BPM), `lofi` (80 BPM, quiet) and `drum-and-bass` (174 BPM, very loud). `themes.json` holds the exact time of every drum hit, which the beat-sync tests compare with the exported light. Load them into the app to try things out by hand.
+
+`cover.mp3` is a short sound with album art, for the effects that show it.
+
+`bun run readme-images` takes the pictures of this page again. It needs FFmpeg and a running `bun run preview`.
+
+To change the songs, edit `e2e/scripts/generate-themes.ts` and run `bun run generate-themes` (requires FFmpeg).
 
 ## 📜 Early Release Notes
 
@@ -143,7 +197,7 @@ Disclaimer: I am not affiliated with Nothing. This is just a personal hobby proj
 
 ---
 
-_Made with ❤️ by Krishnagopal Sinha_
+*Made with ❤️ by chris.\_.sin*
 
 ## 🤝 Donation Links
 
@@ -151,24 +205,14 @@ _Made with ❤️ by Krishnagopal Sinha_
 
 ## TODO:
 
--[X] Auto Generate Glyphs
-
--[X] Exit confirmation feat. as while sliding on laptop one may trigger back gesture
-
--[X] Read glyph data from input ogg files
-
--[ ] Solve existing github issues
-
--[X] Add various effect feature
-
--[X] Snap to grid feature added, with BPM support and stuff!
-
--[X] Custom Rom Glyph Data Export
-
--[ ] Fix Timeline preview in composer or make it empty ish or somthing?
-
--[X] UI Refresh :eyes:
-
--[X] Add audio beat map / waveform
-
--[ ] Add visualizer or would that just slow the website down ?
+- [x] Auto Generate Glyphs
+- [x] Exit confirmation feat. as while sliding on laptop one may trigger back gesture
+- [x] Read glyph data from input ogg files
+- [ ] Solve existing github issues
+- [x] Add various effect feature
+- [x] Snap to grid feature added, with BPM support and stuff!
+- [x] Custom Rom Glyph Data Export
+- [ ] Fix Timeline preview in composer or make it empty ish or somthing?
+- [x] UI Refresh :eyes:
+- [x] Add audio beat map / waveform
+- [ ] Add visualizer or would that just slow the website down ?

@@ -1,10 +1,6 @@
 # Logs
 logs
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
@@ -22,6 +18,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+*.md
 
 # Million Lint
 .million
@@ -30,3 +27,14 @@ dist-ssr
 src/__tests__/fixtures/files/
 src/output/
 src/__tests__/output/
+
+# Playwright
+playwright-report/
+test-results/
+e2e/*-snapshots/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Screenshots taken with e2e/scripts/take-screenshots.ts
+e2e/screenshots/

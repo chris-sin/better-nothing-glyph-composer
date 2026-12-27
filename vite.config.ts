@@ -1,14 +1,15 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
-import path from 'path';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'url';
 
 // https://vitejs.dev/config/
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src')
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
   optimizeDeps: {
@@ -17,31 +18,20 @@ export default defineConfig({
   },
   build: {
     target: 'es2020',
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: false,
-        drop_debugger: true
-      }
-    },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'ui-components': [
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-popover',
-            '@radix-ui/react-select',
-            '@radix-ui/react-slider',
-            '@radix-ui/react-switch',
-            '@radix-ui/react-checkbox',
-            '@radix-ui/react-label',
-            '@radix-ui/react-slot'
-          ],
-          'audio-processing': ['@wavesurfer/react', 'wavesurfer.js', 'meyda'],
-          'ffmpeg-core': ['@ffmpeg/ffmpeg', '@ffmpeg/util'],
-          utils: ['clsx', 'tailwind-merge', 'class-variance-authority'],
-          icons: ['lucide-react']
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules\/(react|react-dom|scheduler)\// },
+            { name: 'ui-components', test: /node_modules\/(radix-ui|@radix-ui|@floating-ui)\// },
+            { name: 'audio-processing', test: /node_modules\/wavesurfer\.js\// },
+            { name: 'ffmpeg-core', test: /node_modules\/@ffmpeg\// },
+            {
+              name: 'utils',
+              test: /node_modules\/(clsx|tailwind-merge|class-variance-authority)\//
+            },
+            { name: 'icons', test: /node_modules\/lucide-react\// }
+          ]
         }
       }
     },

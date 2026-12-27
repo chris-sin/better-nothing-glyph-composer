@@ -1,15 +1,113 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:is(.dark *));
+
+/* The app is always dark, so there is one set of colours. */
+:root {
+  --background: #08080a;
+  --foreground: #f3f3f5;
+  --card: #111114;
+  --card-foreground: #f3f3f5;
+  --popover: #111114;
+  --popover-foreground: #f3f3f5;
+  --primary: #f3f3f5;
+  --primary-foreground: #08080a;
+  --secondary: #18181d;
+  --secondary-foreground: #f3f3f5;
+  --muted: #18181d;
+  --muted-foreground: #8e8e9a;
+  --accent: #18181d;
+  --accent-foreground: #f3f3f5;
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: #f3f3f5;
+  --border: #222228;
+  --input: #32323c;
+  --ring: hsl(0 0% 83.1%);
+
+  --radius: 0.75rem;
+}
+
+/* Tailwind 4 changed its palette. These are the Tailwind 3 shades the app was designed with. */
+@theme {
+  /* Red marks the main action, the playhead and what is selected in the timeline. */
+  --color-signal: #d71921;
+  --color-signal-strong: #e52028;
+  --color-surface: #111114;
+  --color-rail: #0c0c0f;
+  --color-line-strong: #32323c;
+
+  --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-900: #111827;
+  --color-red-50: #fef2f2;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-yellow-50: #fefce8;
+  --color-yellow-200: #fef08a;
+  --color-yellow-800: #854d0e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  /* Tailwind 4 dropped the pointer cursor on buttons. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @font-face {
   font-family: 'ndot';
-  src: local('ndot'), url(./fonts/ndot.otf) format('opentype');
+  src:
+    local('ndot'),
+    url(./fonts/ndot.otf) format('opentype');
 }
 
 .neon {
   color: #fff;
-  text-shadow: 0 0 5px #fff, 0 0 20px #fff, 0 0 50px rgb(203, 255, 255);
+  text-shadow:
+    0 0 5px #fff,
+    0 0 20px #fff,
+    0 0 50px rgb(203, 255, 255);
 }
 
 .flicker-slow {
@@ -18,10 +116,6 @@
 
 .flicker-vslow {
   animation: flicker 5s linear infinite;
-}
-
-.flicker-fast {
-  animation: flicker 1s linear infinite;
 }
 
 @keyframes flicker {
@@ -45,111 +139,10 @@
   }
 }
 
-#root {
-  /* max-width: 1920px; */
-  /* box-shadow: 1px -2px 97px 7px rgba(89, 89, 89, 0.67);
-  -webkit-box-shadow: 1px -2px 97px 7px rgba(31, 31, 31, 0.67);
-  -moz-box-shadow: 1px -2px 97px 7px rgba(40, 40, 40, 0.67); */
-  /* background-color: green; */
-  height: 100dvh;
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-/* Custom slider styling for video progress bar */
-.slider::-webkit-slider-thumb {
-  appearance: none;
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  background: white;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.slider::-moz-range-thumb {
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  background: white;
-  cursor: pointer;
-  border: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.slider::-webkit-slider-track {
-  background: transparent;
-  border: none;
-}
-
-.slider::-moz-range-track {
-  background: transparent;
-  border: none;
+/* A canvas with one pixel per LED: the mask cuts a round dot out of each. */
+.led-matrix {
+  image-rendering: pixelated;
+  mask: radial-gradient(circle closest-side, #000 calc(86% - 0.5px), transparent calc(86% + 0.5px));
 }
 
 .checkbox-round {
@@ -169,36 +162,20 @@
   border: none;
 }
 
-/* ScrollBar Styling */
 html {
-  scrollbar-width: thin; 
-  scrollbar-color: rgba(136, 136, 136, 0.5) rgba(241, 241, 241, 0.3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .neon * {
+    animation: none;
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(241, 241, 241, 0.3); 
-  border-radius: 10px; 
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(136, 136, 136, 0.5);
-  border-radius: 10px;
-  border: 2px solid rgba(241, 241, 241, 0.3); 
-  background-clip: padding-box; 
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(85, 85, 85, 0.7);
-}
-
-::-webkit-scrollbar-thumb:active {
-  background: rgba(51, 51, 51, 0.8);
-}
-
-::-webkit-scrollbar-button {
-  display: none; 
+/* The tour scrolls these into view, and on small screens the header would cover them. */
+@media (width < 64rem) {
+  [data-tour] {
+    scroll-margin-top: 6.75rem;
+  }
 }
