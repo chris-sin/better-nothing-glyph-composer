@@ -32,3 +32,9 @@ src/__tests__/output/
 playwright-report/
 test-results/
 e2e/*-snapshots/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Screenshots taken with e2e/scripts/take-screenshots.ts
+e2e/screenshots/
