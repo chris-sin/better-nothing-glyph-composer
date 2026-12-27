@@ -6,6 +6,7 @@ import {
   openDrawing,
   openMatrix,
   PHONES,
+  playButton,
   saveAndReadRows,
   surfaceOf
 } from './matrix';
@@ -39,7 +40,7 @@ for (const { name, path, size } of PHONES) {
 test.beforeEach(({ page }) => page.setViewportSize({ width: 1440, height: 900 }));
 
 test('strokes are undone one by one, and the right button erases', async ({ page }) => {
-  await openMatrix(page);
+  await loadMatrixSong(page);
   await openDrawing(page);
   await drawLine(page, 25, [5, 5], [15, 5]);
   await expect(page.locator(drawn)).toHaveCount(1);
@@ -54,7 +55,7 @@ test('strokes are undone one by one, and the right button erases', async ({ page
 });
 
 test('frames are repeated, copied, pasted and deleted, also several at once', async ({ page }) => {
-  await openMatrix(page);
+  await loadMatrixSong(page);
   await openDrawing(page);
   await drawLine(page, 25, [5, 5], [15, 5]);
   await page.keyboard.press('Control+d');
@@ -72,7 +73,7 @@ test('frames are repeated, copied, pasted and deleted, also several at once', as
 });
 
 test('changing the phone asks before it removes drawings', async ({ page }) => {
-  await openMatrix(page);
+  await loadMatrixSong(page);
   await openDrawing(page);
   await drawLine(page, 25, [5, 5], [15, 5]);
   await page.getByRole('radio', { name: 'Phone (4a) Pro' }).click();
@@ -110,7 +111,7 @@ test('a project can be saved and opened again', async ({ page }) => {
 });
 
 test('drawing works in the floating window too', async ({ page }) => {
-  await openMatrix(page);
+  await loadMatrixSong(page);
   await openDrawing(page);
   await page.getByRole('button', { name: 'Float', exact: true }).click();
   await drawLine(page, 25, [8, 12], [16, 12]);
@@ -128,4 +129,88 @@ test('the tour shows itself once', async ({ page }) => {
   await expect(surfaceOf(page)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('region', { name: 'Light effects' })).toBeVisible();
+});
+
+test('nothing of the demo song is left after the tour', async ({ page }) => {
+  await openMatrix(page);
+  const empty = async () => {
+    await expect(playButton(page)).toBeDisabled();
+    await expect(page.locator('[data-tour="tools"]')).toContainText('0.00 / 0.00');
+    await page.keyboard.press('Space');
+    await openDrawing(page);
+    await expect(page.getByRole('button', { name: 'Choose a song' })).toBeVisible();
+    await expect(surfaceOf(page)).toBeHidden();
+    await page.getByRole('radio', { name: 'Effects' }).click();
+  };
+  await empty();
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Show me around again' }).click();
+  await expect(page.locator('[data-tour="tools"]')).toContainText('/ 8.00');
+  await page.keyboard.press('Escape');
+  await empty();
+  // The effects can still be tried.
+  const picture = () =>
+    page
+      .locator('[data-tour="matrix"] canvas')
+      .first()
+      .evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL());
+  const before = await picture();
+  await expect.poll(picture).not.toBe(before);
+});
+
+test('shapes are mirrored to all quarters, and can be moved', async ({ page }) => {
+  await loadMatrixSong(page);
+  await page.getByRole('button', { name: 'No effect' }).click();
+  await openDrawing(page);
+  await page.getByRole('button', { name: 'Line', exact: true }).click();
+  await expect(page.getByText('Drag from one end to the other.')).toBeVisible();
+  await page.keyboard.press('m');
+  await page.keyboard.press('Shift+M');
+  await expect(page.getByTestId('mirror-line')).toHaveCount(2);
+  await drawLine(page, 25, [6, 8], [9, 8]);
+  await page.keyboard.press('v');
+  await drawLine(page, 25, [12, 12], [13, 12]);
+
+  const row = (await saveAndReadRows(page))[0];
+  const lit = row.flatMap((level, i) => (level > 0 ? [[i % 25, Math.floor(i / 25)]] : []));
+  const columns = [7, 8, 9, 10, 16, 17, 18, 19];
+  expect(lit).toEqual([8, 16].flatMap((y) => columns.map((x) => [x, y])));
+  // Every drag was one step.
+  await page.keyboard.press('Control+z');
+  await expect(page.locator(drawn)).toHaveCount(1);
+  await page.keyboard.press('Control+z');
+  await expect(page.locator(drawn)).toHaveCount(0);
+});
+
+test('the previous drawing shows in red, and only if wanted', async ({ page }) => {
+  await loadMatrixSong(page);
+  await openDrawing(page);
+  await drawLine(page, 25, [5, 5], [15, 5]);
+  const redPixels = () =>
+    surfaceOf(page)
+      .locator('canvas')
+      .first()
+      .evaluate((canvas) => {
+        const { data } = (canvas as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, 25, 25);
+        return data.filter((value, i) => i % 4 === 3 && value > 0 && data[i - 3] > 200).length;
+      });
+  expect(await redPixels()).toBe(0);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(redPixels).toBe(11);
+  await page.getByRole('button', { name: 'Previous drawing' }).click();
+  await expect.poll(redPixels).toBe(0);
+});
+
+test('pasting right after going to another frame lands there', async ({ page }) => {
+  await loadMatrixSong(page);
+  await openDrawing(page);
+  await drawLine(page, 25, [5, 5], [15, 5]);
+  await page.keyboard.press('Control+c');
+  // Both in one task, so that nothing is drawn in between.
+  await page.evaluate(() => {
+    document.querySelector<HTMLElement>('[data-cell="4"]')!.click();
+    const init = { key: 'v', code: 'KeyV', ctrlKey: true, bubbles: true };
+    document.body.dispatchEvent(new KeyboardEvent('keydown', init));
+  });
+  await expect(page.locator('[data-cell="4"]')).toHaveAccessibleName(/drawn/);
 });
