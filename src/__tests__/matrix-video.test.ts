@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { type CropCircle, cropSquare, defaultCrop } from '@/np3/lib/crop';
-import { splitFrames } from '@/np3/lib/process_video';
-import { createSilentWav } from '@/np3/lib/silent_wav';
+import { type CropCircle, cropSquare, defaultCrop } from '@/matrix/lib/crop';
+import { splitFrames } from '@/matrix/lib/process_video';
+import { createSilentWav } from '@/matrix/lib/silent_wav';
 
 const crop = (changes: Partial<CropCircle>): CropCircle => ({
   ...defaultCrop(640, 360),

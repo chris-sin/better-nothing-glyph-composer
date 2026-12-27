@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { applyToneMap, createToneMap, defaultDisplaySettings } from '@/np3/lib/display_settings';
-import { framesToCsv } from '@/np3/lib/export_frames';
-import { createFrame, PIXELS } from '@/np3/lib/matrix';
+import { applyToneMap, createToneMap, defaultDisplaySettings } from '@/matrix/lib/display_settings';
+import { framesToCsv } from '@/matrix/lib/export_frames';
+import { createFrame, PIXELS } from '@/matrix/lib/matrix';
 
 const settings = { ...defaultDisplaySettings('audio'), threshold: 0 };
 
