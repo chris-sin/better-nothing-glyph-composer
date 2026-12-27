@@ -1,5 +1,5 @@
 import { clamp, easeOut, hash01, TAU, wrap } from '../draw/math';
-import { CENTER, FPS, MATRIX_SIZE, type Pixel, PIXELS } from '../lib/matrix';
+import { FPS, type Matrix, type Pixel } from '../lib/matrix';
 
 export interface TransitionSettings {
   /** Index into `TRANSITIONS`; 0 is none. */
@@ -12,6 +12,9 @@ export interface TransitionSettings {
 
 /** One step of a transition. */
 interface Step {
+  size: number;
+  center: number;
+  radius: number;
   /** How much of the picture has arrived, 0-1. */
   shown: number;
   entering: boolean;
@@ -29,8 +32,6 @@ interface Transition {
 /** Brightness of the lines and sparks that a transition adds. */
 const FRONT = 0.9;
 const EDGE = 0.2;
-const LAST = MATRIX_SIZE - 1;
-const RADIUS = MATRIX_SIZE / 2;
 
 /** Leaves the picture where it is and only changes how bright each pixel is. */
 const showing =
@@ -44,7 +45,7 @@ const moving =
   (pixel, step) =>
     step.read(...from(pixel, step)) * step.shown;
 
-const outwards = ({ distance }: Pixel) => distance / RADIUS;
+const outwards = ({ distance }: Pixel, { radius }: Step) => distance / radius;
 /** The same direction coming and going, instead of going back the way it came. */
 const onwards = (turn: number, entering: boolean) => (entering ? turn : 1 - turn);
 
@@ -79,11 +80,12 @@ export const TRANSITIONS: Transition[] = [
       return Math.max(read(col, row), isSpark ? FRONT : 0) * clamp(lead / EDGE);
     }
   },
-  { name: 'Iris', level: showing((pixel, { reveal }) => reveal(outwards(pixel))) },
+  { name: 'Iris', level: showing((pixel, step) => step.reveal(outwards(pixel, step))) },
   {
     name: 'Ripple',
-    level: (pixel, { shown, entering, read, reveal }) => {
-      const turn = onwards(outwards(pixel), entering);
+    level: (pixel, step) => {
+      const { shown, entering, read, reveal } = step;
+      const turn = onwards(outwards(pixel, step), entering);
       const front = shown * (1 + EDGE) - EDGE / 2;
       const isRing = shown > 0 && shown < 1 && Math.abs(turn - front) < 0.07;
       const picture = read(pixel.col, pixel.row);
@@ -92,11 +94,13 @@ export const TRANSITIONS: Transition[] = [
   },
   {
     name: 'Wipe',
-    level: showing(({ row }, { entering, reveal }) => reveal(onwards(row / LAST, entering)))
+    level: showing(({ row }, { size, entering, reveal }) =>
+      reveal(onwards(row / (size - 1), entering))
+    )
   },
   {
     name: 'Split',
-    level: showing(({ col }, { reveal }) => reveal(Math.abs(col - CENTER) / RADIUS))
+    level: showing(({ col }, { center, radius, reveal }) => reveal(Math.abs(col - center) / radius))
   },
   { name: 'Bars', level: showing(({ row }, { reveal }) => reveal(hash01(row, 7, 0x0b1a))) },
   {
@@ -107,59 +111,63 @@ export const TRANSITIONS: Transition[] = [
   },
   {
     name: 'Pop',
-    level: moving(({ col, row }, { shown }) => {
-      const size = Math.max(easeOut(shown), 0.05);
-      return [CENTER + (col - CENTER) / size, CENTER + (row - CENTER) / size];
+    level: moving(({ col, row }, { center, shown }) => {
+      const scale = Math.max(easeOut(shown), 0.05);
+      return [center + (col - center) / scale, center + (row - center) / scale];
     })
   },
   {
     name: 'Drop',
-    level: moving(({ col, row }, { shown, entering }) => {
+    level: moving(({ col, row }, { size, shown, entering }) => {
       const away = entering ? bounce(shown) - 1 : (1 - shown) ** 2;
-      return [col, row - away * MATRIX_SIZE];
+      return [col, row - away * size];
     })
   },
   {
     name: 'Slide',
-    level: moving(({ col, row }, { shown, entering }) => {
+    level: moving(({ col, row }, { size, shown, entering }) => {
       const away = entering ? easeOut(shown) - 1 : (1 - shown) ** 2;
-      return [col - away * MATRIX_SIZE, row];
+      return [col - away * size, row];
     })
   },
   {
     name: 'TV',
-    level: ({ col, row }, { shown, read }) => {
+    level: ({ col, row }, { center, radius, shown, read }) => {
       const open = easeOut((shown - 0.35) / 0.65);
-      const [fromCentre, fromLine] = [Math.abs(col - CENTER), Math.abs(row - CENTER)];
-      if (open <= 0.04) return fromLine === 0 && fromCentre <= (shown / 0.35) * RADIUS ? FRONT : 0;
-      if (fromLine > open * RADIUS + 0.5) return 0;
-      return read(col, CENTER + (row - CENTER) / open) * shown;
+      const [fromCentre, fromLine] = [Math.abs(col - center), Math.abs(row - center)];
+      if (open <= 0.04) return fromLine === 0 && fromCentre <= (shown / 0.35) * radius ? FRONT : 0;
+      if (fromLine > open * radius + 0.5) return 0;
+      return read(col, center + (row - center) / open) * shown;
     }
   },
   {
     name: 'Glitch',
-    level: ({ col, row }, { shown, read, reveal }) => {
+    level: ({ col, row }, { size, shown, read, reveal }) => {
       const step = Math.floor(shown * 12);
-      const shift = (hash01(row, step, 0x6e1) * 2 - 1) * (1 - shown) * 7;
+      const shift = (hash01(row, step, 0x6e1) * 2 - 1) * (1 - shown) * size * 0.28;
       return read(col - shift, row) * reveal(hash01(row, step, 0x9e2) * 0.75) * shown;
     }
   },
   {
     name: 'Melt',
-    level: moving(({ col, row }, { shown, entering }) => {
+    level: moving(({ col, row }, { size, shown, entering }) => {
       const left = (1 - clamp((shown - hash01(col, 3, 0x7a1) * 0.5) / 0.5)) ** 2;
-      return [col, row - left * MATRIX_SIZE * (entering ? -1 : 1)];
+      return [col, row - left * size * (entering ? -1 : 1)];
     })
   }
 ];
 
 /** Lets the light come on during the first frames and go off during the last ones. */
-export function createTransitions(settings: TransitionSettings, frameCount: number) {
+export function createTransitions(
+  settings: TransitionSettings,
+  frameCount: number,
+  { size, center, pixels }: Matrix
+) {
   const { intro, introTime, outro, outroTime } = settings;
-  const picture = new Float32Array(PIXELS.length);
+  const picture = new Float32Array(pixels.length);
   const read = (col: number, row: number) => {
     const [x, y] = [Math.round(col), Math.round(row)];
-    return x >= 0 && x <= LAST && y >= 0 && y <= LAST ? picture[y * MATRIX_SIZE + x] : 0;
+    return x >= 0 && x < size && y >= 0 && y < size ? picture[y * size + x] : 0;
   };
 
   const apply = (levels: Float32Array, transition: number, shown: number, entering: boolean) => {
@@ -170,8 +178,8 @@ export function createTransitions(settings: TransitionSettings, frameCount: numb
     }
     picture.set(levels);
     const reveal = (turn: number) => clamp((shown * (1 + EDGE) - turn) / EDGE);
-    const step: Step = { shown, entering, read, reveal };
-    PIXELS.forEach((pixel, i) => (levels[i] = TRANSITIONS[transition].level(pixel, step)));
+    const step: Step = { size, center, radius: size / 2, shown, entering, read, reveal };
+    pixels.forEach((pixel, i) => (levels[i] = TRANSITIONS[transition].level(pixel, step)));
   };
 
   return (levels: Float32Array, frame: number): void => {

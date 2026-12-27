@@ -1,37 +1,44 @@
 import { kMaxBrightness } from '@/lib/consts';
-import { encodeGlyphData } from '@/lib/glyph_codec';
+import type { MatrixDeviceId } from '@/lib/devices';
 import ffmpegService from '@/lib/ffmpeg_service';
-import { applyToneMap, createToneMap, type DisplaySettings } from './display_settings';
-import type { Frame } from './matrix';
-import { type Media, wait } from './media';
+import { encodeGlyphData } from '@/lib/glyph_codec';
+import type { Frame, Matrix } from './matrix';
 
 const EXPORT_TIMEOUT_MS = 120_000;
 
-/** One line per frame with 625 brightness values, in the layout the Composer app expects. */
-export function framesToCsv(frames: Frame[], settings: DisplaySettings): string {
-  const toneMap = createToneMap(settings).map((level) =>
-    Math.round((level / 255) * kMaxBrightness)
-  );
-  return frames.map((frame) => `${applyToneMap(frame, toneMap).join(',')},`).join('\r\n');
+const toExportLevel = (level: number) => Math.round((level / 255) * kMaxBrightness);
+
+/** One line per frame with a value for every pixel, in the layout the Composer app expects. */
+export const levelsToCsv = (levelsAt: (frame: number) => number[], frameCount: number): string =>
+  Array.from(
+    { length: frameCount },
+    (_, frame) => `${levelsAt(frame).map(toExportLevel).join(',')},`
+  ).join('\r\n');
+
+/** The other way round. Undefined if the light is for a phone with another number of pixels. */
+export function csvToFrames(csv: string, matrix: Matrix): Frame[] | undefined {
+  const frames = csv
+    .trim()
+    .split(/\r?\n/)
+    .map((line) =>
+      Uint8ClampedArray.from(line.replace(/,\s*$/, '').split(','), (value) =>
+        Math.round((Number(value) / kMaxBrightness) * 255)
+      )
+    );
+  return frames.every(({ length }) => length === matrix.pixels.length) ? frames : undefined;
 }
 
-export async function exportFrames(
-  { audioFile, frames }: Media,
-  settings: DisplaySettings,
-  filename: string,
-  signal: AbortSignal
+export async function exportLight(
+  audioFile: File,
+  csv: string,
+  phone: MatrixDeviceId,
+  filename: string
 ): Promise<void> {
-  await wait(0, signal);
-  const csv = framesToCsv(frames, settings);
   if (!/[1-9]/.test(csv)) {
-    throw new Error('every pixel is off with these settings. Try lowering the threshold.');
+    throw new Error('Every pixel is off. Lower the threshold in Settings, or draw something.');
   }
-  const glyphData = encodeGlyphData(csv);
-
   await ffmpegService.load();
-  signal.throwIfAborted();
-  await ffmpegService.saveOutput(audioFile, glyphData, 'NP3', filename, {
-    signal,
+  await ffmpegService.saveOutput(audioFile, encodeGlyphData(csv), phone, filename, {
     timeoutMs: EXPORT_TIMEOUT_MS
   });
 }

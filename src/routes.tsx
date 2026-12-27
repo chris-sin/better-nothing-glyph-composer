@@ -1,18 +1,26 @@
-import { Route, Switch } from 'wouter';
+import { Route, Switch, useLocation } from 'wouter';
 import App from './App';
-import NP3Page from './pages/NP3Page';
+import { kMatrixPaths } from './components/app/change_phone';
+import type { MatrixDeviceId } from './lib/devices';
+import MatrixPage from './matrix/matrix_page';
 
-/**
- * Routes configuration for the Better Nothing Glyph Composer app
- *
- * Routes:
- * - / (default): Main composer page for all phone models except NP3
- * - /np3: Custom page specifically for Phone (3) with 625 zones
- */
+const matrixPhones = Object.entries(kMatrixPaths) as [MatrixDeviceId, string][];
+const matrixPattern = new RegExp(`^(?:${matrixPhones.map(([, path]) => path).join('|')})/?$`);
+
+function MatrixRoute() {
+  const [location] = useLocation();
+  const [phone] = matrixPhones.find(([, path]) => location.startsWith(path)) ?? matrixPhones[0];
+  return <MatrixPage phone={phone} />;
+}
+
+/** `/` is the timeline editor. The phones with a matrix share the other one. */
 export default function Routes() {
   return (
     <Switch>
-      <Route path="/np3" component={NP3Page} />
+      {/* One route for all of them, so that the song stays open when the phone changes. */}
+      <Route path={matrixPattern}>
+        <MatrixRoute />
+      </Route>
       <Route path="/" component={App} />
     </Switch>
   );

@@ -36,15 +36,6 @@ export interface AudioMoment {
 
 export type AudioAnalysis = AudioMoment[];
 
-export async function decodeAudio(file: File): Promise<AudioBuffer> {
-  const context = new AudioContext();
-  try {
-    return await context.decodeAudioData(await file.arrayBuffer());
-  } finally {
-    void context.close();
-  }
-}
-
 /** Measures every frame up front, so that switching effects only has to redraw. */
 export async function analyseAudio(
   buffer: AudioBuffer,
@@ -65,7 +56,7 @@ export async function analyseAudio(
   const moments: AudioAnalysis = [];
   for (let index = 0; index < frameCount; index++) {
     if (index % FRAMES_PER_BATCH === 0) {
-      report((index / frameCount) * 100, 'Analysing audio...');
+      report((index / frameCount) * 100, 'Listening to the song');
       await wait(0, signal);
     }
     const centre = Math.floor((index / FPS) * sampleRate);

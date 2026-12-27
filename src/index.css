@@ -53,10 +53,6 @@
   --color-yellow-50: #fefce8;
   --color-yellow-200: #fef08a;
   --color-yellow-800: #854d0e;
-
-  /* Cards and secondary text of the Phone (3) editor, as in Glyphiq. */
-  --color-panel: #141414;
-  --color-label: #929292;
 }
 
 @theme inline {
@@ -83,15 +79,6 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-}
-
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-  max-width: none;
-  @media (width >= 1920px) {
-    max-width: 1920px;
-  }
 }
 
 @layer base {
@@ -131,10 +118,6 @@
   animation: flicker 5s linear infinite;
 }
 
-.flicker-fast {
-  animation: flicker 1s linear infinite;
-}
-
 @keyframes flicker {
   0%,
   19.999%,
@@ -156,35 +139,10 @@
   }
 }
 
-/* Custom slider styling for video progress bar */
-.slider::-webkit-slider-thumb {
-  appearance: none;
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  background: white;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.slider::-moz-range-thumb {
-  height: 16px;
-  width: 16px;
-  border-radius: 50%;
-  background: white;
-  cursor: pointer;
-  border: none;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.slider::-webkit-slider-track {
-  background: transparent;
-  border: none;
-}
-
-.slider::-moz-range-track {
-  background: transparent;
-  border: none;
+/* A canvas with one pixel per LED: the mask cuts a round dot out of each. */
+.led-matrix {
+  image-rendering: pixelated;
+  mask: radial-gradient(circle closest-side, #000 calc(86% - 0.5px), transparent calc(86% + 0.5px));
 }
 
 .checkbox-round {

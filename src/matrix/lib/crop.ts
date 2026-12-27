@@ -1,36 +1,40 @@
+import { clamp } from '@/lib/math';
+
 /** The circle a video is cropped to, in video pixels. */
 export interface CropCircle {
   x: number;
   y: number;
   radius: number;
-  scale: number;
   videoWidth: number;
   videoHeight: number;
 }
 
 const MIN_RADIUS = 10;
-export const MIN_SCALE = 0.1;
-export const MAX_SCALE = 3;
 
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+export const maxRadius = ({ videoWidth, videoHeight }: CropCircle) =>
+  Math.max(MIN_RADIUS, Math.min(videoWidth, videoHeight) / 2);
 
-export const defaultCrop = (videoWidth: number, videoHeight: number): CropCircle => ({
-  x: videoWidth / 2,
-  y: videoHeight / 2,
-  radius: Math.min(videoWidth, videoHeight) * 0.2,
-  scale: 1,
-  videoWidth,
-  videoHeight
-});
+/** As large as fits, in the middle. */
+export function defaultCrop(videoWidth: number, videoHeight: number): CropCircle {
+  const crop = { x: videoWidth / 2, y: videoHeight / 2, radius: 0, videoWidth, videoHeight };
+  return { ...crop, radius: maxRadius(crop) };
+}
 
-export const radiusRange = ({ videoWidth, videoHeight }: CropCircle) => ({
-  min: MIN_RADIUS,
-  max: Math.max(MIN_RADIUS, Math.min(videoWidth, videoHeight) / 2)
-});
+/** Changes the circle, but keeps all of it inside the video. */
+export function changeCrop(crop: CropCircle, changes: Partial<CropCircle>): CropCircle {
+  const next = { ...crop, ...changes };
+  const radius = clamp(next.radius, MIN_RADIUS, maxRadius(crop));
+  return {
+    ...next,
+    radius,
+    x: clamp(next.x, radius, crop.videoWidth - radius),
+    y: clamp(next.y, radius, crop.videoHeight - radius)
+  };
+}
 
-/** The square around the circle, shrunk and moved so that it lies inside the video. */
-export function cropSquare({ x, y, radius, scale, videoWidth, videoHeight }: CropCircle) {
-  const size = Math.max(1, Math.floor(Math.min(radius * scale * 2, videoWidth, videoHeight)));
+/** The square around the circle, in whole pixels inside the video. */
+export function cropSquare({ x, y, radius, videoWidth, videoHeight }: CropCircle) {
+  const size = Math.max(1, Math.floor(Math.min(radius * 2, videoWidth, videoHeight)));
   return {
     size,
     left: Math.floor(clamp(x - size / 2, 0, videoWidth - size)),

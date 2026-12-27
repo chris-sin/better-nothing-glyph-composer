@@ -4,8 +4,13 @@ import { drawAllFrames, EFFECTS } from '@/matrix/effects';
 import { defaultParams, type Effect, startEffect } from '@/matrix/effects/effect';
 import { createPreview } from '@/matrix/effects/preview';
 import { type AudioAnalysis, analyseAudio } from '@/matrix/lib/audio_analysis';
-import { CLIP_FPS, CLIP_SECONDS, createClipRecorder, findHighlight } from '@/matrix/lib/effect_clips';
-import { FPS, type Frame, PIXELS } from '@/matrix/lib/matrix';
+import {
+  CLIP_FPS,
+  CLIP_SECONDS,
+  createClipRecorder,
+  findHighlight
+} from '@/matrix/lib/effect_clips';
+import { DESIGN, FPS, type Frame, MATRICES, type Matrix, PIXELS } from '@/matrix/lib/matrix';
 import { FLASH_RISE, MIN_FLASH_GAP } from '@/matrix/sync/flash_limit';
 import { idleJob } from './fixtures/audio';
 import goldenFrames from './fixtures/matrix-golden-frames.json';
@@ -22,11 +27,12 @@ beforeAll(async () => {
   song = await analyseAudio(createSong(), idleJob());
 });
 
-const start = (effect: Effect, params = {}, changed = {}) =>
+const start = (effect: Effect, params = {}, changed = {}, matrix: Matrix = DESIGN) =>
   startEffect(
     effect,
     { ...defaultParams(effect), ...params },
     { ...content, ...changed },
+    matrix,
     song.length
   );
 
@@ -70,8 +76,11 @@ describe('every effect', () => {
     expect(different.length).toBeLessThanOrEqual(5);
   });
 
-  it.each(EFFECTS)('$name lights up, and flashes at most three times per second', (effect) => {
-    const brightness = song.map(start(effect)).map(brightnessOf);
+  const onEveryPhone = Object.entries(MATRICES).flatMap(([phone, matrix]) =>
+    EFFECTS.map((effect) => ({ phone, matrix, effect, name: effect.name }))
+  );
+  it.each(onEveryPhone)('$name lights up $phone without flashing', ({ effect, matrix }) => {
+    const brightness = song.map(start(effect, {}, {}, matrix)).map(brightnessOf);
     expect(Math.max(...brightness)).toBeGreaterThan(0.02);
     const flashes = brightness.flatMap((level, i) => {
       const before = Math.min(...brightness.slice(Math.max(0, i - 3), i));
@@ -121,20 +130,20 @@ describe('drawing', () => {
 
   it('draws one frame per moment, the same every time', async () => {
     const [first, second] = await Promise.all(
-      [1, 2].map(() => drawAllFrames(effect, params, content, song, idleJob()))
+      [1, 2].map(() => drawAllFrames(effect, params, content, song, DESIGN, idleJob()))
     );
     expect(first).toHaveLength(song.length);
     expect(first).toEqual(second);
   });
 
   it('previews the exported frames, also when some are skipped or repeated', async () => {
-    const frames = await drawAllFrames(effect, params, content, song, idleJob());
-    const preview = createPreview(effect, params, content, song);
+    const frames = await drawAllFrames(effect, params, content, song, DESIGN, idleJob());
+    const preview = createPreview(effect, params, content, song, DESIGN);
     for (const index of [0, 1, 1, 4, 40]) expect(preview(index)).toEqual(frames[index]);
   });
 
   it('previews a picture right after a jump', () => {
-    const preview = createPreview(effect, params, content, song);
+    const preview = createPreview(effect, params, content, song, DESIGN);
     for (const index of [5 * FPS, FPS, 0]) {
       expect(brightnessOf(preview(index))).toBeGreaterThan(0);
     }
@@ -154,7 +163,7 @@ describe('recorded clips', () => {
   });
 
   it('are short loops that are only drawn again when something changed', async () => {
-    const record = createClipRecorder(song);
+    const record = createClipRecorder(song, DESIGN);
     const first = await record(effect, params, content, signal);
     expect(first).toHaveLength(CLIP_SECONDS * CLIP_FPS);
     expect(Math.max(...first.map(brightnessOf))).toBeGreaterThan(0);
@@ -163,7 +172,7 @@ describe('recorded clips', () => {
   });
 
   it('can be cancelled without stopping the ones after it', async () => {
-    const record = createClipRecorder(song);
+    const record = createClipRecorder(song, DESIGN);
     const cancelled = new AbortController();
     const first = record(effect, params, content, cancelled.signal);
     const second = record(effect, params, content, signal);

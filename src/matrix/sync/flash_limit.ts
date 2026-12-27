@@ -1,4 +1,4 @@
-import { FPS, PIXELS } from '../lib/matrix';
+import { FPS, type Matrix } from '../lib/matrix';
 
 /** Flashing more than three times per second can cause seizures (WCAG 2.3.1). */
 export const MIN_FLASH_GAP = FPS / 3;
@@ -6,14 +6,13 @@ export const MIN_FLASH_GAP = FPS / 3;
 export const FLASH_RISE = 0.2;
 const ALLOWED_RISE = FLASH_RISE * 0.95;
 
-const LED_INDEXES = PIXELS.flatMap(({ visible }, index) => (visible ? [index] : []));
-
 /** Dims a flash that comes too soon after the last one. Must be given the frames in order. */
-export function createFlashLimit() {
+export function createFlashLimit({ pixels }: Matrix) {
+  const leds = pixels.flatMap(({ visible }, index) => (visible ? [index] : []));
   const recent: number[] = [];
   let sinceFlash = MIN_FLASH_GAP;
   return (levels: Float32Array): void => {
-    let mean = LED_INDEXES.reduce((sum, index) => sum + levels[index], 0) / LED_INDEXES.length;
+    let mean = leds.reduce((sum, index) => sum + levels[index], 0) / leds.length;
     sinceFlash++;
     if (recent.length === 3) {
       const before = Math.min(...recent);

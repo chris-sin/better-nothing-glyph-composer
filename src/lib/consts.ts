@@ -12,5 +12,3 @@ export const kMajorVersion = 2;
 const kMinorVersion = 0;
 const kPatchVersion = 0;
 export const kAppVersion = `${kMajorVersion}.${kMinorVersion}.${kPatchVersion}`;
-
-export const kAppName = 'Better Nothing Glyph Composer (ツ)';

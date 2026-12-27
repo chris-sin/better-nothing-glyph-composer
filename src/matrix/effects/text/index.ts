@@ -1,13 +1,48 @@
 import type { Field } from '../../draw/field';
 import { drawText, FONTS, isPixelFont, type TextBitmap } from '../../draw/text_bitmap';
 import { FONT_HEIGHT } from '../../draw/pixel_font';
-import { FPS, MATRIX_SIZE } from '../../lib/matrix';
+import { FPS } from '../../lib/matrix';
 import { BEAT } from '@/lib/audio_detection/hit_detector';
 import { defineEffect, type Effect } from '../effect';
 import { choice, count, percent } from '../params';
 import { defineRain } from '../rain_effect';
 
-const LARGE_LETTERS = 15;
+interface Layout {
+  /** Heights of the letters. */
+  large: number;
+  line: number;
+  small: number;
+  /** Boxes for four letters that all fit inside the circle. */
+  box: { width: number; height: number };
+  boxes: [left: number, top: number][];
+}
+
+const kLarge: Layout = {
+  large: 15,
+  line: 11,
+  small: 8,
+  box: { width: 6, height: 10 },
+  boxes: [
+    [5, 2],
+    [14, 2],
+    [5, 13],
+    [14, 13]
+  ]
+};
+const kSmall: Layout = {
+  large: 10,
+  line: 7,
+  small: 7,
+  box: { width: 4, height: 5 },
+  boxes: [
+    [2, 1],
+    [7, 1],
+    [2, 7],
+    [7, 7]
+  ]
+};
+const layoutFor = (size: number) => (size < 20 ? kSmall : kLarge);
+
 /** Dark time between two letters, so that a double letter does not look like one. */
 const PAUSE_MS = 120;
 const FAINTEST = 0.06;
@@ -22,8 +57,8 @@ const drawCentred = (field: Field, bitmap: TextBitmap) =>
   drawBitmap(
     field,
     bitmap,
-    Math.trunc((MATRIX_SIZE - bitmap.width) / 2),
-    Math.trunc((MATRIX_SIZE - bitmap.height) / 2)
+    Math.trunc((field.size - bitmap.width) / 2),
+    Math.trunc((field.size - bitmap.height) / 2)
   );
 
 type DrawText = (field: Field, milliseconds: number) => void;
@@ -32,8 +67,8 @@ type DrawText = (field: Field, milliseconds: number) => void;
 const scroll = (bitmap: TextBitmap, speed: number): DrawText => {
   const msPerPixel = 150 - (speed - 1) * 14;
   return (field, milliseconds) => {
-    const moved = Math.floor(milliseconds / msPerPixel) % (MATRIX_SIZE + bitmap.width);
-    drawBitmap(field, bitmap, MATRIX_SIZE - moved, Math.trunc((MATRIX_SIZE - bitmap.height) / 2));
+    const moved = Math.floor(milliseconds / msPerPixel) % (field.size + bitmap.width);
+    drawBitmap(field, bitmap, field.size - moved, Math.trunc((field.size - bitmap.height) / 2));
   };
 };
 
@@ -46,32 +81,25 @@ const flip = (pages: ((field: Field) => void)[], speed: number): DrawText => {
   };
 };
 
-/** Boxes for four letters that all fit inside the circle. */
-const BOX = { width: 6, height: 10 };
-const BOXES = [
-  [5, 2],
-  [14, 2],
-  [5, 13],
-  [14, 13]
-];
-
-function fourAtATime(text: string, font: number, speed: number): DrawText {
+function fourAtATime(text: string, font: number, speed: number, size: number): DrawText {
+  const { line: lineHeight, box, boxes } = layoutFor(size);
+  // The other typefaces can't be read this small.
+  const letterFont = box.height > FONT_HEIGHT ? font : 0;
   const word = text.trim();
   if (word.length === 2 || word.length === 3) {
-    const height = isPixelFont(font) ? FONT_HEIGHT : 11;
-    const line = drawText(word, font, height, MATRIX_SIZE - 4);
-    if (Math.hypot(line.width, line.height) <= MATRIX_SIZE)
-      return (field) => drawCentred(field, line);
+    const height = isPixelFont(font) ? FONT_HEIGHT : lineHeight;
+    const line = drawText(word, font, height, size - 4);
+    if (Math.hypot(line.width, line.height) <= size) return (field) => drawCentred(field, line);
   }
   const groups = text.match(/.{1,4}/gsu) ?? [];
   const pages = groups.map((group) => {
     const letters = [...group].map((letter, i) => {
-      const bitmap = drawText(letter, font, BOX.height, BOX.width);
-      const [left, top] = BOXES[i];
+      const bitmap = drawText(letter, letterFont, box.height, box.width);
+      const [left, top] = boxes[i];
       return {
         bitmap,
-        left: left + Math.trunc((BOX.width - bitmap.width) / 2),
-        top: top + Math.trunc((BOX.height - bitmap.height) / 2)
+        left: left + Math.trunc((box.width - bitmap.width) / 2),
+        top: top + Math.trunc((box.height - bitmap.height) / 2)
       };
     });
     return (field: Field) =>
@@ -81,22 +109,23 @@ function fourAtATime(text: string, font: number, speed: number): DrawText {
 }
 
 interface TextStyle extends Pick<Effect, 'id' | 'name' | 'description'> {
-  layOut: (text: string, font: number, speed: number) => DrawText;
+  layOut: (text: string, font: number, speed: number, size: number) => DrawText;
 }
 
 const defineTextEffect = ({ layOut, ...effect }: TextStyle) =>
   defineEffect({
     ...effect,
     shows: 'text',
+    fitsAnySize: true,
     shared: { follow: BEAT, fade: 240 },
     params: {
       font: choice('Font', FONTS, 1),
       speed: count('Speed', 1, 10, 5),
       beat: percent('Pulse depth', 0.35, 'music')
     },
-    start: ({ font, speed, beat }, { text }) => {
+    start: ({ font, speed, beat }, { text }, size) => {
       if (!text.trim()) return () => {};
-      const draw = layOut(text, font, speed);
+      const draw = layOut(text, font, speed, size);
       return ({ frame, drive, reacting }, field) => {
         draw(field, (frame * 1000) / FPS);
         // Letters dim between beats, but always stay readable.
@@ -111,22 +140,22 @@ export const TEXT = [
     id: 'text-big-scroll',
     name: 'Big scrolling text',
     description: 'Large letters, about one in view',
-    layOut: (text, font, speed) => scroll(drawText(text, font, LARGE_LETTERS), speed)
+    layOut: (text, font, speed, size) => scroll(drawText(text, font, layoutFor(size).large), speed)
   }),
   defineTextEffect({
     id: 'text-scroll',
     name: 'Scrolling text',
     description: 'Small letters sliding across',
-    layOut: (text, font, speed) =>
-      scroll(drawText(text, font, isPixelFont(font) ? FONT_HEIGHT : 8), speed)
+    layOut: (text, font, speed, size) =>
+      scroll(drawText(text, font, isPixelFont(font) ? FONT_HEIGHT : layoutFor(size).small), speed)
   }),
   defineTextEffect({
     id: 'text-letters',
     name: 'Letter by letter',
     description: 'One big letter at a time',
-    layOut: (text, font, speed) => {
+    layOut: (text, font, speed, size) => {
       const letters = [...text.replace(/\s/g, '')].map((letter) =>
-        drawText(letter, font, LARGE_LETTERS, MATRIX_SIZE - 6)
+        drawText(letter, font, layoutFor(size).large, layoutFor(size).large + 4)
       );
       return flip(
         letters.map((letter) => (field) => drawCentred(field, letter)),

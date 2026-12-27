@@ -1,13 +1,6 @@
-/** The Phone (3) Glyph Matrix: 25×25 positions, of which 489 inside a circle have an LED. */
-export const MATRIX_SIZE = 25;
-export const PIXEL_COUNT = MATRIX_SIZE * MATRIX_SIZE;
-export const CENTER = 12;
+import type { MatrixDeviceId } from '@/lib/devices';
+
 export { FPS } from '@/lib/consts';
-
-/** Brightness (0-255) of every pixel, row by row. Writes are rounded and clamped by the array. */
-export type Frame = Uint8ClampedArray;
-
-export const createFrame = (): Frame => new Uint8ClampedArray(PIXEL_COUNT);
 
 export interface Pixel {
   row: number;
@@ -20,19 +13,43 @@ export interface Pixel {
   visible: boolean;
 }
 
-/** LEDs per row for the top half; the matrix is symmetrical. */
-const ROW_WIDTHS = [7, 11, 15, 17, 19, 21, 21, 23, 23, 25, 25, 25, 25];
+/** The shape of a Glyph Matrix: a square of positions, of which those inside a circle have an LED. */
+export interface Matrix {
+  /** Always odd, so that there is a pixel in the middle. */
+  size: number;
+  center: number;
+  pixels: readonly Pixel[];
+}
 
-export const PIXELS: readonly Pixel[] = Array.from({ length: PIXEL_COUNT }, (_, index) => {
-  const row = Math.floor(index / MATRIX_SIZE);
-  const col = index % MATRIX_SIZE;
-  const [dx, dy] = [col - CENTER, row - CENTER];
-  const width = ROW_WIDTHS[Math.min(row, MATRIX_SIZE - 1 - row)];
-  return {
-    row,
-    col,
-    distance: Math.hypot(dx, dy),
-    angle: Math.atan2(dy, dx),
-    visible: Math.abs(dx) <= (width - 1) / 2
-  };
-});
+/** Brightness (0-255) of every pixel, row by row. Writes are rounded and clamped by the array. */
+export type Frame = Uint8ClampedArray;
+
+/** `topRows` holds the LEDs per row for the top half and the middle; a matrix is symmetrical. */
+function createMatrix(topRows: number[]): Matrix {
+  const center = topRows.length - 1;
+  const size = 2 * center + 1;
+  const pixels = Array.from({ length: size * size }, (_, index) => {
+    const [row, col] = [Math.floor(index / size), index % size];
+    const [dx, dy] = [col - center, row - center];
+    const width = topRows[Math.min(row, size - 1 - row)];
+    return {
+      row,
+      col,
+      distance: Math.hypot(dx, dy),
+      angle: Math.atan2(dy, dx),
+      visible: Math.abs(dx) <= (width - 1) / 2
+    };
+  });
+  return { size, center, pixels };
+}
+
+export const MATRICES: Record<MatrixDeviceId, Matrix> = {
+  NP3: createMatrix([7, 11, 15, 17, 19, 21, 21, 23, 23, 25, 25, 25, 25])
+};
+
+export const createFrame = ({ pixels }: Matrix): Frame => new Uint8ClampedArray(pixels.length);
+
+/** Effects are designed for the Phone (3). Smaller matrices show them shrunk. */
+export const DESIGN = MATRICES.NP3;
+export const { size: MATRIX_SIZE, center: CENTER, pixels: PIXELS } = DESIGN;
+export const PIXEL_COUNT = PIXELS.length;

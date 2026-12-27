@@ -1,23 +1,31 @@
-import { CENTER, MATRIX_SIZE, type Pixel, PIXEL_COUNT, PIXELS } from '../lib/matrix';
+import { CENTER, DESIGN, type Matrix, MATRIX_SIZE, type Pixel, PIXELS } from '../lib/matrix';
 import { soft } from './math';
 import { distanceToSegment } from './paths';
-
-const LAST = MATRIX_SIZE - 1;
 
 /**
  * The picture an effect draws on, with a level per pixel from 0 (off) to 1. Overlapping shapes keep
  * the brighter level, because LEDs add light. Positions are in pixels from the top left.
  */
 export class Field {
-  readonly levels = new Float32Array(PIXEL_COUNT);
+  readonly levels: Float32Array;
+  readonly size: number;
+
+  constructor(private readonly matrix: Matrix = DESIGN) {
+    this.size = matrix.size;
+    this.levels = new Float32Array(matrix.pixels.length);
+  }
+
+  private has(x: number, y: number): boolean {
+    return x >= 0 && x < this.size && y >= 0 && y < this.size;
+  }
 
   get(x: number, y: number): number {
-    return isInside(x, y) ? this.levels[y * MATRIX_SIZE + x] : 0;
+    return this.has(x, y) ? this.levels[y * this.size + x] : 0;
   }
 
   /** Replaces the level of a pixel. */
   set(x: number, y: number, level: number): void {
-    if (isInside(x, y)) this.levels[y * MATRIX_SIZE + x] = level;
+    if (this.has(x, y)) this.levels[y * this.size + x] = level;
   }
 
   /** Lights a pixel, given in whole numbers. */
@@ -27,7 +35,7 @@ export class Field {
 
   /** Replaces the level of every pixel. */
   paint(levelAt: (pixel: Pixel) => number): void {
-    for (let i = 0; i < PIXEL_COUNT; i++) this.levels[i] = levelAt(PIXELS[i]);
+    this.matrix.pixels.forEach((pixel, i) => (this.levels[i] = levelAt(pixel)));
   }
 
   /** Lights the pixels at most `reach` away from a point, horizontally and vertically. */
@@ -42,8 +50,9 @@ export class Field {
     y1: number,
     levelAt: (x: number, y: number) => number
   ): void {
-    const [firstX, lastX] = [Math.max(0, Math.floor(x0)), Math.min(LAST, Math.ceil(x1))];
-    const [firstY, lastY] = [Math.max(0, Math.floor(y0)), Math.min(LAST, Math.ceil(y1))];
+    const last = this.size - 1;
+    const [firstX, lastX] = [Math.max(0, Math.floor(x0)), Math.min(last, Math.ceil(x1))];
+    const [firstY, lastY] = [Math.max(0, Math.floor(y0)), Math.min(last, Math.ceil(y1))];
     for (let y = firstY; y <= lastY; y++) {
       for (let x = firstX; x <= lastX; x++) this.put(x, y, levelAt(x, y));
     }
@@ -99,10 +108,8 @@ export class Field {
   }
 }
 
-const isInside = (x: number, y: number) => x >= 0 && x <= LAST && y >= 0 && y <= LAST;
-
-/** Whether a position is on the round matrix. */
+/** Whether a position is on the round matrix that effects are designed for. */
 export const hasLed = (x: number, y: number) =>
-  isInside(x, y) && PIXELS[y * MATRIX_SIZE + x].visible;
+  x >= 0 && x < MATRIX_SIZE && PIXELS[y * MATRIX_SIZE + x]?.visible === true;
 
 export const distanceFromCentre = (x: number, y: number) => Math.hypot(x - CENTER, y - CENTER);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { COMMON_PARAMS } from '@/matrix/effects/params';
-import { FPS, MATRIX_SIZE, PIXELS } from '@/matrix/lib/matrix';
+import { DESIGN, FPS, MATRIX_SIZE, PIXELS } from '@/matrix/lib/matrix';
 import { createLook } from '@/matrix/sync/look';
 import { createTransitions, TRANSITIONS } from '@/matrix/sync/transition';
 
@@ -49,7 +49,7 @@ describe('In and out', () => {
   const picture = Float32Array.from(PIXELS, ({ row, col }) => 0.3 + (row + col) / 100);
   const settings = { intro: 0, introTime: 1, outro: 0, outroTime: 1 };
   const play = (changes: Partial<typeof settings>, frames: number[]) => {
-    const apply = createTransitions({ ...settings, ...changes }, FRAME_COUNT);
+    const apply = createTransitions({ ...settings, ...changes }, FRAME_COUNT, DESIGN);
     return frames.map((frame) => {
       const levels = picture.slice();
       apply(levels, frame);

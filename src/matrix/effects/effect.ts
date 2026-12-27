@@ -1,7 +1,8 @@
 import type { Cover } from '../draw/cover';
 import { Field } from '../draw/field';
+import { createShrink } from '../draw/shrink';
 import type { AudioMoment } from '../lib/audio_analysis';
-import type { Frame } from '../lib/matrix';
+import { DESIGN, type Frame, type Matrix } from '../lib/matrix';
 import { createFlashLimit } from '../sync/flash_limit';
 import { createLook } from '../sync/look';
 import type { MusicPulse } from '../sync/music_pulse';
@@ -33,16 +34,18 @@ export interface Effect {
   description: string;
   params: Record<string, EffectParam>;
   shows?: keyof EffectContent;
+  /** Draws at the size of the phone's own matrix instead of being shrunk to it, which blurs letters. */
+  fitsAnySize?: boolean;
   /** Exponent that darkens the dim parts of the drawing; 1 or more. */
   curve: number;
-  /** Prepares a run from the first frame. */
-  start: (params: EffectParams<string>, content: EffectContent) => Draw;
+  /** Prepares a run from the first frame, on a field of `size` pixels. */
+  start: (params: EffectParams<string>, content: EffectContent, size: number) => Draw;
 }
 
 interface EffectDefinition<Name extends string> extends Omit<Effect, 'params' | 'start' | 'curve'> {
   shared: SharedDefaults;
   params: Record<Name, EffectParam>;
-  start: (params: EffectParams<Name | SharedParam>, content: EffectContent) => Draw;
+  start: (params: EffectParams<Name | SharedParam>, content: EffectContent, size: number) => Draw;
 }
 
 /** Adds the shared settings, and checks that `start` only uses settings that exist. */
@@ -71,21 +74,25 @@ export function startEffect(
   effect: Effect,
   params: EffectParams,
   content: EffectContent,
+  matrix: Matrix,
   frameCount?: number
 ) {
   const shared = params as EffectParams<SharedParam>;
   const followMusic = createMusicSync(shared);
   const applyLook = createLook(shared, effect.curve);
-  const applyTransitions = frameCount && createTransitions(shared, frameCount);
-  const limitFlashes = createFlashLimit();
-  const draw = effect.start(params, content);
-  const field = new Field();
+  const applyTransitions = frameCount && createTransitions(shared, frameCount, matrix);
+  const limitFlashes = createFlashLimit(matrix);
+  const canvas = effect.fitsAnySize ? matrix : DESIGN;
+  const draw = effect.start(params, content, canvas.size);
+  const field = new Field(canvas);
+  const shrink = canvas !== matrix && createShrink(canvas, matrix);
+  const levels = shrink ? new Float32Array(matrix.pixels.length) : field.levels;
   let frame = 0;
 
   return (moment: AudioMoment): Frame => {
-    const { levels } = field;
-    levels.fill(0);
+    field.levels.fill(0);
     draw(followMusic(frame, moment), field);
+    if (shrink) shrink(field.levels, levels);
     applyLook(levels);
     if (applyTransitions) applyTransitions(levels, frame);
     limitFlashes(levels);
