@@ -24,7 +24,7 @@ export default defineConfig({
           groups: [
             { name: 'react-vendor', test: /node_modules\/(react|react-dom|scheduler)\// },
             { name: 'ui-components', test: /node_modules\/(radix-ui|@radix-ui|@floating-ui)\// },
-            { name: 'audio-processing', test: /node_modules\/(wavesurfer\.js|meyda)\// },
+            { name: 'audio-processing', test: /node_modules\/wavesurfer\.js\// },
             { name: 'ffmpeg-core', test: /node_modules\/@ffmpeg\// },
             {
               name: 'utils',

@@ -28,21 +28,3 @@ export type GlyphPattern = {
   brightness: number;
   effectId: number;
 };
-
-// For the old timeline editor, until it is replaced.
-export type DeltaUpdateBlock = {
-  startTimeMilis?: number;
-  durationMilis?: number;
-  startingBrightness?: number;
-  effectId?: number;
-};
-
-export type GlyphGenerationModel = {
-  generationStartTimeMilis: number;
-  generationEndTimeMilis: number;
-  generationDurationMilis: number;
-  generationBlockBrightnessPercentage: number;
-  generationBlockEffectId: number;
-  generationGapMilis: number;
-  generationGlyphZone: number;
-};
