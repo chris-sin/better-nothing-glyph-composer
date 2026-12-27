@@ -10,7 +10,10 @@ export const test = base.extend<{ failOnPageErrors: void; isFirstVisit: boolean 
   page: async ({ page, isFirstVisit }, use) => {
     // The tour would cover the page.
     if (!isFirstVisit) {
-      await page.addInitScript(() => localStorage.setItem('hasSeenTour', 'true'));
+      await page.addInitScript(() => {
+        localStorage.setItem('hasSeenTour', 'true');
+        localStorage.setItem('hasSeenMatrixTour', 'true');
+      });
     }
     // The app downloads the FFmpeg core from unpkg. Serve the same version from node_modules.
     await page.route('https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm/*', (route) =>
@@ -55,6 +58,10 @@ export async function openAudioPopup(
   await (await chooser).setFiles(file);
   const dialog = page.getByRole('dialog', { name: 'Trim your song' });
   await expect(dialog.getByRole('slider', { name: 'End' })).toBeVisible();
+  // It grows while it opens, so positions measured before the end would be wrong.
+  await dialog.evaluate((element) =>
+    Promise.all(element.getAnimations().map(({ finished }) => finished))
+  );
   return dialog;
 }
 

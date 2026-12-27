@@ -1,30 +1,6 @@
-import { useLocation } from 'wouter';
+import { Picker } from '@/components/ui/picker';
 import { Segmented } from '@/components/ui/segmented';
-import { confirm } from '@/lib/confirm';
-import { type DeviceId, getDevice, hasSameZones } from '@/lib/devices';
-import { showInfo } from '@/lib/notify';
-import { countBlocks, switchPhone, useAppStore } from '@/store';
-
-/** Blocks belong to the lights of one phone, so they can't be taken along to another. */
-async function canDiscardBlocks(next: DeviceId): Promise<boolean> {
-  const { items, phoneModel } = useAppStore.getState();
-  const count = countBlocks(items);
-  if (count === 0 || hasSameZones(next, phoneModel)) return true;
-  return confirm({
-    title: `Switch to ${getDevice(next).name}?`,
-    description: `Your ${count} ${count === 1 ? 'block was' : 'blocks were'} made for ${getDevice(phoneModel).name} and will be removed. Export the project first to keep them.`,
-    action: 'Remove and switch'
-  });
-}
-
-let hasSeenRowTip = false;
-
-/** Few people would guess that 33 rows can be made fewer. */
-function showRowTip(id: DeviceId) {
-  if (id !== 'NP2' || hasSeenRowTip) return;
-  hasSeenRowTip = true;
-  showInfo('Too many rows?', 'Click the arrow beside 4 or 10 to edit that light as one row.', 4000);
-}
+import type { DeviceId } from '@/lib/devices';
 
 type Variant = { value: DeviceId; label: string; title?: string };
 
@@ -46,6 +22,7 @@ const kPhones: { short: string; title?: string; variants: Variant[] }[] = [
       { value: 'NP2a_Plus', label: '(2a) Plus' }
     ]
   },
+  { short: '(3)', title: 'Glyph Matrix', variants: [{ value: 'NP3', label: '(3)' }] },
   { short: '(3a)', title: 'And Phone (3a) Pro', variants: [{ value: 'NP3a', label: '(3a)' }] },
   {
     short: '(4a)',
@@ -54,69 +31,60 @@ const kPhones: { short: string; title?: string; variants: Variant[] }[] = [
       { value: 'NP4a_7', label: '+ red light', title: 'Also uses the red recording light' }
     ]
   },
-  { short: '(4b)', variants: [{ value: 'NP4b', label: '(4b)' }] },
   {
-    short: '(3)',
-    title: 'Opens the Glyph Matrix editor',
-    variants: [{ value: 'NP3', label: '(3)' }]
-  }
+    short: '(4a) Pro',
+    title: 'Glyph Matrix',
+    variants: [{ value: 'NP4a_Pro', label: '(4a) Pro' }]
+  },
+  { short: '(4b)', variants: [{ value: 'NP4b', label: '(4b)' }] }
 ];
 
-const usePhone = () => {
-  const phoneModel = useAppStore((state) => state.phoneModel);
-  const { variants } = kPhones.find((phone) =>
-    phone.variants.some(({ value }) => value === phoneModel)
-  )!;
-  return { phoneModel, variants };
-};
+const variantsOf = (phone: DeviceId) =>
+  kPhones.find(({ variants }) => variants.some(({ value }) => value === phone))!.variants;
 
-export function DeviceSwitcher({ onLeave }: { onLeave: () => void }) {
-  const { variants } = usePhone();
-  const [, setLocation] = useLocation();
+type Props = { phone: DeviceId; onChange: (phone: DeviceId) => void };
 
-  const change = async (id: DeviceId) => {
-    if (!(await canDiscardBlocks(id))) return;
-    if (id !== 'NP3') {
-      switchPhone(id);
-      return showRowTip(id);
-    }
-    onLeave();
-    setLocation('/np3');
-  };
+const kOptions = kPhones.map(({ short, title, variants }) => ({
+  value: variants[0].value,
+  label: short,
+  name: `Phone ${short}`,
+  title
+}));
+const kPickerOptions = kOptions.map(({ value, name, title }) => ({
+  value,
+  label: name,
+  detail: title
+}));
 
+/** All phones side by side, or a list to open where there is no room for that. */
+export function DeviceSwitcher({ phone, onChange }: Props) {
+  const { value } = variantsOf(phone)[0];
   return (
     <div className="flex items-center gap-2.5">
-      <span className="text-[13px] font-medium max-sm:hidden" aria-hidden>
+      <span className="text-[13px] font-medium max-xl:hidden" aria-hidden>
         Phone
       </span>
       <Segmented
         label="Phone"
-        value={variants[0].value}
-        options={kPhones.map(({ short, title, variants }) => ({
-          value: variants[0].value,
-          label: short,
-          name: `Phone ${short}`,
-          title
-        }))}
-        onChange={change}
-        className="max-lg:flex-1"
+        value={value}
+        options={kOptions}
+        onChange={onChange}
+        className="max-lg:flex-1 max-sm:hidden"
+      />
+      <Picker
+        label="Phone"
+        value={value}
+        options={kPickerOptions}
+        onChange={onChange}
+        className="flex-1 sm:hidden"
       />
     </div>
   );
 }
 
 /** For phones that come in two versions, or that can be used in two ways. */
-export function VariantSwitch() {
-  const { phoneModel, variants } = usePhone();
+export function VariantSwitch({ phone, onChange }: Props) {
+  const variants = variantsOf(phone);
   if (variants.length < 2) return null;
-  return (
-    <Segmented
-      label="Version"
-      value={phoneModel}
-      options={variants}
-      onChange={async (id: DeviceId) => {
-        if (await canDiscardBlocks(id)) switchPhone(id);
-      }}
-    />
-  );
+  return <Segmented label="Version" value={phone} options={variants} onChange={onChange} />;
 }

@@ -6,7 +6,6 @@ import { encodeGlyphData } from '@/lib/glyph_codec';
 import { showError, showInfo } from '@/lib/notify';
 import { kEmptyWatermark, session } from '@/lib/session';
 import { getDateTime } from '@/lib/time';
-import { useAppStore } from '@/store';
 import { DialogShell } from './dialog_shell';
 
 /** The official composer shows five buttons, each with its own row of dots. */
@@ -22,8 +21,14 @@ function encodeDots(dots: Set<string>): string {
   return encodeGlyphData(sorted.join(','));
 }
 
-export function WatermarkDialog({ onDone }: { onDone: () => void }) {
-  const seconds = useAppStore((state) => Math.ceil(state.audioDuration / 1000));
+type Props = {
+  /** Of the song, in milliseconds. */
+  duration: number;
+  onDone: () => void;
+};
+
+export function WatermarkDialog({ duration, onDone }: Props) {
+  const seconds = Math.ceil(duration / 1000);
   const [dots, setDots] = useState(() => new Set(session.watermarkDots));
 
   const toggle = (dot: string) =>

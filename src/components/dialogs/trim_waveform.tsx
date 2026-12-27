@@ -1,6 +1,7 @@
 import { useDrag } from '@use-gesture/react';
 import { type KeyboardEvent, useEffect, useRef } from 'react';
 import { useFrame } from '@/hooks/use_frame';
+import { drawPeaks } from '@/lib/draw_peaks';
 import { clamp } from '@/lib/math';
 import { moveTrim, type Range, type TrimPart } from '@/lib/trim';
 import { TrimGrip } from './trim_grip';
@@ -17,20 +18,6 @@ const kKeySteps: Record<string, number> = {
   Home: -Infinity,
   End: Infinity
 };
-
-function draw(context: CanvasRenderingContext2D, peaks: number[], from: number, to: number) {
-  const max = Math.max(...peaks) || 1;
-  const step = kWidth / peaks.length;
-  context.clearRect(0, 0, kWidth, kHeight);
-  peaks.forEach((peak, i) => {
-    const height = Math.max(6, (peak / max) * kHeight * 0.8);
-    const position = (i + 0.5) / peaks.length;
-    context.fillStyle = position >= from && position <= to ? '#f3f3f5' : '#4a4a55';
-    context.beginPath();
-    context.roundRect(i * step + 1, (kHeight - height) / 2, step - 3, height, 3);
-    context.fill();
-  });
-}
 
 type Props = {
   peaks: number[];
@@ -52,7 +39,10 @@ export function TrimWaveform({ peaks, duration, range, onChange, getTime, onSeek
 
   useEffect(() => {
     const context = canvasRef.current?.getContext('2d');
-    if (context) draw(context, peaks, from, to);
+    if (!context) return;
+    const color = (position: number) =>
+      position >= from && position <= to ? '#f3f3f5' : '#4a4a55';
+    drawPeaks(context, { peaks, color });
   }, [peaks, from, to]);
 
   useFrame(() => {

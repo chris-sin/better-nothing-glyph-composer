@@ -49,7 +49,7 @@ export default function LabeledSlider({
             aria-label={`Reset ${label}`}
             title={`Reset to ${format(initial)}`}
             onClick={() => onChange(initial)}
-            className="rounded-full p-1 text-label hover:text-white"
+            className="rounded-full p-1 text-muted-foreground hover:text-foreground"
           >
             <RotateCcw className="size-3.5" />
           </button>
@@ -58,7 +58,7 @@ export default function LabeledSlider({
       </div>
       <div className="relative">
         <span
-          className="absolute top-1/2 h-4 w-0.5 -translate-1/2 rounded-full bg-label"
+          className="absolute top-1/2 h-4 w-0.5 -translate-1/2 rounded-full bg-muted-foreground"
           style={{ left: `calc(${mark * 100}% + ${(0.5 - mark) * THUMB_PX}px)` }}
         />
         <Slider

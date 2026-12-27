@@ -1,4 +1,4 @@
-import { analyseAudio } from '@/np3/lib/audio_analysis';
+import { analyseAudio } from '@/matrix/lib/audio_analysis';
 
 const SAMPLE_RATE = 44_100;
 

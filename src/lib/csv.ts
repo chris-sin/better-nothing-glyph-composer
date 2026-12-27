@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import { kMaxBrightness, kTimeStepMilis } from './consts';
 import { kImportedEffectId } from './effects';
-import { blockEnd } from './blocks';
+import { blockEnd, brightnessAt } from './blocks';
 import type { GlyphBlock, GlyphStore } from './glyph_model';
 import { msToFrame } from './time';
 
@@ -23,7 +23,7 @@ export function generateCSV(items: GlyphStore, durationMilis: number): string | 
       const start = msToFrame(block.startTimeMilis);
       const end = Math.min(msToFrame(blockEnd(block)), rowCount);
       for (let frame = start; frame < end; frame++) {
-        const brightness = Math.round(block.effectData[frame - start] || 0);
+        const brightness = Math.round(brightnessAt(block, frame - start) || 0);
         frames[frame][zone] = Math.min(Math.max(brightness, 0), kMaxBrightness);
       }
     }

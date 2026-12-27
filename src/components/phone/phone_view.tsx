@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { useFrame } from '@/hooks/use_frame';
-import type { DeviceId } from '@/lib/devices';
+import type { TimelineDeviceId } from '@/lib/devices';
 import { session } from '@/lib/session';
 import { getZoneLevels } from '@/lib/zone_levels';
 import { useAppStore } from '@/store';
 import { kDrawings } from './drawings';
-import { Body } from './hardware';
+import { PhoneBack } from './hardware';
 import { HoveredZones, LightTargets } from './light_targets';
 import { getOutlines, getZoneShapes, type Shape } from './shapes';
 
@@ -30,7 +30,7 @@ function Lines({ shapes, extraWidth, ...props }: LinesProps) {
 }
 
 /** The back of the phone. Its lights show the blocks at the playback position. */
-export function PhoneView({ deviceId }: { deviceId: Exclude<DeviceId, 'NP3'> }) {
+export function PhoneView({ deviceId }: { deviceId: TimelineDeviceId }) {
   const { lights, buttons, Hardware } = kDrawings[deviceId];
   const zones = getZoneShapes(lights);
   const glowRef = useRef<SVGGElement>(null);
@@ -82,14 +82,8 @@ export function PhoneView({ deviceId }: { deviceId: Exclude<DeviceId, 'NP3'> }) 
               <path d={d} />
             </clipPath>
           ))}
-          <linearGradient id="phone-lens" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#222430" />
-            <stop offset="50%" stopColor="#0a0b0e" />
-            <stop offset="100%" stopColor="#191b24" />
-          </linearGradient>
         </defs>
-        <Body buttons={buttons} />
-        <Hardware />
+        <PhoneBack {...{ buttons, Hardware }} />
         <g stroke="#31343e">
           <Lines shapes={lights.map((light) => light.track)} extraWidth={0} />
         </g>
