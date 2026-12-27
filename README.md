@@ -27,8 +27,9 @@ https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 | Phone (4a) | 6, or 7 with the red light (unofficial) |
 | Phone (4b) | 4 (new, not tried on a real phone yet) |
 | Phone (3) | 25×25 Glyph Matrix, in its own editor |
+| Phone (4a) Pro | 13×13 Glyph Matrix, in the same editor (new, not tried on a real phone yet) |
 
-Phone (4a) Pro, with its 13×13 Glyph Matrix, comes later. Phone (3a) Lite has a single notification light and the CMF phones have none, so there is nothing to compose for.
+Phone (3a) Lite has a single notification light and the CMF phones have none, so there is nothing to compose for.
 
 ## 🚀 Features
 
@@ -37,6 +38,10 @@ Phone (4a) Pro, with its 13×13 Glyph Matrix, comes later. Phone (3a) Lite has a
 - **Auto mode**: Makes a light show from the music, for all Nothing Phones with light bars. Five styles, each with its own settings: choose the sound to follow, the lights and the part of the song, and build up a show in layers. Rhythm adds normal blocks that are easy to edit
 - **Collapsible lights**: Edit all segments of a long light as one row, for example the ring of Phone (2), and expand it again for the details
 - **Floating phone**: Puts the phone preview in a small window, so that the timeline gets the whole screen
+- **Glyph Matrix**, for Phone (3) and (4a) Pro:
+  - 83 light effects that follow your song, with live previews, their own settings and animations for the start and end
+  - Draw single frames by hand, over an effect or on black, with a pen, eraser, fill, mirror and copy and paste
+  - Turn a video into light, or open a finished ringtone and draw on it
 - **Quick tour**: Shows newcomers around on their first visit, with a demo show to look at. Settings can replay it
 - **Glyph Editing**: Customize Glyphs with an intuitive editor that feels like a professional timeline tool.
 - **Interactive Glyph Blocks**:
@@ -130,7 +135,7 @@ Reference screenshots are not in Git, so take them from a version you know is go
 
 ### What the Tests Cover
 
-- `src/__tests__/`: the block store and undo, CSV export and import, device details, auto-generation, Phone (3) effects, audio analysis and video frames. Test sounds are created in code.
+- `src/__tests__/`: the block store and undo, CSV export and import, device details, auto-generation, Glyph Matrix effects and drawings, audio analysis and video frames. Test sounds are created in code.
 - `e2e/`: the real app in Chromium with real audio decoding and FFmpeg, on both editors.
 
 ### Sample Songs
