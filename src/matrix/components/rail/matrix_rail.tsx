@@ -6,7 +6,6 @@ import { SidePanel } from '@/components/rail/side_panel';
 import { SongSection } from '@/components/rail/song_section';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 import { sanitizeFilename } from '@/lib/ffmpeg_service';
 import type { MatrixEditor } from '../../hooks/use_matrix_editor';
 import { EffectSettings } from './effect_settings';
@@ -38,15 +37,6 @@ function FilenameField({ editor }: { editor: MatrixEditor }) {
 function DrawingSettings({ editor: { show, history } }: { editor: MatrixEditor }) {
   return (
     <Section title="Drawings" meta={`${show.drawings.size} frames`}>
-      <FieldRow id="hides-effect" label="Drawings on black">
-        <Switch
-          id="hides-effect"
-          checked={show.hidesEffect}
-          onCheckedChange={(hidesEffect) =>
-            history.commit({ hidesEffect }, hidesEffect ? 'Draw on black' : 'Draw over the effect')
-          }
-        />
-      </FieldRow>
       <Button
         variant="outline"
         size="sm"

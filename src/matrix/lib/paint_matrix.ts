@@ -10,22 +10,22 @@ const greyOf = (level: number) =>
 
 /**
  * Draws the final levels with one canvas pixel per LED, which the `led-matrix` style turns into dots.
- * As a `ghost` only what is lit is drawn, to lay it over another picture.
+ * With a `tint` only what is lit is drawn, in that colour, to lay it over another picture.
  */
 export function paintMatrix(
   canvas: HTMLCanvasElement,
   levels: ArrayLike<number>,
   { size, pixels }: Matrix,
-  isGhost = false
+  tint?: readonly [number, number, number]
 ): void {
   const context = canvas.getContext('2d');
   if (!context) return;
   const image = context.createImageData(size, size);
   pixels.forEach(({ visible }, index) => {
     const level = levels[index];
-    if (!visible || (isGhost && !(level > 0))) return;
-    image.data.fill(greyOf(level), index * 4, index * 4 + 3);
-    image.data[index * 4 + 3] = 255;
+    if (!visible || (tint && !(level > 0))) return;
+    const grey = greyOf(level);
+    image.data.set([...(tint ?? [grey, grey, grey]), 255], index * 4);
   });
   context.putImageData(image, 0, 0);
 }

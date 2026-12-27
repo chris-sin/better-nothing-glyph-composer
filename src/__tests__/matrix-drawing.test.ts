@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { useUndoable } from '@/matrix/hooks/use_undoable';
-import { applyBrush, type Brush } from '@/matrix/lib/brush';
+import { applyBrush, type Brush, footprint } from '@/matrix/lib/brush';
 import {
   addDrawing,
   blankDrawing,
@@ -19,7 +19,7 @@ import { EMPTY_SHOW } from '@/matrix/lib/show';
 const matrix = MATRICES.NP4a_Pro;
 const { size, center } = matrix;
 const blank = blankDrawing(matrix);
-const pen: Brush = { tool: 'pen', level: 200, size: 1, isMirrored: false };
+const pen: Brush = { tool: 'pen', level: 200, size: 1, mirrorsColumns: false, mirrorsRows: false };
 const paint = (brush: Partial<Brush>, from: [number, number], to = from, on = blank) =>
   applyBrush(on, { ...pen, ...brush }, from, to, matrix);
 const pointsOf = (drawing: Drawing) =>
@@ -44,10 +44,34 @@ describe('brush', () => {
   });
 
   it('mirrors, erases and draws darkness', () => {
-    const both = paint({ isMirrored: true }, [2, 6]);
+    const both = paint({ mirrorsColumns: true }, [2, 6]);
     expect(pointsOf(both)).toEqual(['2,6', '10,6']);
     expect(pointsOf(paint({ tool: 'eraser' }, [2, 6], [2, 6], both))).toEqual(['10,6']);
     expect(paint({ level: 0 }, [6, 6])[6 * size + 6]).toBe(0);
+  });
+
+  it('mirrors top and bottom too, and both make four', () => {
+    expect(pointsOf(paint({ mirrorsRows: true }, [6, 2]))).toEqual(['6,2', '6,10']);
+    const four = paint({ mirrorsColumns: true, mirrorsRows: true }, [4, 3]);
+    expect(pointsOf(four)).toEqual(['4,3', '8,3', '4,9', '8,9']);
+    expect(
+      footprint({ ...pen, mirrorsColumns: true, mirrorsRows: true }, [4, 3], matrix)
+    ).toHaveLength(4);
+  });
+
+  it('draws the outline of rectangles and circles, in any direction', () => {
+    const box = pointsOf(paint({ tool: 'rectangle' }, [8, 8], [4, 4]));
+    expect(box).toHaveLength(16);
+    expect(box).not.toContain('6,6');
+    const circle = pointsOf(paint({ tool: 'ellipse' }, [3, 3], [9, 9]));
+    expect(circle).toEqual(expect.arrayContaining(['6,3', '6,9', '3,6', '9,6']));
+    for (const point of ['3,3', '6,6']) expect(circle).not.toContain(point);
+  });
+
+  it('moves a drawing without wrapping around', () => {
+    const line = paint({}, [5, 6], [7, 6]);
+    expect(pointsOf(paint({ tool: 'move' }, [0, 0], [1, -2], line))).toEqual(['6,4', '7,4', '8,4']);
+    expect(pointsOf(paint({ tool: 'move' }, [0, 0], [6, 0], line))).toEqual(['11,6', '12,6']);
   });
 
   it('fills up to a line, and all LEDs of an empty matrix', () => {
