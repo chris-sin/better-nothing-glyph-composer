@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`auto-generated glyphs stay the same > beats on NP1 1`] = `"360x5 lit 95 f28712f92f47"`;
+
+exports[`auto-generated glyphs stay the same > beats on NP1_15 1`] = `"360x15 lit 215 77f7b4b52029"`;
+
+exports[`auto-generated glyphs stay the same > beats on NP2 1`] = `"360x33 lit 431 4bd6fa243145"`;
+
+exports[`auto-generated glyphs stay the same > beats on NP2a 1`] = `"360x26 lit 347 e05b2a1e1864"`;
+
+exports[`auto-generated glyphs stay the same > beats on NP3a 1`] = `"360x36 lit 467 be950b1cd470"`;
+
+exports[`auto-generated glyphs stay the same > frequency on NP1 1`] = `"360x5 lit 1031 24c2117d7de5"`;
+
+exports[`auto-generated glyphs stay the same > frequency on NP1_15 1`] = `"360x15 lit 2552 eb49e9584e09"`;
+
+exports[`auto-generated glyphs stay the same > frequency on NP2 1`] = `"360x33 lit 7575 bb8dba8e1329"`;
+
+exports[`auto-generated glyphs stay the same > frequency on NP2a 1`] = `"360x26 lit 7170 371c6435e36a"`;
+
+exports[`auto-generated glyphs stay the same > frequency on NP3a 1`] = `"360x36 lit 8163 8c0cddcc233c"`;
+
+exports[`auto-generated glyphs stay the same > pattern on NP1 1`] = `"360x5 lit 1158 d90848cf5133"`;
+
+exports[`auto-generated glyphs stay the same > pattern on NP1_15 1`] = `"360x15 lit 3992 bcb9685a7edc"`;
+
+exports[`auto-generated glyphs stay the same > pattern on NP2 1`] = `"360x33 lit 5669 8406b6f12586"`;
+
+exports[`auto-generated glyphs stay the same > pattern on NP2a 1`] = `"360x26 lit 6168 3810fcb013b9"`;
+
+exports[`auto-generated glyphs stay the same > pattern on NP3a 1`] = `"360x36 lit 8932 36d71bd3766c"`;
+
+exports[`auto-generated glyphs stay the same > smooth on NP1 1`] = `"360x5 lit 984 29e3e29a29fe"`;
+
+exports[`auto-generated glyphs stay the same > smooth on NP1_15 1`] = `"360x15 lit 2856 d80e358bdc8e"`;
+
+exports[`auto-generated glyphs stay the same > smooth on NP2 1`] = `"360x33 lit 4859 7951ae6a1dcc"`;
+
+exports[`auto-generated glyphs stay the same > smooth on NP2a 1`] = `"360x26 lit 5535 b3e407dde3ae"`;
+
+exports[`auto-generated glyphs stay the same > smooth on NP3a 1`] = `"360x36 lit 7478 d31ebae6abd6"`;
