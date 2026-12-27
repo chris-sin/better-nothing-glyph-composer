@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.4.2",
   "type": "module",
-  "homepage": "https://krishnagopal-sinha.github.io/better-nothing-glyph-composer/",
+  "homepage": "https://better-nothing-glyph-composer.pages.dev/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build  && cp dist/index.html dist/404.html",
