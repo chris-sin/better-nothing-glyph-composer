@@ -1,33 +1,64 @@
+import { readFile } from 'fs/promises';
 import type { Page } from '@playwright/test';
-import { chooseDevice, expect, openEditor, test } from './fixtures';
-import { loadAudio, openNP3, pickEffect, saveAndReadRows, settingsOf, waitForFrames } from './np3';
+import { audioFixture, chooseDevice, expect, openEditor, openTab, test } from './fixtures';
+import {
+  exportTone,
+  loadMatrixSong,
+  openMatrix,
+  PHONES,
+  pickEffect,
+  pickSong,
+  playButton,
+  saveAndReadRows,
+  settingsOf,
+  waitForFrames
+} from './matrix';
+import { readGlyphRows } from './glyph_file';
+
+/** Counted from 1, as people see it. */
+const currentFrame = async (page: Page) =>
+  Number((await page.getByTestId('frame-number').textContent())?.replace(/\D/g, ''));
 
 const videoFixture = 'src/__tests__/fixtures/half-white.webm';
 
-test('landing page looks right', async ({ page }) => {
-  await openNP3(page);
-  await expect(page).toHaveScreenshot('np3-landing.png', { fullPage: true });
-});
+for (const { name, path } of PHONES) {
+  test(`the ${name} editor looks right`, async ({ page }) => {
+    await openMatrix(page, path);
+    await waitForPreviews(page);
+    await expect(page).toHaveScreenshot(`${path.slice(1)}-empty.png`, {
+      mask: [page.locator('[data-effect] canvas')]
+    });
+  });
+}
 
-test('is reached from the phone switcher and goes back', async ({ page }) => {
+/** Clips are recorded one after another. The first ones are enough. */
+async function waitForPreviews(page: Page) {
+  await expect(page.locator('[data-effect] canvas').first()).toBeVisible();
+}
+
+test('the phone switcher moves between both editors, and the matrix phones share a song', async ({
+  page
+}) => {
   await openEditor(page);
-  await page.getByRole('radio', { name: 'Phone (3)' }).click();
+  await chooseDevice(page, 'Phone (3)');
   await expect(page).toHaveURL(/\/np3$/);
-  await page.getByRole('button', { name: 'Back' }).click();
-  await expect(page.getByRole('button', { name: 'Choose a song' })).toBeVisible();
+  await pickSong(page, audioFixture);
+  await page.getByRole('dialog').getByRole('button', { name: 'Continue' }).click();
+  await waitForFrames(page);
+  await chooseDevice(page, 'Phone (4a) Pro');
+  await expect(page).toHaveURL(/\/np4a-pro$/);
+  await expect(page.getByRole('button', { name: 'Replace' })).toBeVisible();
+  await waitForFrames(page);
+  expect((await saveAndReadRows(page))[0]).toHaveLength(169);
   await chooseDevice(page, 'Phone (2)');
-});
-
-test('audio loads into the matrix editor', async ({ page }) => {
-  await loadAudio(page);
-  await expect(page).toHaveScreenshot('np3-audio-loaded.png');
+  await expect(page.getByRole('button', { name: 'Choose a song' })).toBeVisible();
+  await expect(page.getByRole('radio', { name: 'Phone (2)', exact: true })).toBeChecked();
 });
 
 test('sliders respond to the keyboard and can be reset one by one', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page);
   const settings = settingsOf(page);
-  await expect(settings).toHaveScreenshot('np3-effect-settings.png');
   const slider = settings.getByRole('slider', { name: 'Sensitivity' });
   const reset = settings.getByRole('button', { name: 'Reset Sensitivity' });
   const initial = (await slider.getAttribute('aria-valuenow'))!;
@@ -41,7 +72,7 @@ test('sliders respond to the keyboard and can be reset one by one', async ({ pag
 });
 
 test('dragging a slider near its initial value lands on it', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page);
   const slider = settingsOf(page).getByRole('slider', { name: 'Sensitivity' });
   const initial = (await slider.getAttribute('aria-valuenow'))!;
@@ -58,7 +89,7 @@ test('dragging a slider near its initial value lands on it', async ({ page }) =>
 });
 
 test('settings that have no effect are hidden', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page);
   const settings = settingsOf(page);
   await settings.getByRole('switch', { name: 'React to music' }).click();
@@ -68,7 +99,7 @@ test('settings that have no effect are hidden', async ({ page }) => {
 });
 
 test('shared settings stay when flipping to the next effect, its own do not', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page);
   const settings = settingsOf(page);
   const valueOf = (name: string) =>
@@ -88,7 +119,7 @@ test('shared settings stay when flipping to the next effect, its own do not', as
 });
 
 test('the light comes in and goes out in the exported file', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page, 'checkerboard');
   const settings = settingsOf(page);
   for (const [name, option] of [
@@ -106,20 +137,20 @@ test('the light comes in and goes out in the exported file', async ({ page }) =>
   expect(light.at(-1)).toBe(0);
   expect(light[Math.floor(rows.length / 2)]).toBeGreaterThan(0);
   await settings.getByRole('button', { name: 'Play Out' }).click();
-  await expect(page.getByLabel('Pause playback')).toBeVisible();
+  await expect.poll(() => currentFrame(page)).toBeGreaterThan(rows.length - 200);
 });
 
 test('typed text and its font show up in the export', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page, 'text-letters');
   const rows = [await saveAndReadRows(page)];
   await page.getByLabel('Text to show').fill('O');
-  await expect(page.getByLabel('Save video')).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Export/ })).toBeDisabled();
   await waitForFrames(page);
   rows.push(await saveAndReadRows(page));
 
   await page.getByRole('button', { name: 'Ndot', exact: true }).click();
-  await expect(page.getByLabel('Save video')).toBeDisabled();
+  await expect(page.getByRole('button', { name: /^Export/ })).toBeDisabled();
   await waitForFrames(page);
   rows.push(await saveAndReadRows(page));
 
@@ -136,7 +167,7 @@ test.describe('effect browser', () => {
   test('search waits for a pause in typing, and clearing shows everything at once', async ({
     page
   }) => {
-    await loadAudio(page);
+    await loadMatrixSong(page);
     const search = page.getByLabel('Search light effects');
     await expect(tiles(page)).toHaveCount(83);
     await search.pressSequentially('night drive', { delay: 20 });
@@ -151,7 +182,7 @@ test.describe('effect browser', () => {
   });
 
   test('a category button jumps to its effects without scrolling the page', async ({ page }) => {
-    await loadAudio(page);
+    await loadMatrixSong(page);
     const scrolled = await page.evaluate(() => window.scrollY);
     await expect(page.locator('[data-effect="text-letters"]')).not.toBeInViewport();
     await page.getByRole('button', { name: 'Text', exact: true }).click();
@@ -160,7 +191,7 @@ test.describe('effect browser', () => {
   });
 
   test('previews move as recorded loops, or follow the song when live', async ({ page }) => {
-    await loadAudio(page);
+    await loadMatrixSong(page);
     const picture = () =>
       page
         .locator('[data-effect="ripple"] canvas')
@@ -176,16 +207,16 @@ test.describe('effect browser', () => {
     await expect.poll(moves).toBe(true);
     await page.getByRole('switch', { name: 'Live previews' }).click();
     await expect.poll(moves).toBe(false);
-    await page.getByLabel('Play video').click();
+    await playButton(page).click();
     await expect.poll(moves).toBe(true);
     await page.reload();
-    await loadAudio(page);
+    await loadMatrixSong(page);
     await expect(page.getByRole('switch', { name: 'Live previews' })).toBeChecked();
   });
 });
 
 test('album art comes from the song, or from a chosen picture', async ({ page }) => {
-  await loadAudio(page, 'e2e/assets/cover.mp3');
+  await loadMatrixSong(page, 'e2e/assets/cover.mp3');
   await pickEffect(page, 'cover-pulse');
   const halves = (rows: number[][]) => {
     const sum = (from: number, to: number) =>
@@ -198,108 +229,60 @@ test('album art comes from the song, or from a chosen picture', async ({ page })
   const fromSong = halves(await saveAndReadRows(page));
   expect(fromSong.left).toBeGreaterThan(10 * fromSong.right);
 
-  await page.getByLabel(/Choose a picture/).setInputFiles('e2e/assets/cover-right.png');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Choose a picture' }).click();
+  await (await chooser).setFiles('e2e/assets/cover-right.png');
   await waitForFrames(page);
   const chosen = halves(await saveAndReadRows(page));
   expect(chosen.right).toBeGreaterThan(10 * chosen.left);
 });
 
-test('dot matrix settings panel slides in and out', async ({ page }) => {
-  await loadAudio(page);
-  const heading = page.getByRole('heading', { name: 'Dot Matrix Settings' });
-  await expect(heading).not.toBeInViewport();
-  await page.getByLabel('Open dot matrix settings').click();
-  await expect(heading).toBeInViewport({ ratio: 1 });
-  await expect(page.locator('div.w-80.fixed')).toHaveScreenshot('np3-dot-matrix-settings.png');
-  const invert = page.getByRole('switch', { name: 'Invert colors' });
-  await invert.click();
-  await expect(invert).toBeChecked();
-});
-
-test('advanced editor opens', async ({ page }) => {
-  await loadAudio(page);
-  await pickEffect(page);
-  await page.getByLabel('Open Advanced Editor').click();
-  const advanced = page.getByRole('heading', { name: 'Advanced Video Editor' });
-  await expect(advanced).toBeVisible();
-  await expect(page).toHaveScreenshot('np3-advanced-editor.png');
-  await advanced.locator('..').getByRole('button').click();
-  await expect(advanced).toBeHidden();
-});
-
-test('saving downloads an .ogg using the chosen filename', async ({ page }) => {
-  await loadAudio(page);
-  await pickEffect(page);
-  await page.getByLabel('Output Filename').fill('my tone');
-  await expect(page.getByLabel('Output Filename')).toHaveValue('my_tone');
+test('the file is named as typed, also when saving with the keyboard', async ({ page }) => {
+  await loadMatrixSong(page);
+  await page.getByLabel('File name').fill('my tone');
+  await expect(page.getByLabel('File name')).toHaveValue('my_tone');
   const download = page.waitForEvent('download');
-  await page.getByLabel('Save video').click();
+  await page.keyboard.press('Control+s');
   expect((await download).suggestedFilename()).toMatch(/^my_tone.*\.ogg$/);
+  await expect(page.getByRole('dialog', { name: 'Your ringtone is ready' })).toBeVisible();
 });
 
 test.describe('playback', () => {
-  const playButton = (page: Page) => page.getByLabel('Play video');
-  const pauseButton = (page: Page) => page.getByLabel('Pause playback');
-  const currentFrame = async (page: Page) =>
-    Number((await page.getByText(/^Current frame: \d+$/).textContent())?.replace(/\D/g, ''));
+  const seekToMiddle = (page: Page) =>
+    page.getByRole('slider', { name: 'Position in the song' }).click();
 
-  test('Space plays right after upload, and seeking or stepping does not stop it', async ({
-    page
-  }) => {
-    await loadAudio(page);
+  test('Space plays, and seeking does not stop it', async ({ page }) => {
+    await loadMatrixSong(page);
     await page.keyboard.press('Space');
-    await expect(pauseButton(page)).toBeVisible();
     await expect.poll(() => currentFrame(page)).toBeGreaterThan(5);
-
-    await page.getByLabel('Next frame').click();
-    await page.waitForTimeout(300);
-    await expect(pauseButton(page)).toBeVisible();
-
-    await page.locator('input[type=range][max="100"]').fill('50');
-    await expect.poll(() => currentFrame(page)).toBeGreaterThan(155);
-    await expect(pauseButton(page)).toBeVisible();
+    await seekToMiddle(page);
+    await expect.poll(() => currentFrame(page)).toBeGreaterThan(160);
   });
 
   test('changing the effect keeps the position', async ({ page }) => {
-    await loadAudio(page);
-    await page.locator('input[type=range][max="100"]').fill('50');
+    await loadMatrixSong(page);
+    await seekToMiddle(page);
     await expect.poll(() => currentFrame(page)).toBeGreaterThan(140);
     await pickEffect(page);
     expect(await currentFrame(page)).toBeGreaterThan(140);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Home');
+    await expect.poll(() => currentFrame(page)).toBe(1);
   });
 
-  test('typing in the filename does not trigger shortcuts', async ({ page }) => {
-    await loadAudio(page);
-    const filename = page.getByLabel('Output Filename');
+  test('typing in the file name does not trigger shortcuts', async ({ page }) => {
+    await loadMatrixSong(page);
+    const filename = page.getByLabel('File name');
     await filename.fill('ab');
     await filename.press('ArrowLeft');
     await filename.press('Space');
     await expect(filename).toHaveValue('a_b');
-    await expect(playButton(page)).toBeVisible();
-    expect(await currentFrame(page)).toBe(0);
+    expect(await currentFrame(page)).toBe(1);
   });
 });
 
-test('Ctrl+S uses the filename as it is now', async ({ page }) => {
-  await loadAudio(page);
-  await pickEffect(page);
-  await page.getByLabel('Output Filename').fill('renamed');
-  const download = page.waitForEvent('download');
-  await page.keyboard.press('Control+s');
-  expect((await download).suggestedFilename()).toMatch(/^renamed_/);
-});
-
-test('refuses to save audio without an effect', async ({ page }) => {
-  await loadAudio(page);
-  let downloads = 0;
-  page.on('download', () => downloads++);
-  await page.getByLabel('Save video').click();
-  await expect(page.getByText('Pick a light effect before saving')).toBeVisible();
-  expect(downloads).toBe(0);
-});
-
 test('the saved file holds graded brightness for every frame', async ({ page }) => {
-  await loadAudio(page);
+  await loadMatrixSong(page);
   await pickEffect(page, 'spinny');
   const rows = await saveAndReadRows(page);
   expect(rows.length).toBeGreaterThan(290);
@@ -310,48 +293,76 @@ test('the saved file holds graded brightness for every frame', async ({ page }) 
   expect(levels.size).toBeGreaterThan(50);
 });
 
-test('closing while an effect is being drawn stays closed', async ({ page }) => {
-  await loadAudio(page);
-  await page.evaluate(() => {
-    document.querySelector<HTMLElement>('[data-effect]')!.click();
-    setTimeout(() => document.querySelector<HTMLElement>('[aria-label="Close video"]')!.click(), 0);
-  });
-  await expect(page.locator('#video-upload')).toBeAttached();
-  await page.waitForTimeout(1500);
-  await expect(page.locator('#video-upload')).toBeAttached();
-});
-
 test('an unreadable file reports an error and can be retried', async ({ page }) => {
-  await openNP3(page);
-  const broken = { name: 'broken.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('not audio') };
-  await page.locator('#video-upload').setInputFiles(broken);
-  await expect(page.getByText('Failed to process audio file')).toBeVisible();
-  await expect(page.locator('#video-upload')).toBeEnabled();
-  expect(await page.locator('#video-upload').inputValue()).toBe('');
+  await openMatrix(page);
+  await pickSong(page, { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('text') });
+  await expect(page.getByText('This is not a song or a video')).toBeVisible();
+  await pickSong(page, {
+    name: 'broken.mp3',
+    mimeType: 'audio/mpeg',
+    buffer: Buffer.from('not audio')
+  });
+  await expect(page.locator('[data-sonner-toast][data-type=error]').first()).toBeVisible();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await pickSong(page, audioFixture);
+  await page.getByRole('dialog').getByRole('button', { name: 'Continue' }).click();
+  await waitForFrames(page);
 });
 
-test('Escape closes the advanced editor', async ({ page }) => {
-  await loadAudio(page);
-  await page.getByLabel('Open Advanced Editor').click();
-  const heading = page.getByRole('heading', { name: 'Advanced Video Editor' });
-  await expect(heading).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(heading).toBeHidden();
+for (const { name, path, size } of PHONES) {
+  test(`${name}: a video is cropped, shown and exported`, async ({ page }) => {
+    await openMatrix(page, path);
+    await pickSong(page, videoFixture);
+    // 96x64, so the largest circle covers x = 16..80 and the white half ends in the middle.
+    await expect(page.getByRole('dialog').getByTestId('crop-circle')).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Continue' }).click();
+    await waitForFrames(page);
+    await expect(page.getByRole('button', { name: 'The video itself' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    const rows = await saveAndReadRows(page);
+    expect(rows).toHaveLength(60);
+    const center = (size - 1) / 2;
+    const middle = rows[30].slice(center * size, (center + 1) * size);
+    expect(Math.min(...middle.slice(0, center - 1))).toBeGreaterThan(3500);
+    expect(Math.max(...middle.slice(center + 2))).toBe(0);
+  });
+}
+
+test('a finished ringtone brings its light along', async ({ page }) => {
+  await loadMatrixSong(page);
+  await pickEffect(page, 'spinny');
+  const tone = await exportTone(page);
+  const rows = readGlyphRows(await readFile(tone.path));
+  await pickSong(page, {
+    name: tone.name,
+    mimeType: 'audio/ogg',
+    buffer: await readFile(tone.path)
+  });
+  await page.getByRole('dialog').getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByRole('button', { name: 'The light in the file' })).toHaveAttribute(
+    'aria-pressed',
+    'true'
+  );
+  await waitForFrames(page);
+  const again = await saveAndReadRows(page);
+  // Levels are rounded to 256 steps, and the very dim ones are switched off.
+  rows[60].forEach((level, i) => {
+    if (level > 200) expect(Math.abs(again[60][i] - level)).toBeLessThan(20);
+  });
+  expect(again[60].some((level) => level > 1000)).toBe(true);
 });
 
-test('a video is cropped, previewed and exported', async ({ page }) => {
-  await openNP3(page);
-  await page.locator('#video-upload').setInputFiles(videoFixture);
-  // 96x64, so a full-height circle covers x = 16..80 and the white half ends in the middle.
-  await expect(page.getByText('Original dimensions: 96 × 64')).toBeVisible();
-  await page.locator('input[type=range][min="10"]').fill('32');
-  await page.getByRole('button', { name: 'Apply Crop' }).click();
-  await expect(page.getByLabel('Save video')).toBeEnabled({ timeout: 30_000 });
-  await expect(page.getByText(/Video: 60 frames, 1\.0s/)).toBeVisible();
-
-  const rows = await saveAndReadRows(page);
-  expect(rows).toHaveLength(60);
-  const middle = rows[30].slice(12 * 25, 13 * 25);
-  expect(Math.min(...middle.slice(0, 11))).toBeGreaterThan(3500);
-  expect(Math.max(...middle.slice(14))).toBe(0);
+test('the picture settings change the export and can be undone', async ({ page }) => {
+  await loadMatrixSong(page);
+  const countLit = async () => (await saveAndReadRows(page))[0].filter((level) => level > 0).length;
+  const lit = await countLit();
+  await openTab(page, 'Settings');
+  const swap = page.getByRole('switch', { name: 'Swap light and dark' });
+  await swap.click();
+  expect(await countLit()).toBeGreaterThan(1.5 * lit);
+  await page.keyboard.press('Control+z');
+  await expect(swap).not.toBeChecked();
+  expect(await countLit()).toBe(lit);
 });

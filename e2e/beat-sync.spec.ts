@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import path from 'path';
 import { expect, test } from './fixtures';
-import { loadAudio, pickEffect, saveAndReadRows } from './np3';
+import { loadMatrixSong, pickEffect, saveAndReadRows } from './matrix';
 
 const ASSETS = path.join(process.cwd(), 'e2e/assets');
 const FPS = 60;
@@ -28,7 +28,7 @@ function brightnessJump(brightness: number[], hits: number[], shift: number): nu
 
 for (const [name, { hits }] of Object.entries(themes)) {
   test(`${name}: the exported light jumps on the drum hits`, async ({ page }) => {
-    await loadAudio(page, path.join(ASSETS, `${name}.mp3`));
+    await loadMatrixSong(page, path.join(ASSETS, `${name}.mp3`));
     await pickEffect(page, 'ripple');
     const brightness = (await saveAndReadRows(page)).map(mean);
 
