@@ -16,11 +16,28 @@ https://github.com/user-attachments/assets/c75d99f3-87ec-4478-bbb7-96d15cb12880
 
 https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 
+## 📱 Supported phones
+
+| Phone | Lights |
+| --- | --- |
+| Phone (1) | 5, or 15 separate zones |
+| Phone (2) | 33 zones |
+| Phone (2a), Phone (2a) Plus | 26 zones |
+| Phone (3a), Phone (3a) Pro | 36 zones |
+| Phone (4a) | 6, or 7 with the red light (unofficial) |
+| Phone (4b) | 4 (new, not tried on a real phone yet) |
+| Phone (3) | 25×25 Glyph Matrix, in its own editor |
+
+Phone (4a) Pro, with its 13×13 Glyph Matrix, comes later. Phone (3a) Lite has a single notification light and the CMF phones have none, so there is nothing to compose for.
+
 ## 🚀 Features
 
 - **Load Audio Files**: Import your favorite `.mp3` or `.ogg` files to start creating.
 - **Media Controls**: Easily play, pause, stop, and seek through your audio tracks.
-- **Auto Generate Glyphs**: Generate Glyph lighting automatically on basis of audio, for all Nothing Phone (in Alpha)
+- **Auto mode**: Makes a light show from the music, for all Nothing Phones with light bars. Five styles, each with its own settings: choose the sound to follow, the lights and the part of the song, and build up a show in layers. Rhythm adds normal blocks that are easy to edit
+- **Collapsible lights**: Edit all segments of a long light as one row, for example the ring of Phone (2), and expand it again for the details
+- **Floating phone**: Puts the phone preview in a small window, so that the timeline gets the whole screen
+- **Quick tour**: Shows newcomers around on their first visit, with a demo show to look at. Settings can replay it
 - **Glyph Editing**: Customize Glyphs with an intuitive editor that feels like a professional timeline tool.
 - **Interactive Glyph Blocks**:
   - Add as many glyph blocks as you'd like
@@ -36,21 +53,22 @@ https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 
 ## 🎨 How to Use (Instructions)
 
-1. **Load Your Audio**:
+1. **Pick Your Phone and a Song**:
 
-   - Start by loading your audio file (supports `.mp3` and `.ogg` formats).
+   - Choose your phone at the top, then drop a song (or a glyph `.ogg`) anywhere on the page and trim it.
 
-2. **Edit Glyphs**:
+2. **Make the Lights**:
 
-   - **Double tap** on the track to add a Glyph block.
-   - **Right click** on a block to delete it.
-   - **Drag** from the left side to move, or from the right to resize.
-   - **Select** and select right trim handle to trim and adjust
-   - **Scroll** right and left (x-axis) to explore your track effortlessly.
+   - Let the app do it in the **Auto** tab, or **tap a light** on the phone to add a block at the playhead.
+   - **Double click** a timeline row to add a block there.
+   - **Drag** a block to move it, also to another row, or drag either end to change its length. Blocks snap to each other and to the beat.
+   - **Hold keys 1 to 9** while the song plays to play the lights along with it.
+   - **Right click** for effects and more, or change the selected blocks in the side panel.
+   - The **Help** tab lists every shortcut.
 
 3. **Save Your Creation**:
 
-   - Click the save icon (floppy disk), rename your file (make sure it ends with `.ogg`), and save it.
+   - Press **Export .ogg**.
 
 4. **Apply Your Ringtone**:
    - Open the official Composer app from Nothing.
@@ -110,45 +128,18 @@ bun run test:e2e:update
 
 Reference screenshots are not in Git, so take them from a version you know is good before you start changing things. Without them, the first run saves new ones and reports those tests as failed.
 
-### Test Structure
+### What the Tests Cover
 
-- **Unit Tests**: Test individual functions and utilities
+- `src/__tests__/`: the block store and undo, CSV export and import, device details, auto-generation, Phone (3) effects, audio analysis and video frames. Test sounds are created in code.
+- `e2e/`: the real app in Chromium with real audio decoding and FFmpeg, on both editors.
 
-  - `helpers.test.ts` - Helper functions and utilities
-  - `import.test.ts` - JSON import and file validation
-  - `export.test.ts` - CSV generation and encoding
-  - `process.test.ts` - Video and audio processing logic
+### Sample Songs
 
-- **Integration Tests**: Test complete workflows
-  - `np3-integration.test.ts` - NP3 device audio/video processing
-  - `np3-output-generation.test.ts` - End-to-end output file generation
-  - `multi-device-audio-format.test.ts` - Multi-device (NP1, NP2, NP3) and multi-format (WAV, MP3, OGG, AAC) compatibility
+`e2e/assets/` has three short songs made for this project: `house` (124 BPM), `lofi` (80 BPM, quiet) and `drum-and-bass` (174 BPM, very loud). `themes.json` holds the exact time of every drum hit, which the beat-sync tests compare with the exported light. Load them into the app to try things out by hand.
 
-### Test Fixtures
+`cover.mp3` is a short sound with album art, for the effects that show it.
 
-Test fixtures are automatically generated and include:
-
-- **Audio Files**: Metronome beeps (5 seconds, 5 beeps at 1-second intervals) in WAV, MP3, and OGG formats
-- **Video Files**: 120-frame test video (2 seconds at 60fps) with frame numbers
-
-To regenerate test fixtures:
-
-```bash
-bun run generate-fixtures
-bun run generate-video  # Requires FFmpeg
-```
-
-### Test Coverage
-
-The test suite validates:
-
-- ✅ Audio processing for all formats (WAV, MP3, OGG, AAC)
-- ✅ Video processing with crop settings
-- ✅ Frame analysis and brightness map generation
-- ✅ CSV data generation and encoding
-- ✅ OGG file generation with embedded glyph data
-- ✅ Multi-device compatibility (NP1, NP2, NP3)
-- ✅ End-to-end workflows (import → process → export)
+To change the songs, edit `e2e/scripts/generate-themes.ts` and run `bun run generate-themes` (requires FFmpeg).
 
 ## 📜 Early Release Notes
 
@@ -161,6 +152,7 @@ Contributions are welcomed! Feel free to open issues or submit pull requests.
 
 ## 🙌 Credits
 
+- The design is inspired by the work of [Nothing Glyph Studio](https://github.com/danniel4ev/Nothing-Glyph-Studio) by [danniel4ev](https://github.com/danniel4ev) and contributors. The phone drawings are adapted from it, with permission and under its [MIT license](src/components/phone/LICENSE.txt). Thank you! 💡
 - Special thanks to the amazing contributors behind [custom-nothing-glyph-tools](https://github.com/SebiAi/custom-nothing-glyph-tools)! For their comprehensive technical documentation. It guided me through the process and demystified the magic behind Nothing Glyphs! 🚀
 - A huge thank you to SebiAi (creator of the above) for generously dedicating time to checkout and test my project. His feedback and support were invaluable! 🙏🎉
 
