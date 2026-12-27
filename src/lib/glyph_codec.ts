@@ -23,14 +23,19 @@ function decodeGlyphData(base64: string): string {
   );
 }
 
-/** Turns the first AUTHOR tag that can be decoded into blocks. */
-export function restoreGlyphs(candidates: string[]): GlyphStore | undefined {
+/** The CSV in the first AUTHOR tag that can be decoded. */
+export function decodeGlyphs(candidates: string[]): string | undefined {
   for (const candidate of candidates) {
     try {
       const csv = decodeGlyphData(candidate);
-      if (csv) return csvToBlocks(csv);
+      if (csv) return csv;
     } catch (error) {
       console.warn('Could not decode glyph data:', error);
     }
   }
+}
+
+export function restoreGlyphs(candidates: string[]): GlyphStore | undefined {
+  const csv = decodeGlyphs(candidates);
+  return csv ? csvToBlocks(csv) : undefined;
 }
