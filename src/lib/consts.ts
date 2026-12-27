@@ -1,4 +1,6 @@
 export const kTimeStepMilis = 16.666;
+/** Glyph rows per second. */
+export const FPS = 60;
 export const KDefaultPreviewGlyphFillColor = '#111111';
 export const kAllowedModels = ['NP1', 'NP1_15', 'NP2', 'NP2a', 'NP3a', 'NP3'];
 export const kMouseCursorOffset = 32;
@@ -35,6 +37,10 @@ export const kEffectNames: { [key: number]: string } = {
   11: 'Metronome - 1s'
   // 101: "Unknown / Imported",
 };
+
+/** Brightness settings are shown as percentages but stored as 0–4095. */
+export const toPercent = (brightness: number) => Math.round((brightness / kMaxBrightness) * 100);
+export const fromPercent = (percent: number) => Math.round((percent / 100) * kMaxBrightness);
 
 // Version Info
 // TODO: Remember to update on releases
