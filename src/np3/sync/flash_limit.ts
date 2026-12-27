@@ -1,0 +1,33 @@
+import { FPS, PIXELS } from '../lib/matrix';
+
+/** Flashing more than three times per second can cause seizures (WCAG 2.3.1). */
+export const MIN_FLASH_GAP = FPS / 3;
+/** The whole matrix getting this much brighter within three frames counts as a flash. */
+export const FLASH_RISE = 0.2;
+const ALLOWED_RISE = FLASH_RISE * 0.95;
+
+const LED_INDEXES = PIXELS.flatMap(({ visible }, index) => (visible ? [index] : []));
+
+/** Dims a flash that comes too soon after the last one. Must be given the frames in order. */
+export function createFlashLimit() {
+  const recent: number[] = [];
+  let sinceFlash = MIN_FLASH_GAP;
+  return (levels: Float32Array): void => {
+    let mean = LED_INDEXES.reduce((sum, index) => sum + levels[index], 0) / LED_INDEXES.length;
+    sinceFlash++;
+    if (recent.length === 3) {
+      const before = Math.min(...recent);
+      if (mean - before > ALLOWED_RISE) {
+        if (sinceFlash >= MIN_FLASH_GAP) {
+          sinceFlash = 0;
+        } else {
+          const scale = (before + ALLOWED_RISE * 0.95) / mean;
+          for (let i = 0; i < levels.length; i++) levels[i] *= scale;
+          mean *= scale;
+        }
+      }
+      recent.shift();
+    }
+    recent.push(mean);
+  };
+}
