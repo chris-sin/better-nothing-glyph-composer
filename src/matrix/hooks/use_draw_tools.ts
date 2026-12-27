@@ -28,10 +28,10 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
     from: index * hold,
     to: Math.min((index + 1) * hold, frameCount)
   });
-  /** `cell` is only known after a render, too late for a stroke right after going to a frame. */
+  /** `cell` is only known after a render, too late for anything done right after going to a frame. */
   const getCell = () => Math.floor(getFrame() / hold);
-  /** What the buttons act on. */
-  const target = selection ?? spanOf(cell);
+  /** What the buttons and keys act on. */
+  const getTarget = () => selection ?? spanOf(getCell());
   const { drawings } = show;
   const change = (next: typeof drawings, name: string) => history.commit({ drawings: next }, name);
   const goTo = (index: number) => {
@@ -39,11 +39,11 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
     setSelection(null);
     seek(Math.max(0, Math.min(index, Math.ceil(frameCount / hold) - 1)) * hold);
   };
-  const copy = () => setClipboard(copySpan(drawings, target));
-  const remove = (name = 'Delete drawing') => change(setDrawing(drawings, target), name);
+  const copy = () => setClipboard(copySpan(drawings, getTarget()));
+  const remove = (name = 'Delete drawing') => change(setDrawing(drawings, getTarget()), name);
 
   return {
-    ...{ brush, hold, cell, selection, target, showsPrevious, setShowsPrevious },
+    ...{ brush, hold, cell, selection, showsPrevious, setShowsPrevious },
     cellCount: Math.ceil(frameCount / hold),
     spanOf,
     goTo,
@@ -56,7 +56,8 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
     },
     /** Selects everything from the current cell to this one. */
     selectTo: (index: number) => {
-      const [first, last] = [Math.min(cell, index), Math.max(cell, index)];
+      const current = getCell();
+      const [first, last] = [Math.min(current, index), Math.max(current, index)];
       setSelection({ from: spanOf(first).from, to: spanOf(last).to });
     },
     selectNone: () => setSelection(null),
@@ -65,25 +66,27 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
         (all) => ({ drawings: setDrawing(all.drawings, span, drawing) }),
         brush.tool === 'eraser' ? 'Erase' : 'Draw'
       ),
-    hasDrawing: copySpan(drawings, target).some(Boolean),
+    hasDrawing: copySpan(drawings, selection ?? spanOf(cell)).some(Boolean),
     canPaste: clipboard.length > 0,
     copy,
     cut: () => {
       copy();
       remove('Cut drawing');
     },
-    paste: () => change(pasteAt(drawings, clipboard, target.from, frameCount), 'Paste drawing'),
+    paste: () =>
+      change(pasteAt(drawings, clipboard, getTarget().from, frameCount), 'Paste drawing'),
     remove,
     /** Copies the frames to the ones right after them and goes there. */
     repeat: () => {
-      const { from, to } = target;
-      change(pasteAt(drawings, copySpan(drawings, target), to, frameCount), 'Repeat drawing');
+      const { from, to } = getTarget();
+      change(pasteAt(drawings, copySpan(drawings, { from, to }), to, frameCount), 'Repeat drawing');
       pause();
       seek(to);
       setSelection(selection && { from: to, to: Math.min(to + to - from, frameCount) });
     },
     /** Turns what the phone shows into a drawing, to change it by hand. */
-    trace: () =>
+    trace: () => {
+      const target = getTarget();
       change(
         setDrawing(
           drawings,
@@ -93,7 +96,8 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
           )
         ),
         'Trace the effect'
-      )
+      );
+    }
   };
 }
 
