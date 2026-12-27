@@ -85,7 +85,12 @@ describe('painting', () => {
   const paint = (levels: number[], isGhost: boolean) => {
     const image = { data: new Uint8ClampedArray(169 * 4) };
     const context = { createImageData: () => image, putImageData: () => {} };
-    paintMatrix({ getContext: () => context } as never, levels, NP4a_Pro, isGhost);
+    paintMatrix(
+      { getContext: () => context } as never,
+      levels,
+      NP4a_Pro,
+      isGhost ? [255, 0, 0] : undefined
+    );
     return [...image.data].filter((_, i) => i % 4 === 3 && image.data[i] > 0).length;
   };
 

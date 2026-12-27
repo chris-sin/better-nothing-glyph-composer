@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { isTyping } from '@/lib/keyboard';
+import { TOOLS } from '../components/frames/tools';
 import type { DrawTools } from './use_draw_tools';
 import type { MatrixEditor } from './use_matrix_editor';
 
@@ -44,10 +45,13 @@ export function useShortcuts(editor: MatrixEditor, tools: DrawTools, isDrawing: 
     if (!isDrawing) return keys[e.code];
     return {
       ...keys,
-      KeyB: () => tools.updateBrush({ tool: 'pen' }),
-      KeyE: () => tools.updateBrush({ tool: 'eraser' }),
-      KeyG: () => tools.updateBrush({ tool: 'fill' }),
-      KeyM: () => tools.updateBrush({ isMirrored: !tools.brush.isMirrored }),
+      ...Object.fromEntries(
+        TOOLS.map(({ tool, key }) => [`Key${key}`, () => tools.updateBrush({ tool })])
+      ),
+      KeyM: () => {
+        const side = e.shiftKey ? 'mirrorsRows' : 'mirrorsColumns';
+        tools.updateBrush({ [side]: !tools.brush[side] });
+      },
       Delete: () => tools.remove(),
       Backspace: () => tools.remove(),
       Escape: tools.selectNone

@@ -56,7 +56,7 @@ export function StageFrame({ title, facts, note, controls, aspect, children }: P
           <div
             className={cn(
               'flex flex-wrap items-center gap-2',
-              !isFloating && 'lg:max-w-[34%] lg:justify-end'
+              !isFloating && 'lg:max-w-[34%] lg:items-start lg:justify-end'
             )}
           >
             {controls}

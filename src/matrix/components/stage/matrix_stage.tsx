@@ -7,8 +7,10 @@ import { useAppStore } from '@/store';
 import type { DrawTools } from '../../hooks/use_draw_tools';
 import type { MatrixEditor } from '../../hooks/use_matrix_editor';
 import { useCurrentCell } from '../../hooks/use_playback';
+import { TOOLS } from '../frames/tools';
 import { DrawingSurface } from './drawing_surface';
 import { LiveMatrix } from './live_matrix';
+import { ViewToggles } from './view_toggles';
 
 const VIEW = { x: 5, y: 10, width: 330, height: 680 };
 const percent = (value: number, of: number) => `${(value / of) * 100}%`;
@@ -57,7 +59,7 @@ export function MatrixStage({ editor, tools }: Props) {
   return (
     <StageFrame
       title={(hasSong && media?.name) || 'Drop a song or video to start'}
-      note={note}
+      note={tools ? TOOLS.find(({ tool }) => tool === tools.brush.tool)?.hint : note}
       facts={[
         name,
         `${matrix.size}×${matrix.size}`,
@@ -71,10 +73,11 @@ export function MatrixStage({ editor, tools }: Props) {
           'preview of the effect'
         )
       ]}
-      controls={null}
+      controls={tools && <ViewToggles editor={editor} tools={tools} />}
       aspect={1}
     >
-      {/* Large screens have the title on the left, the matrix in the middle and the phone right. */}
+      {/* Large screens have the title left, the matrix in the middle and the phone right, or the
+          view options while drawing. */}
       <div
         className={cn(
           'flex h-full items-center justify-center gap-6',
@@ -94,7 +97,7 @@ export function MatrixStage({ editor, tools }: Props) {
             {tools && <DrawingSurface editor={editor} tools={tools} />}
           </div>
         </div>
-        {!isFloating && <MatrixPhone editor={editor} />}
+        {!isFloating && !tools && <MatrixPhone editor={editor} />}
       </div>
     </StageFrame>
   );

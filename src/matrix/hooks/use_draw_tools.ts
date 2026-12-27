@@ -1,13 +1,11 @@
 import { useState } from 'react';
 import type { Brush } from '../lib/brush';
 import { copySpan, type Drawing, pasteAt, setDrawing, type Span } from '../lib/drawings';
-import { FPS } from '../lib/matrix';
 import type { MatrixEditor } from './use_matrix_editor';
 import { useCurrentCell } from './use_playback';
 
 /** Frames that one drawing lasts. */
 export const HOLDS = [1, 2, 4, 6, 12] as const;
-export const describeHold = (hold: number) => `${FPS / hold} fps`;
 
 /** The brush, and the group of frames ("cell") that is being drawn on. */
 export function useDrawTools({ history, show, playback, levelsAt, matrix }: MatrixEditor) {
@@ -15,7 +13,8 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
     tool: 'pen',
     level: 255,
     size: 1,
-    isMirrored: false
+    mirrorsColumns: false,
+    mirrorsRows: false
   });
   const [hold, setHold] = useState<number>(6);
   const [showsPrevious, setShowsPrevious] = useState(true);
@@ -64,7 +63,7 @@ export function useDrawTools({ history, show, playback, levelsAt, matrix }: Matr
     draw: (drawing: Drawing, span: Span) =>
       history.commit(
         (all) => ({ drawings: setDrawing(all.drawings, span, drawing) }),
-        brush.tool === 'eraser' ? 'Erase' : 'Draw'
+        { eraser: 'Erase', move: 'Move drawing' }[brush.tool as string] ?? 'Draw'
       ),
     hasDrawing: copySpan(drawings, selection ?? spanOf(cell)).some(Boolean),
     canPaste: clipboard.length > 0,

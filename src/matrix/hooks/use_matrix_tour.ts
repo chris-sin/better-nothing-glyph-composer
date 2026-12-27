@@ -13,7 +13,7 @@ const STEPS: Step[] = [
   {
     face: '(^_^)/',
     title: 'A tiny screen? For me?',
-    text: 'This phone has a whole matrix of lights on its back, so it gets its own editor. Six quick stops?'
+    text: 'This phone has a whole matrix of lights on its back, so it gets its own editor. Seven quick stops?'
   },
   {
     target: 'song',
@@ -55,8 +55,19 @@ const STEPS: Step[] = [
     text: 'Yes, right on the matrix. Your drawing goes over the effect, for as long as the frame lasts.',
     tips: [
       { what: 'Drag', does: 'Draw. The right button erases' },
-      { what: 'Mirror', does: 'Draws both halves at once' },
-      { what: 'Scan', does: 'Turns the effect into pixels you can edit' }
+      { what: 'Mirror', does: 'Draw half, get the other half for free. Or a quarter!' },
+      { what: 'Trace effect', does: 'Turns the effect into pixels you can change' }
+    ]
+  },
+  {
+    target: 'matrix-view',
+    panel: 'frames',
+    face: '(o_o)?',
+    title: 'Why is it red?',
+    text: 'That is a ghost of your last drawing, to help you with the next one. It never ends up in the file.',
+    tips: [
+      { what: 'Previous drawing', does: 'The red ghost, on or off' },
+      { what: 'Effect behind', does: 'Your drawing on the effect, or on plain black' }
     ]
   },
   {
@@ -66,9 +77,9 @@ const STEPS: Step[] = [
     title: 'Frame by frame',
     text: 'Pick a frame, draw, press the right arrow, draw again. Congrats, you are an animator.',
     tips: [
-      { what: 'fps', does: 'How long each drawing lasts' },
-      { what: 'Shift + click', does: 'Select many frames' },
-      { what: withModifier('D'), does: 'Repeat a drawing on the next frame' }
+      { what: 'Drawings per second', does: 'Fewer drawings stay longer' },
+      { what: 'Repeat', does: 'Copy it to the next frame, nudge it, done' },
+      { what: 'Shift + click', does: 'Select many frames' }
     ]
   },
   {
