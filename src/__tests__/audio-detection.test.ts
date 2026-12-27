@@ -10,7 +10,7 @@ import {
   TREBLE
 } from '@/lib/audio_detection/hit_detector';
 import { createLoudnessMeter } from '@/lib/audio_detection/loudness';
-import { createMusicSync } from '@/np3/sync/music_sync';
+import { createMusicSync } from '@/matrix/sync/music_sync';
 import { analyse, tone } from './fixtures/audio';
 
 type Wave = (seconds: number) => number;

@@ -1,5 +1,5 @@
 /** Parts shared by the phone drawings. */
-import { arc, kPlate, kRaisedPlate, type PhoneDrawing } from './shapes';
+import { arc, kPlate, kRaisedPlate, type PhoneBackDrawing } from './shapes';
 
 export function Lens({ x, y, r }: { x: number; y: number; r: number }) {
   return (
@@ -81,7 +81,7 @@ export const Ribbon = () => (
 );
 
 /** Metal frame, side buttons and glass. */
-export function Body({ buttons }: Pick<PhoneDrawing, 'buttons'>) {
+function Body({ buttons }: Pick<PhoneBackDrawing, 'buttons'>) {
   const sides = [
     { x: 7, spans: buttons.left },
     { x: 328, spans: buttons.right }
@@ -109,3 +109,18 @@ export function Body({ buttons }: Pick<PhoneDrawing, 'buttons'>) {
     </>
   );
 }
+
+/** The phone without its lights. */
+export const PhoneBack = ({ buttons, Hardware }: PhoneBackDrawing) => (
+  <>
+    <defs>
+      <linearGradient id="phone-lens" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="#222430" />
+        <stop offset="50%" stopColor="#0a0b0e" />
+        <stop offset="100%" stopColor="#191b24" />
+      </linearGradient>
+    </defs>
+    <Body buttons={buttons} />
+    <Hardware />
+  </>
+);

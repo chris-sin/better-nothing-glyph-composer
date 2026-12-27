@@ -3,26 +3,10 @@ import type { Song } from '@/hooks/use_audio_project';
 import { getLongLights } from '@/lib/rows';
 import { type AppStore, countBlocks, resetProject, useAppStore } from '@/store';
 import { startDemo, stopDemo } from './demo';
+import { hasSeen, saveSeen } from './seen';
 import { kTourSteps, type TourStep } from './steps';
 
 const kSeenKey = 'hasSeenTour';
-
-/** Browsers can block storage. Then the tour just shows again next time. */
-function readSeen(): boolean {
-  try {
-    return localStorage.getItem(kSeenKey) === 'true';
-  } catch {
-    return false;
-  }
-}
-
-function saveSeen() {
-  try {
-    localStorage.setItem(kSeenKey, 'true');
-  } catch {
-    // Nothing to do.
-  }
-}
 
 type Before = Pick<AppStore, 'phoneModel' | 'settings' | 'zoom' | 'collapsedLights'>;
 
@@ -86,14 +70,14 @@ export const useTour = create<Tour>((set, get) => ({
     }
     const { settings, zoom, collapsedLights } = before;
     useAppStore.setState({ settings, zoom, collapsedLights });
-    saveSeen();
+    saveSeen(kSeenKey);
     set({ step: null, demo: null, before: null });
   }
 }));
 
 /** Opens the tour by itself for those who are here for the first time. */
 export const startFirstTour = () => {
-  if (!readSeen()) useTour.getState().start();
+  if (!hasSeen(kSeenKey)) useTour.getState().start();
 };
 
 /** What the tour is showing now, if it is open. */

@@ -51,7 +51,7 @@ for (const [size, width, height] of [
     // The demo is gone, and nothing it changed is left.
     await expect(page.getByRole('button', { name: 'Choose a song' })).toBeVisible();
     await expect(blocks(page)).toHaveCount(0);
-    await expect(page.getByRole('radio', { name: 'Phone (1)', exact: true })).toBeChecked();
+    await expect(page.getByText(/^Phone \(1\) · /)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Float' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
     await expect(page.getByRole('tab', { name: 'Create' })).toHaveAttribute(

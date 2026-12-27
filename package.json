@@ -16,7 +16,8 @@
     "test:coverage": "vitest --coverage",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots",
-    "generate-themes": "bun e2e/scripts/generate-themes.ts"
+    "generate-themes": "bun e2e/scripts/generate-themes.ts",
+    "readme-images": "bun e2e/scripts/make-readme-images.ts"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "^0.13.0",

@@ -3,12 +3,12 @@ import { useEffect, useRef } from 'react';
 import { usePlaybackKey } from '@/components/player/use_playback_key';
 import { useWaveSurfer } from '@/components/player/use_wave_surfer';
 import { useDemoPlayback } from '@/components/tour/use_demo_playback';
+import { ResizeHandle } from '@/components/stage/resize_handle';
 import { Transport } from '@/components/transport/transport';
 import { Button } from '@/components/ui/button';
 import type { Song } from '@/hooks/use_audio_project';
 import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store';
-import { ResizeHandle } from './resize_handle';
 import { TimelineEditor } from './timeline_editor';
 import { usePlayhead } from './use_playhead';
 import { useZoom } from './use_zoom';
@@ -47,7 +47,7 @@ export function TimelinePanel({ song, onPick, onError }: Props) {
 
   return (
     <>
-      <ResizeHandle isHidden={isPhoneFloating} />
+      <ResizeHandle label="Timeline height" isHidden={isPhoneFloating} />
       <Transport player={player} onJump={jump} isFit={isFit} onToggleFit={toggleFit} />
       <div
         data-tour="timeline"
@@ -55,7 +55,7 @@ export function TimelinePanel({ song, onPick, onError }: Props) {
           'relative flex min-h-0 flex-col border-t',
           isPhoneFloating
             ? 'flex-1 max-lg:max-h-[80dvh]'
-            : 'shrink-0 max-lg:max-h-[50dvh] lg:h-(--timeline-height)'
+            : 'shrink-0 max-lg:max-h-[50dvh] lg:h-(--panel-height)'
         )}
       >
         <TimelineEditor {...{ scrollRef, waveRef, playheadRef }} isReady={player !== null} />

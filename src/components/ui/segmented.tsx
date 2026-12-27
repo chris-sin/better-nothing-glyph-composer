@@ -11,7 +11,7 @@ type Props<T extends string> = {
   className?: string;
 };
 
-/** A row of choices of which exactly one is on. */
+/** A row of choices of which exactly one is on. Without a fade, which would show two as on. */
 export function Segmented<T extends string>(props: Props<T>) {
   const { label, value, options, onChange, isDisabled, className } = props;
   return (
@@ -31,7 +31,7 @@ export function Segmented<T extends string>(props: Props<T>) {
           title={option.title}
           disabled={option.isDisabled}
           aria-label={option.name}
-          className="flex-1 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45 data-[state=on]:bg-foreground data-[state=on]:font-semibold data-[state=on]:text-background"
+          className="flex-auto whitespace-nowrap rounded-full px-1.5 py-1 sm:px-2.5 font-mono text-[11px] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-45 data-[state=on]:bg-foreground data-[state=on]:font-semibold data-[state=on]:text-background"
         >
           {option.label}
         </ToggleGroup.Item>

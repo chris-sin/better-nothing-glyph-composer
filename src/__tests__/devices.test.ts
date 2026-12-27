@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { getLedGroups, getZoneName, kDeviceIds, kDevices } from '@/lib/devices';
+import { getLedGroups, getZoneName, isMatrixPhone, kDeviceIds, kDevices } from '@/lib/devices';
 
-const timelineDevices = kDeviceIds.filter((id) => id !== 'NP3');
+const timelineDevices = kDeviceIds.filter((id) => !isMatrixPhone(id));
 
 // Source: "9_Technical Details.md" of SebiAi/custom-nothing-glyph-tools.
 it('exports the tags each phone expects', () => {
@@ -20,7 +20,8 @@ it('exports the tags each phone expects', () => {
     ['NP4a_7', 7, 'v1-Frogger Glyph Composer', '7cols'],
     // Not in that page yet: the codename is from Google's device list, '4cols' follows the pattern.
     ['NP4b', 4, 'v1-SuperContra Glyph Composer', '4cols'],
-    ['NP3', 625, 'v1-Metroid Glyph Composer', '625cols']
+    ['NP3', 625, 'v1-Metroid Glyph Composer', '625cols'],
+    ['NP4a_Pro', 169, 'v1-FroggerPro Glyph Composer', '169cols']
   ]);
 });
 

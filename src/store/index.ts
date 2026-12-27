@@ -14,7 +14,7 @@ import { createSettingsSlice, type SettingsSlice } from './settings';
 
 const kHistoryLimit = 100;
 
-const undoSteps = createUndoSteps();
+const undoSteps = createUndoSteps<GlyphStore>();
 
 type ProjectSlice = {
   phoneModel: DeviceId;

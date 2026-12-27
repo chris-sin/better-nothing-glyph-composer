@@ -74,6 +74,17 @@ function defineDevice({ partButtons = [], ...device }: Options): Device {
   };
 }
 
+/** A square matrix with its own editor, so its pixels have no names. */
+const defineMatrix = (name: string, code: string, size: number): Device => ({
+  name,
+  zoneCount: size ** 2,
+  composer: codename(code),
+  custom2: `${size ** 2}cols`,
+  zoneIds: [],
+  zoneButtons: [],
+  fills: []
+});
+
 /** Phone (2a) and (2a) Plus have the same lights, but each only accepts its own codename. */
 const kPhone2a = {
   custom2: '26cols',
@@ -171,22 +182,24 @@ export const kDevices = {
     // have their number of columns there.
     composer: codename('SuperContra'),
     custom2: '4cols',
-    note: 'New, and not tried on a real Phone (4b) yet. Tell us if the import works.',
+    note: 'In beta. Tell us how it works on your phone.',
     zoneIds: ['1', '2', '3', '4']
   }),
-  /** A matrix with its own editor, so its pixels have no names. */
-  NP3: {
-    name: 'Phone (3) [Beta]',
-    zoneCount: 625,
-    composer: codename('Metroid'),
-    custom2: '625cols',
-    zoneIds: [],
-    zoneButtons: [],
-    fills: []
+  NP3: defineMatrix('Phone (3)', 'Metroid', 25),
+  NP4a_Pro: {
+    ...defineMatrix('Phone (4a) Pro', 'FroggerPro', 13),
+    note: 'In beta. Tell us how it works on your phone.'
   }
 } satisfies Record<string, Device>;
 
 export type DeviceId = keyof typeof kDevices;
+
+/** Phones with a matrix instead of lights, which have an editor of their own. */
+export type MatrixDeviceId = 'NP3' | 'NP4a_Pro';
+export type TimelineDeviceId = Exclude<DeviceId, MatrixDeviceId>;
+
+export const isMatrixPhone = (id: DeviceId): id is MatrixDeviceId =>
+  id === 'NP3' || id === 'NP4a_Pro';
 
 export const kDeviceIds = Object.keys(kDevices) as DeviceId[];
 export const kAlbum = `BNGC v${kMajorVersion}`;
