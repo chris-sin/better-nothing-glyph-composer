@@ -11,7 +11,7 @@ export type TourStep = {
   /** The element to circle, by its `data-tour`. Without one, the card is in the middle. */
   target?: string;
   /** Opened in the side panel during this step. */
-  tab?: 'Create' | 'Auto' | 'Settings' | 'Help';
+  tab?: string;
   /** Lets the demo play, without sound. */
   isPlaying?: boolean;
   /** Shows the first long light as one row. Left out for phones without long lights. */
