@@ -44,7 +44,8 @@ function createMatrix(topRows: number[]): Matrix {
 }
 
 export const MATRICES: Record<MatrixDeviceId, Matrix> = {
-  NP3: createMatrix([7, 11, 15, 17, 19, 21, 21, 23, 23, 25, 25, 25, 25])
+  NP3: createMatrix([7, 11, 15, 17, 19, 21, 21, 23, 23, 25, 25, 25, 25]),
+  NP4a_Pro: createMatrix([5, 9, 11, 11, 13, 13, 13])
 };
 
 export const createFrame = ({ pixels }: Matrix): Frame => new Uint8ClampedArray(pixels.length);

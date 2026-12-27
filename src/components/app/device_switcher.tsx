@@ -31,6 +31,11 @@ const kPhones: { short: string; title?: string; variants: Variant[] }[] = [
       { value: 'NP4a_7', label: '+ red light', title: 'Also uses the red recording light' }
     ]
   },
+  {
+    short: '(4a) Pro',
+    title: 'Glyph Matrix',
+    variants: [{ value: 'NP4a_Pro', label: '(4a) Pro' }]
+  },
   { short: '(4b)', variants: [{ value: 'NP4b', label: '(4b)' }] }
 ];
 

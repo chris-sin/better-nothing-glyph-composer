@@ -11,7 +11,7 @@ vi.mock('@/lib/ffmpeg_service', () => ({
   sanitizeFilename: (name: string) => name
 }));
 
-it.each(['NP3'] as const)(
+it.each(['NP3', 'NP4a_Pro'] as const)(
   'opening the %s editor leaves the timeline alone',
   (phone) => {
     const items = createMockGlyphStore(5, 2);

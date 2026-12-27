@@ -20,7 +20,8 @@ it('exports the tags each phone expects', () => {
     ['NP4a_7', 7, 'v1-Frogger Glyph Composer', '7cols'],
     // Not in that page yet: the codename is from Google's device list, '4cols' follows the pattern.
     ['NP4b', 4, 'v1-SuperContra Glyph Composer', '4cols'],
-    ['NP3', 625, 'v1-Metroid Glyph Composer', '625cols']
+    ['NP3', 625, 'v1-Metroid Glyph Composer', '625cols'],
+    ['NP4a_Pro', 169, 'v1-FroggerPro Glyph Composer', '169cols']
   ]);
 });
 

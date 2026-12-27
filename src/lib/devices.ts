@@ -185,16 +185,21 @@ export const kDevices = {
     note: 'New, and not tried on a real Phone (4b) yet. Tell us if the import works.',
     zoneIds: ['1', '2', '3', '4']
   }),
-  NP3: defineMatrix('Phone (3)', 'Metroid', 25)
+  NP3: defineMatrix('Phone (3)', 'Metroid', 25),
+  NP4a_Pro: {
+    ...defineMatrix('Phone (4a) Pro', 'FroggerPro', 13),
+    note: 'New, and not tried on a real Phone (4a) Pro yet. Tell us if the import works.'
+  }
 } satisfies Record<string, Device>;
 
 export type DeviceId = keyof typeof kDevices;
 
 /** Phones with a matrix instead of lights, which have an editor of their own. */
-export type MatrixDeviceId = 'NP3';
+export type MatrixDeviceId = 'NP3' | 'NP4a_Pro';
 export type TimelineDeviceId = Exclude<DeviceId, MatrixDeviceId>;
 
-export const isMatrixPhone = (id: DeviceId): id is MatrixDeviceId => id === 'NP3';
+export const isMatrixPhone = (id: DeviceId): id is MatrixDeviceId =>
+  id === 'NP3' || id === 'NP4a_Pro';
 
 export const kDeviceIds = Object.keys(kDevices) as DeviceId[];
 export const kAlbum = `BNGC v${kMajorVersion}`;
