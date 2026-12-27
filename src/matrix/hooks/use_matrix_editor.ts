@@ -15,8 +15,8 @@ import { useUndoable } from './use_undoable';
 /** What is seen first, so that the phone is never dark. */
 const FIRST_EFFECT = 'ripple';
 
-/** Everything the matrix editor knows and can do. */
-export function useMatrixEditor(phone: MatrixDeviceId) {
+/** Everything the matrix editor knows and can do. Only the tour lets people play the demo. */
+export function useMatrixEditor(phone: MatrixDeviceId, showsDemo: boolean) {
   const matrix = MATRICES[phone];
   const history = useUndoable<Show>({ ...EMPTY_SHOW, effectId: FIRST_EFFECT });
   const show = history.value;
@@ -37,7 +37,9 @@ export function useMatrixEditor(phone: MatrixDeviceId) {
     }));
   });
   const { frames, progress: drawProgress } = useEffectFrames(media, show, matrix);
-  const playback = usePlayback(media?.audioFile, frames.length);
+  const hasSong = media !== null && !media.isDemo;
+  const canPlay = hasSong || (media !== null && showsDemo);
+  const playback = usePlayback(canPlay ? media.audioFile : undefined, canPlay ? frames.length : 0);
 
   const source: Source = media?.kind === 'video' && !show.effectId ? 'video' : 'effect';
   const toneMap = useMemo(() => createToneMap(show.picture[source]), [show.picture, source]);
@@ -63,13 +65,23 @@ export function useMatrixEditor(phone: MatrixDeviceId) {
 
   return {
     ...{ phone, matrix, media, files, history, show, frames, playback, source, toneMap, levelsAt },
-    ...{ hasOwnLight, progress, isReady, filename, setFilename, exportState, canRemoveDrawings },
+    ...{
+      hasSong,
+      canPlay,
+      hasOwnLight,
+      progress,
+      isReady,
+      filename,
+      setFilename,
+      exportState,
+      canRemoveDrawings
+    },
     effect: findEffect(show.effectId),
     closeExport: () => setExportState('idle'),
 
     pickFile: async (file: File) => {
       // Drawings made to the demo are kept: they were the start of something.
-      if (media && !media.isDemo) {
+      if (hasSong) {
         if (!(await canRemoveDrawings('Replace the song?', 'Replace'))) return;
         removeDrawings();
       }
@@ -97,7 +109,7 @@ export function useMatrixEditor(phone: MatrixDeviceId) {
 
     getCsv: () => levelsToCsv(levelsAt, frames.length),
     save: async () => {
-      if (!media || media.isDemo || !isReady || exportState === 'saving') return;
+      if (!hasSong || !isReady || exportState === 'saving') return;
       if (!show.effectId && !hasOwnLight && drawings.size === 0) {
         showError('There is no light yet', 'Pick an effect or draw some frames first.');
         return;

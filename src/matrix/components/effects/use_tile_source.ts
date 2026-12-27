@@ -9,7 +9,9 @@ import { paramsOf } from '../../lib/show';
 const SETTINGS_DELAY_MS = 500;
 
 /** What the previews need. Stays the same object while nothing they show changes. */
-export function useTileSource({ media, show, matrix, playback }: MatrixEditor, isLive: boolean) {
+export function useTileSource(editor: MatrixEditor, wantsLive: boolean) {
+  const { media, canPlay, show, matrix, playback } = editor;
+  const isLive = wantsLive && canPlay;
   const { paramsByEffect, commonParams, text, cover, picture } = show;
   const { analysis, source: song } = media ?? {};
   const { getFrame } = playback;

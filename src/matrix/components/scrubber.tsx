@@ -9,17 +9,17 @@ import { FPS } from '../lib/matrix';
 
 /** The whole song, to move the playhead. White lines below it show where there are drawings. */
 export function Scrubber({ editor }: { editor: MatrixEditor }) {
-  const { media, show, playback } = editor;
+  const { media, canPlay, show, playback } = editor;
   const { frameCount, getFrame, seek } = playback;
   const boxRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const playheadRef = useRef<HTMLDivElement>(null);
-  const peaks = media?.peaks;
+  const peaks = canPlay ? media?.peaks : undefined;
   const spans = useMemo(() => drawnSpans(show.drawings), [show.drawings]);
 
   useEffect(() => {
     const context = canvasRef.current?.getContext('2d');
-    if (context && peaks) drawPeaks(context, { peaks, color: () => '#5c5c68', gap: 2 });
+    if (context) drawPeaks(context, { peaks: peaks ?? [], color: () => '#5c5c68', gap: 2 });
   }, [peaks]);
 
   useFrame(() => {

@@ -7,7 +7,7 @@ import { type JobContext, type Media, readLight, readSound } from '../lib/media'
 import { processVideo } from '../lib/process_video';
 import { useJob } from './use_job';
 
-/** The opened song or video. Until there is one, a short beat to try the effects with. */
+/** The opened song or video. Until there is one, a short beat for the previews and the tour. */
 export function useMedia(matrix: Matrix, onOpened: (media: Media) => void) {
   const [media, setMedia] = useState<Media | null>(null);
   const [demo, setDemo] = useState<Media | null>(null);

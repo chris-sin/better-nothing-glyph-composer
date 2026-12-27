@@ -20,7 +20,7 @@ const STEPS: Step[] = [
     tab: 'Create',
     face: 'd(-_-)b',
     title: 'Bring a banger',
-    text: 'Drop a song or a video anywhere on the page. Until then, a little beat plays so you can try things out.'
+    text: 'Drop a song or a video anywhere on the page. For this tour we brought a little beat of our own.'
   },
   {
     target: 'matrix-panel',

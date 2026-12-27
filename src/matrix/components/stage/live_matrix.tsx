@@ -2,8 +2,15 @@ import { useRef } from 'react';
 import { useFrame } from '@/hooks/use_frame';
 import type { MatrixEditor } from '../../hooks/use_matrix_editor';
 import { dimEffect } from '../../lib/drawings';
+import { FPS } from '../../lib/matrix';
 import { paintMatrix } from '../../lib/paint_matrix';
 import { MatrixCanvas } from './matrix_canvas';
+
+/** Without a song the effect just moves by itself, so that it can be judged. */
+const idleFrame = (count: number) => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return count >> 1;
+  return Math.floor((performance.now() / 1000) * FPS) % Math.max(1, count);
+};
 
 type Props = {
   editor: MatrixEditor;
@@ -14,7 +21,7 @@ type Props = {
 
 /** The light at the playback position, painted without rendering. */
 export function LiveMatrix({ editor, isDrawing = false, className }: Props) {
-  const { levelsAt, playback, matrix, frames, show } = editor;
+  const { levelsAt, playback, matrix, frames, show, canPlay } = editor;
   const isDimmed = isDrawing && !playback.isPlaying;
   const ref = useRef<HTMLCanvasElement>(null);
   const shown = useRef<{ levelsAt?: typeof levelsAt; index: number; isDimmed?: boolean }>({
@@ -22,7 +29,7 @@ export function LiveMatrix({ editor, isDrawing = false, className }: Props) {
   });
 
   useFrame(() => {
-    const index = playback.getFrame();
+    const index = canPlay ? playback.getFrame() : idleFrame(frames.length);
     const last = shown.current;
     const isShown =
       last.levelsAt === levelsAt && last.index === index && last.isDimmed === isDimmed;
