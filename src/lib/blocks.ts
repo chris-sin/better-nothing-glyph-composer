@@ -11,6 +11,13 @@ const kTolerance = 0.01;
 
 export const blockEnd = (block: GlyphBlock) => block.startTimeMilis + block.durationMilis;
 
+/**
+ * Brightness of a block at one of its frames. A block that starts between two frames can reach one
+ * frame further than its light data, which would be a dark flicker before a block that touches it.
+ */
+export const brightnessAt = ({ effectData }: GlyphBlock, frame: number) =>
+  effectData[frame] ?? effectData[frame - 1] ?? 0;
+
 type NewBlock = Pick<
   GlyphBlock,
   'glyphId' | 'startTimeMilis' | 'durationMilis' | 'startingBrightness'

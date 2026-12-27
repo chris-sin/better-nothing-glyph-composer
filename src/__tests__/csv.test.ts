@@ -43,6 +43,12 @@ describe('writing light data', () => {
     expect(generateCSV(restored, 1000)).toBe(csv);
   });
 
+  it('leaves no dark frame between touching blocks that start between two frames', () => {
+    const csv = generateCSV({ 0: [block(0, 1015, 505), block(0, 1520, 505)] }, 3000)!;
+    const lit = csv.split('\r\n').flatMap((row, frame) => (row === '2000,' ? [frame] : []));
+    expect(lit).toEqual(Array.from({ length: 61 }, (_, i) => i + 60));
+  });
+
   it('stays within the audio', () => {
     expect(generateCSV({ 0: [block(0, 900, 500)] }, 1000)!.split('\r\n')).toHaveLength(60);
     expect(generateCSV(items, 0)).toBeUndefined();
