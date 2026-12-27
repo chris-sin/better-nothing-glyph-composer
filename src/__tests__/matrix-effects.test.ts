@@ -45,7 +45,8 @@ function differ(first: ReturnType<typeof start>, second: ReturnType<typeof start
 }
 
 const brightnessOf = (frame: Frame) => {
-  const leds = frame.filter((_, i) => PIXELS[i].visible);
+  const { pixels } = frame.length === PIXELS.length ? DESIGN : MATRICES.NP4a_Pro;
+  const leds = frame.filter((_, i) => pixels[i].visible);
   return leds.reduce((sum, level) => sum + level, 0) / leds.length / 255;
 };
 

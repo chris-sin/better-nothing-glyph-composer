@@ -10,7 +10,7 @@ import { showInfo } from '@/lib/notify';
 import { countBlocks, switchPhone, useAppStore } from '@/store';
 
 /** Where the editor of each matrix phone is. */
-export const kMatrixPaths: Record<MatrixDeviceId, string> = { NP3: '/np3' };
+export const kMatrixPaths: Record<MatrixDeviceId, string> = { NP3: '/np3', NP4a_Pro: '/np4a-pro' };
 
 /** Blocks belong to the lights of one phone, so they can't be taken along to another. */
 async function canDiscardBlocks(next: DeviceId): Promise<boolean> {

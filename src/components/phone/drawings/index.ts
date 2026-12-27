@@ -6,10 +6,12 @@ import { phone2a, phone2aPlus } from './phone_2a';
 import { phone3 } from './phone_3';
 import { phone3a } from './phone_3a';
 import { phone4a, phone4aWithRed } from './phone_4a';
+import { phone4aPro } from './phone_4a_pro';
 import { phone4b } from './phone_4b';
 
 export const kMatrixDrawings: Record<MatrixDeviceId, MatrixPhoneDrawing> = {
-  NP3: phone3
+  NP3: phone3,
+  NP4a_Pro: phone4aPro
 };
 
 export const kDrawings: Record<TimelineDeviceId, PhoneDrawing> = {
