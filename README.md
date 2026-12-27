@@ -40,7 +40,7 @@ Phone (3a) Lite has a single notification light and the CMF phones have none, so
 - **Floating phone**: Puts the phone preview in a small window, so that the timeline gets the whole screen
 - **Glyph Matrix**, for Phone (3) and (4a) Pro:
   - 83 light effects that follow your song, with live previews, their own settings and animations for the start and end
-  - Draw single frames by hand, over an effect or on black, with a pen, eraser, fill, mirror and copy and paste
+  - Draw single frames by hand, over an effect or on black, with a pen, lines, shapes, fill, mirrors in both directions and copy and paste
   - Turn a video into light, or open a finished ringtone and draw on it
 - **Quick tour**: Shows newcomers around on their first visit, with a demo show to look at. Settings can replay it
 - **Glyph Editing**: Customize Glyphs with an intuitive editor that feels like a professional timeline tool.
