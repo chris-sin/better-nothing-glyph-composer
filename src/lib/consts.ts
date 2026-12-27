@@ -8,9 +8,9 @@ export const toPercent = (brightness: number) => Math.round((brightness / kMaxBr
 export const fromPercent = (percent: number) => Math.round((percent / 100) * kMaxBrightness);
 
 // Keep in sync with package.json.
-export const kMajorVersion = 1;
-const kMinorVersion = 4;
-const kPatchVersion = 2;
+export const kMajorVersion = 2;
+const kMinorVersion = 0;
+const kPatchVersion = 0;
 export const kAppVersion = `${kMajorVersion}.${kMinorVersion}.${kPatchVersion}`;
 
 export const kAppName = 'Better Nothing Glyph Composer (ツ)';
