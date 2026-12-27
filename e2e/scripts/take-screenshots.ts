@@ -1,5 +1,5 @@
 /**
- * Takes pictures of the home page to compare designs: `bun e2e/scripts/take-screenshots.ts v2`.
+ * Takes pictures of both editors to compare designs: `bun e2e/scripts/take-screenshots.ts v2`.
  * They go to `e2e/screenshots/<name>/`. Needs a running server; set `URL` if it is not on 4173.
  */
 import { chromium, type Page } from '@playwright/test';
@@ -21,7 +21,12 @@ const browser = await chromium.launch();
 
 async function openPage([width, height]: number[], hasSeenTour = true): Promise<Page> {
   const page = await browser.newPage({ viewport: { width, height } });
-  if (hasSeenTour) await page.addInitScript(() => localStorage.setItem('hasSeenTour', 'true'));
+  if (hasSeenTour) {
+    await page.addInitScript(() => {
+      localStorage.setItem('hasSeenTour', 'true');
+      localStorage.setItem('hasSeenMatrixTour', 'true');
+    });
+  }
   await page.goto(base);
   await page.getByText(hasSeenTour ? 'Choose a song' : 'Show me around').waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -52,7 +57,47 @@ async function save(page: Page, file: string, fullPage = false) {
   await page.screenshot({ path: `${folder}/${file}.png`, fullPage });
 }
 
+/** The editor of the phones with a matrix: its effects, a drawing on top and its tour. */
+async function showMatrix(path: string, size: keyof typeof SIZES) {
+  const file = `${path.slice(1)}-${size}`;
+  const page = await openPage(SIZES[size]);
+  await page.goto(base + path);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: /Drop a song/ }).click();
+  await (await chooser).setFiles('e2e/assets/house.mp3');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.waitForTimeout(6000);
+  await save(page, file);
+  await page.getByRole('radio', { name: 'Draw frames' }).click();
+  const { x, y, width } = (await page.getByTestId('drawing-surface').boundingBox())!;
+  await page.mouse.move(x + width * 0.3, y + width * 0.3);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.7, y + width * 0.7, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  await save(page, `${file}-drawing`);
+  await page.close();
+}
+
+async function showMatrixTour() {
+  const page = await openPage(SIZES.desktop);
+  await page.goto(`${base}/np3`);
+  await page.getByRole('tab', { name: 'Settings' }).click();
+  await page.getByRole('button', { name: 'Show me around again' }).click();
+  for (let step = 1; step <= 7; step++) {
+    await page.waitForTimeout(500);
+    await save(page, `np3-tour-${step}`);
+    await page.keyboard.press('ArrowRight');
+  }
+  await page.close();
+}
+
 await Promise.all([
+  ...['/np3', '/np4a-pro'].flatMap((path) => [
+    showMatrix(path, 'desktop'),
+    showMatrix(path, 'phone')
+  ]),
+  showMatrixTour(),
   ...Object.entries(SIZES).map(async ([size, dimensions]) => {
     const page = await openPage(dimensions);
     const isTall = dimensions[0] < 1024;
