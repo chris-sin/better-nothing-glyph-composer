@@ -12,6 +12,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { IconButton } from '@/components/ui/icon-button';
 import type { Song } from '@/hooks/use_audio_project';
+import { useTour, useTourStep } from '@/components/tour/use_tour';
 import { cn } from '@/lib/utils';
 import { AddSection } from './add_section';
 import { AutoTab } from './auto/auto_tab';
@@ -36,8 +37,12 @@ type Props = { song: Song | null; onPick: () => void; onClose: () => void };
  * strip of icons, and any of them opens it again.
  */
 export function Rail(props: Props) {
-  const [tab, setTab] = useState('Create');
-  const [isOpen, setIsOpen] = useState(true);
+  const [chosenTab, setTab] = useState('Create');
+  const [isExpanded, setIsOpen] = useState(true);
+  // The tour only borrows the panel: afterwards it is as it was.
+  const tourTab = useTourStep()?.tab;
+  const tab = tourTab ?? chosenTab;
+  const isOpen = isExpanded || tourTab !== undefined;
 
   return (
     <Tabs.Root
@@ -109,6 +114,11 @@ export function Rail(props: Props) {
               </div>
             </Section>
           ))}
+          <Section title="Tour">
+            <Button variant="outline" onClick={useTour.getState().start}>
+              Show me around again
+            </Button>
+          </Section>
         </Tabs.Content>
         <Tabs.Content value="Help">
           <HelpTab />

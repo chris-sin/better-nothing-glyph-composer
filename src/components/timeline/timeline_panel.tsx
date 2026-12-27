@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { usePlaybackKey } from '@/components/player/use_playback_key';
 import { useWaveSurfer } from '@/components/player/use_wave_surfer';
+import { useDemoPlayback } from '@/components/tour/use_demo_playback';
 import { Transport } from '@/components/transport/transport';
 import { Button } from '@/components/ui/button';
 import type { Song } from '@/hooks/use_audio_project';
@@ -32,6 +33,7 @@ export function TimelinePanel({ song, onPick, onError }: Props) {
   });
   useEffect(() => movePlayhead(), [zoom, player]); // eslint-disable-line react-hooks/exhaustive-deps
   usePlaybackKey(player);
+  useDemoPlayback(player);
 
   const jump = (progress: number) => {
     if (!player || !scrollRef.current) return;

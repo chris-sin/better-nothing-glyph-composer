@@ -7,6 +7,8 @@ import { TrimDialog } from './components/dialogs/trim_dialog';
 import { Rail } from './components/rail/rail';
 import { Stage } from './components/stage/stage';
 import { TimelinePanel } from './components/timeline/timeline_panel';
+import { Tour } from './components/tour/tour';
+import { useTour } from './components/tour/use_tour';
 import { Toaster } from './components/ui/sonner';
 import { useAudioProject } from './hooks/use_audio_project';
 import { useFileDrop } from './hooks/use_file_drop';
@@ -25,10 +27,16 @@ function useLeaveWarning(isActive: boolean) {
 
 /** Timeline editor for every phone but the Phone (3). */
 export default function App() {
-  const { pickedFile, song, exportState, ...project } = useAudioProject();
-  const isDragging = useFileDrop(project.pick);
-  const pick = () => project.pick();
-  useLeaveWarning(song !== null);
+  const { pickedFile, song: ownSong, exportState, ...project } = useAudioProject();
+  const demo = useTour((state) => state.demo);
+  const song = ownSong ?? demo;
+  const pick = (file?: File) => {
+    // Takes its demo away. Those who bring a song have found their way.
+    useTour.getState().close();
+    return project.pick(file);
+  };
+  const isDragging = useFileDrop(pick);
+  useLeaveWarning(ownSong !== null);
   useKeyboardShortcuts(song !== null);
   useTapRecording(song !== null);
 
@@ -43,9 +51,9 @@ export default function App() {
           style={{ '--timeline-height': '40%' } as CSSProperties}
         >
           <Stage title={song?.name ?? 'Drop a song to start'} />
-          <TimelinePanel song={song} onPick={pick} onError={project.fail} />
+          <TimelinePanel song={song} onPick={() => pick()} onError={project.fail} />
         </main>
-        <Rail song={song} onPick={pick} onClose={project.close} />
+        <Rail song={song} onPick={() => pick()} onClose={project.close} />
       </div>
 
       {isDragging && (
@@ -53,6 +61,7 @@ export default function App() {
           Drop it anywhere
         </div>
       )}
+      <Tour />
       {pickedFile && (
         <TrimDialog file={pickedFile} onCancel={project.cancelPick} onDone={project.open} />
       )}
