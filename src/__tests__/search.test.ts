@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '@/np3/effects';
-import { matchesQuery } from '@/np3/lib/search';
+import { matchesQuery } from '@/lib/search';
 
 const find = (query: string) =>
   CATEGORIES.flatMap(({ name, effects }) =>
