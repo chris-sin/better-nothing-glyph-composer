@@ -1,7 +1,7 @@
 import { act, render, renderHook } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { useJob } from '@/np3/hooks/useJob';
-import type { JobContext } from '@/np3/lib/media';
+import { useJob } from '@/matrix/hooks/useJob';
+import type { JobContext } from '@/matrix/lib/media';
 import NP3Page from '@/pages/NP3Page';
 import { useAppStore } from '@/store';
 import { createMockGlyphStore } from './test-utils';

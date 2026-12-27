@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { COMMON_PARAMS } from '@/np3/effects/params';
-import { FPS, MATRIX_SIZE, PIXELS } from '@/np3/lib/matrix';
-import { createLook } from '@/np3/sync/look';
-import { createTransitions, TRANSITIONS } from '@/np3/sync/transition';
+import { COMMON_PARAMS } from '@/matrix/effects/params';
+import { FPS, MATRIX_SIZE, PIXELS } from '@/matrix/lib/matrix';
+import { createLook } from '@/matrix/sync/look';
+import { createTransitions, TRANSITIONS } from '@/matrix/sync/transition';
 
 const defaults = {
   brightness: COMMON_PARAMS.brightness.initial,

@@ -1,14 +1,14 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { COVER_SIZE, createCover, PLACEHOLDER_COVER } from '@/np3/draw/cover';
-import { drawAllFrames, EFFECTS } from '@/np3/effects';
-import { defaultParams, type Effect, startEffect } from '@/np3/effects/effect';
-import { createPreview } from '@/np3/effects/preview';
-import { type AudioAnalysis, analyseAudio } from '@/np3/lib/audio_analysis';
-import { CLIP_FPS, CLIP_SECONDS, createClipRecorder, findHighlight } from '@/np3/lib/effect_clips';
-import { FPS, type Frame, PIXELS } from '@/np3/lib/matrix';
-import { FLASH_RISE, MIN_FLASH_GAP } from '@/np3/sync/flash_limit';
+import { COVER_SIZE, createCover, PLACEHOLDER_COVER } from '@/matrix/draw/cover';
+import { drawAllFrames, EFFECTS } from '@/matrix/effects';
+import { defaultParams, type Effect, startEffect } from '@/matrix/effects/effect';
+import { createPreview } from '@/matrix/effects/preview';
+import { type AudioAnalysis, analyseAudio } from '@/matrix/lib/audio_analysis';
+import { CLIP_FPS, CLIP_SECONDS, createClipRecorder, findHighlight } from '@/matrix/lib/effect_clips';
+import { FPS, type Frame, PIXELS } from '@/matrix/lib/matrix';
+import { FLASH_RISE, MIN_FLASH_GAP } from '@/matrix/sync/flash_limit';
 import { idleJob } from './fixtures/audio';
-import goldenFrames from './fixtures/np3-golden-frames.json';
+import goldenFrames from './fixtures/matrix-golden-frames.json';
 import { createSong } from './fixtures/song';
 
 const GOLDEN_INDEX = 243;

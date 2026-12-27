@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { analyseAudio } from '@/np3/lib/audio_analysis';
+import { analyseAudio } from '@/matrix/lib/audio_analysis';
 import { analyse, createAudioBuffer, tone } from './fixtures/audio';
 
 const loudestBand = (bands: Float32Array) => bands.indexOf(Math.max(...bands));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES } from '@/np3/effects';
+import { CATEGORIES } from '@/matrix/effects';
 import { matchesQuery } from '@/lib/search';
 
 const find = (query: string) =>
