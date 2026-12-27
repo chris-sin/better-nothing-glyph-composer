@@ -6,7 +6,7 @@
 
 **Turn your songs into light for every Nothing Phone.**
 
-[**Open the app**](https://better-nothing-glyph-composer.pages.dev/) · [Features](#-features) · [How to use](#-how-to-use) · [Discord](https://discord.com/channels/930878214237200394/1275717674634051661)
+[**Open the app**](https://better-nothing-glyph-composer.pages.dev/) · [Features](#features) · [How to use](#how-to-use) · [Discord](https://discord.com/channels/930878214237200394/1275717674634051661)
 
 <img src="demo/effects.gif" alt="Ten of the light effects for the Glyph Matrix, moving to a song" width="720" />
 
@@ -14,7 +14,9 @@
 
 Make your own ringtones with light patterns for the back of your Nothing Phone, known as "Glyphs". Drop in a song, let the app make a light show or build it block by block, and import it in Nothing's Composer app. Everything runs in your browser, and your songs stay there.
 
-## 👾 Demo
+> **Prefer to do it on your phone?** Try **Glyphiq**, my Android app for the Glyph Matrix of Phone (3), and Phone (4a) Pro in beta. It doesn't replace this composer, but it's a fun companion: live music lights, caller names, clocks, games and ringtones. [Google Play](https://play.google.com/store/apps/details?id=com.oxkrish.glyphiq) · [Source code](https://github.com/chris-sin/Glyphiq)
+
+## Demo
 
 **A timeline for every light**, or a whole show made from the music:
 
@@ -39,7 +41,7 @@ https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 
 </details>
 
-## 📱 Supported phones
+## Supported phones
 
 | Phone | Lights |
 | --- | --- |
@@ -54,7 +56,7 @@ https://github.com/user-attachments/assets/0dbcb302-aa48-467d-81e9-e0b2097639b0
 
 Phone (3a) Lite has a single notification light and the CMF phones have none, so there is nothing to compose for.
 
-## 🚀 Features
+## Features
 
 **For all phones**
 
@@ -77,33 +79,17 @@ Phone (3a) Lite has a single notification light and the CMF phones have none, so
 - **Drawing**: pen, lines, shapes, fill and mirrors in both directions, over an effect or on black. The previous drawing shows in red, to help you with the next one
 - **Video**: turns a video into light
 
-## 🎨 How to use
+## How to use
 
-1. **Pick Your Phone and a Song**:
-
-   - Choose your phone at the top, then drop a song (or a glyph `.ogg`) anywhere on the page and trim it.
-
-2. **Make the Lights**:
-
-   - Let the app do it in the **Auto** tab, or **tap a light** on the phone to add a block at the playhead.
-   - **Double click** a timeline row to add a block there.
-   - **Drag** a block to move it, also to another row, or drag either end to change its length. Blocks snap to each other and to the beat.
-   - **Hold keys 1 to 9** while the song plays to play the lights along with it.
-   - **Right click** for effects and more, or change the selected blocks in the side panel.
-   - On a phone with a **Glyph Matrix**, pick an effect, or press **Draw frames** and draw on the matrix.
+1. **Open a song.** Choose your phone at the top, then drop a song (or a glyph `.ogg`) anywhere on the page and trim it.
+2. **Make the lights.**
+   - **Light bars:** let the **Auto** tab do it, tap a light on the phone, or double click a row to add a block. Drag blocks to move them, or their ends to change the length. Right click for effects and more.
+   - **Glyph Matrix:** pick an effect, or press **Draw frames** and draw on the matrix.
    - The **Help** tab lists every shortcut.
+3. **Export.** Press **Export .ogg**.
+4. **Import it on your phone.** Open Nothing's Composer app and go to the Library (the icon with three lines, which appears once you have a recording). Import the file from the menu at the top right, then set it as your ringtone. New files are at the top of the Library.
 
-3. **Save Your Creation**:
-
-   - Press **Export .ogg**.
-
-4. **Apply Your Ringtone**:
-   - Open the official Composer app from Nothing.
-   - Go to 'Library' via the 3-dash icon (make sure you have existing recordings for the icon to appear).
-   - Use the top-right 3-dot menu to import your saved file.
-   - Scroll to the top of 'Library' if you can’t find your file, preview it, and set it as your default ringtone.
-
-## 🛠️ Development
+## Development
 
 Uses [Bun](https://bun.sh), and nothing else, as its package manager.
 
@@ -121,7 +107,7 @@ bun run test:e2e                  # Browser tests
 
 `e2e/assets/` has a few short songs, made for this project, to try things out with. `bun run readme-images` takes the pictures of this page again (needs FFmpeg and a running `bun run preview`).
 
-## 🤝 Contributors
+## Contributors
 
 <table>
   <tr>
@@ -135,8 +121,8 @@ Want to join? Issues and pull requests are welcome, or say hi on [Discord](https
 
 The glyph format is documented by SebiAi's [custom-nothing-glyph-tools](https://github.com/SebiAi/custom-nothing-glyph-tools). This app wouldn't exist without it.
 
-## 📄 License
+## License
 
 GNU General Public License v3.0. The phone drawings have [their own license](src/components/phone/LICENSE.txt).
 
-A hobby project, not affiliated with Nothing. *Made with ❤️ by chris.\_.sin*
+A hobby project, not affiliated with Nothing. *Made by chris.\_.sin*
