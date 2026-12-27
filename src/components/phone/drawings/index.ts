@@ -1,14 +1,18 @@
-import type { DeviceId } from '@/lib/devices';
-import type { PhoneDrawing } from '../shapes';
+import type { MatrixDeviceId, TimelineDeviceId } from '@/lib/devices';
+import type { MatrixPhoneDrawing, PhoneDrawing } from '../shapes';
 import { phone1, phone1With15Zones } from './phone_1';
 import { phone2 } from './phone_2';
 import { phone2a, phone2aPlus } from './phone_2a';
+import { phone3 } from './phone_3';
 import { phone3a } from './phone_3a';
 import { phone4a, phone4aWithRed } from './phone_4a';
 import { phone4b } from './phone_4b';
 
-/** Phone (3) has its own editor and preview. */
-export const kDrawings: Record<Exclude<DeviceId, 'NP3'>, PhoneDrawing> = {
+export const kMatrixDrawings: Record<MatrixDeviceId, MatrixPhoneDrawing> = {
+  NP3: phone3
+};
+
+export const kDrawings: Record<TimelineDeviceId, PhoneDrawing> = {
   NP1: phone1,
   NP1_15: phone1With15Zones,
   NP2: phone2,

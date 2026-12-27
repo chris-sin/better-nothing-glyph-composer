@@ -3,7 +3,6 @@ import {
   Clipboard,
   Copy,
   CopyPlus,
-  type LucideIcon,
   Magnet,
   Redo2,
   Scissors,
@@ -12,23 +11,11 @@ import {
   Trash2,
   Undo2
 } from 'lucide-react';
-import { IconButton } from '@/components/ui/icon-button';
 import { getSelected } from '@/lib/blocks';
 import { withModifier } from '@/lib/keyboard';
 import { session } from '@/lib/session';
 import { countBlocks, redo, undo, useAppStore, useHistory } from '@/store';
-
-type Command = {
-  label: string;
-  Icon: LucideIcon;
-  shortcut?: string;
-  /** Added to the tooltip. */
-  detail?: string;
-  isEnabled: boolean;
-  /** Only for buttons that stay on or off. */
-  isOn?: boolean;
-  onClick: () => void;
-};
+import { type Command, CommandBar } from './command_bar';
 
 export function EditCommands() {
   const undoable = useAppStore((state) => state.lastChange);
@@ -128,19 +115,5 @@ export function EditCommands() {
     ]
   ];
 
-  return groups.map((commands, i) => (
-    <div key={i} className="flex gap-0.5">
-      {commands.map(({ label, Icon, shortcut, detail, isEnabled, isOn, onClick }) => (
-        <IconButton
-          key={label}
-          label={label}
-          title={`${label}${detail ? `: ${detail}` : ''}${shortcut ? ` (${shortcut})` : ''}`}
-          Icon={Icon}
-          aria-pressed={isOn}
-          disabled={!isEnabled}
-          onClick={onClick}
-        />
-      ))}
-    </div>
-  ));
+  return <CommandBar groups={groups} />;
 }
