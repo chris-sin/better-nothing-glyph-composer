@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { getLedGroups, getZoneName, kDeviceIds, kDevices } from '@/lib/devices';
+import { getLedGroups, getZoneName, isMatrixPhone, kDeviceIds, kDevices } from '@/lib/devices';
 
-const timelineDevices = kDeviceIds.filter((id) => id !== 'NP3');
+const timelineDevices = kDeviceIds.filter((id) => !isMatrixPhone(id));
 
 // Source: "9_Technical Details.md" of SebiAi/custom-nothing-glyph-tools.
 it('exports the tags each phone expects', () => {

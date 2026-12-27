@@ -22,13 +22,21 @@ export type PlacedLight = Light & { label: { x: number; y: number } };
 
 type Span = [y: number, height: number];
 
-export type PhoneDrawing = {
-  /** In zone order, so that all their zones together are the columns of the exported CSV. */
-  lights: PlacedLight[];
+export type PhoneBackDrawing = {
   /** Top and height of the buttons on each side of the frame. */
   buttons: { left: Span[]; right: Span[] };
   /** Everything behind the lights: cameras, coil, cover plates. */
   Hardware: () => ReactNode;
+};
+
+export type PhoneDrawing = PhoneBackDrawing & {
+  /** In zone order, so that all their zones together are the columns of the exported CSV. */
+  lights: PlacedLight[];
+};
+
+/** A phone with a Glyph Matrix: where the square around its LEDs is. */
+export type MatrixPhoneDrawing = PhoneBackDrawing & {
+  matrix: { cx: number; cy: number; size: number };
 };
 
 /** Colours of the plates under the glass. */
